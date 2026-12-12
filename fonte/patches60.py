@@ -50,3 +50,29 @@ troca('''          <div role="button" sc-camel-tab-index="{{ zero }}" sc-camel-o
 troca('''          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:420px;height:246px;padding:26px;background:repeating-linear-gradient(135deg,{{ slotS1 }} 0 10px,{{ slotS2 }} 10px 20px);''','''          <div class="gb-vaga" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:420px;height:246px;padding:26px;background:repeating-linear-gradient(135deg,{{ slotS1 }} 0 10px,{{ slotS2 }} 10px 20px);''')
 troca('''        <button sc-camel-on-click="{{ novaFicha }}" style="all:unset;cursor:pointer;width:180px;''','''        <button class="gb-vaga gb-novo gb-brilho" sc-camel-on-click="{{ novaFicha }}" style="all:unset;cursor:pointer;width:180px;''')
 troca('''            <button sc-camel-on-click="{{ n.sel }}" style="all:unset;cursor:pointer;position:relative;height:132px;''','''            <button class="gb-nacao" sc-camel-on-click="{{ n.sel }}" style="all:unset;cursor:pointer;position:relative;height:132px;''')
+
+# correção: no Oblivion a noite invertia o palco inteiro (a ficha ficava clara e as imagens negativas).
+# Blood e Oblivion já nascem escuros: a noite não inverte nada neles.
+troca('''      themeFilter: blood
+        ? "invert(0) hue-rotate(0deg) saturate(1) brightness(1)"''','''      themeFilter: (blood || obliv)
+        ? "invert(0) hue-rotate(0deg) saturate(1) brightness(1)"''')
+troca('''    const filtro = (this.state.night && this.state.tema!=="blood")?''','''    const filtro = (this.state.night && this.state.tema!=="blood" && this.state.tema!=="oblivion")?''')
+
+# Opções ▸ Animações da ficha: Completas · Leves · Automático (o automático mede o computador)
+_lin='''                <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 20px;background:linear-gradient(100deg,var(--c40),var(--c204));border:1px solid var(--c117)">
+                  <div style="flex:1;min-width:220px">
+                    <b style="font-size:15px;color:var(--c47)">Dados animados</b>'''
+troca(_lin,'''                <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 20px;background:linear-gradient(100deg,var(--c40),var(--c204));border:1px solid var(--c117)">
+                  <div style="flex:1;min-width:220px">
+                    <b style="font-size:15px;color:var(--c47)">Animações da ficha</b>
+                    <p style="margin:4px 0 0;font-size:13px;color:var(--c94);line-height:1.6;text-wrap:pretty">Céu em movimento, partículas e brilhos. Automático deixa tudo ligado e alivia sozinho se o computador não acompanhar.</p>
+                  </div>
+                  <div role="radiogroup" aria-label="Animações da ficha" style="display:flex;gap:6px">
+                    <sc-for list="{{ animOpcoes }}" as="o" hint-placeholder-count="3">
+                      <button sc-camel-on-click="{{ o.set }}" role="radio" aria-checked="{{ o.on }}" style="all:unset;cursor:pointer;padding:9px 16px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:{{ o.cor }};border:1px solid var(--c117);background:{{ o.bg }};transition:background .2s">{{ o.t }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+'''+_lin)
+troca('''      dadosOpcoes: [''','''      animOpcoes: [["auto","Automático"],["completas","Completas"],["leves","Leves"]].map(([k,tx])=>{ const atual=(function(){ try{ const v=localStorage.getItem("tmo:anim"); return ["auto","completas","leves"].includes(v)?v:"auto"; }catch(e){ return "auto"; } })(); const on=(s.animModo||atual)===k; return { t:tx, on:on?"true":"false", cor:on?"#0d2136":"var(--c67)", bg:on?"linear-gradient(180deg,#f6e6bd,#d8b46a)":"linear-gradient(180deg,var(--c91),var(--c92))", set:()=>{ this.setState({animModo:k}); try{ window.__terramarGB && window.__terramarGB.modo(k); }catch(err){} } }; }),
+      dadosOpcoes: [''')

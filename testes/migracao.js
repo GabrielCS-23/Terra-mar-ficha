@@ -22,7 +22,7 @@ const falhas=[];const ok=(c,m)=>{if(!c)falhas.push(m);};
  ok(r.pv===12&&r.pvMax===40&&r.pa===5,"pv/pa");ok(r.historia==="Nasci em Porto Bruto.","historia");ok(r.habs===1,"habs");ok(r.treino===3,"treino");
  // 2) exportação atual carrega versão 4 e reabre idêntica
  const ex=await T(()=>{const I=window.__terramarInst;const d=I.dadosFicha();return {v:d._versao,a:d._app};});
- ok(ex.v===7&&ex.a==="5.1.0","carimbo de versão "+JSON.stringify(ex));
+ ok(ex.v===7&&ex.a==="5.2.0","carimbo de versão "+JSON.stringify(ex));
  // 3) ficha de versão futura: abre, avisa
  const fut=Object.assign({},v2,{_versao:9,nome:"Do Futuro",campoNovo:{x:1}});
  r=await T(d=>{const I=window.__terramarInst;const ok=I.aplicarFicha(d);return {ok,nome:I.state.nome,m:window.__terramarMigrar(d)};},fut);

@@ -106,6 +106,14 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.2 — Redesign, fase 1: as aparências
+
+- **Blood e Oblivion com o visual novo:** a mesma moldura do Terra-Mar (vidro, placas, menu com losangos e feixe, vitrine, placa do nome, barra de comandos), cada um com a sua paleta: cristal rubi, feixe carmesim e ouro velho no Blood; cristal ametista, feixe violeta e âmbar no Oblivion.
+- **Brasão e partículas por aparência:** bússola e fagulhas de luz no Terra-Mar, rosa de espinhos e brasas no Blood, olho do horizonte e poeira do vazio no Oblivion; à noite, estrelas piscando no lugar das fagulhas.
+- **Painel do Mestre e cartões de rolagem** seguem a paleta da aparência escolhida.
+- **Opções ▸ Animações da ficha:** Automático (padrão: alivia sozinho se o computador não acompanhar), Completas ou Leves.
+- **Correção:** com a aparência Oblivion, ligar o céu noturno invertia a ficha inteira (ficava clara, com as imagens em negativo). Agora o Blood e o Oblivion ficam escuros à noite.
+
 ### Novidades da 5.1 — Céu de Granblue (visual novo)
 
 - **Visual inspirado em Granblue Fantasy (Relink e Versus):** painel central de vidro sobre o céu, barra superior clara com placas escuras de Poder, PV, PA e moedas, menu lateral com losangos de cristal e um feixe de luz que desliza até a aba escolhida, título da aba com um brilho que passa a cada troca, brasão-bússola discreto no fundo do painel.
