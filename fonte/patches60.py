@@ -1,0 +1,52 @@
+# v5.1: visual "Céu de Granblue" — marca as peças principais da ficha com classes (gb-*)
+# para a pele nova (granblue.js) restilizar sem mexer na estrutura nem nos testes.
+# A pele vale para a aparência Terra-Mar (dia e noite); Blood e Oblivion ficam como estão.
+
+# palco: tema e céu noturno como atributos (o CSS precisa saber da noite para manter as peças escuras escuras)
+troca('''<div data-tema="{{ temaAttr }}" style="position:relative;width:{{ palcoW }};''','''<div data-tema="{{ temaAttr }}" data-noite="{{ noiteAttr }}" data-aba="{{ abaAttr }}" class="gb-palco" style="position:relative;width:{{ palcoW }};''')
+troca('''      temaAttr: TEMAS[s.tema] ? s.tema : "terramar",''','''      temaAttr: TEMAS[s.tema] ? s.tema : "terramar",
+      noiteAttr: s.night ? "1" : "0",
+      abaAttr: s.tab || "",''')
+
+# céu (dia e noite): camada que respira devagar
+troca('''  <div style="position:absolute;inset:0;background-image:url(&quot;1939904d-8698-4161-ba7f-add6d5835a88&quot;);''','''  <div class="gb-ceu" style="position:absolute;inset:0;background-image:url(&quot;1939904d-8698-4161-ba7f-add6d5835a88&quot;);''')
+troca('''  <div style="position:absolute;inset:0;background-image:url(&quot;a6dbc2bd-52a4-4e30-ac99-4ef2b26977e9&quot;);''','''  <div class="gb-ceu gb-ceun" style="position:absolute;inset:0;background-image:url(&quot;a6dbc2bd-52a4-4e30-ac99-4ef2b26977e9&quot;);''')
+
+# barra superior e as placas de recursos
+troca('''  <div style="position:relative;z-index:8;display:flex;align-items:stretch;height:66px;''','''  <div class="gb-topo" style="position:relative;z-index:8;display:flex;align-items:stretch;height:66px;''')
+troca('''      <div style="display:flex;align-items:center;gap:10px;padding:7px 22px 7px 14px;background:linear-gradient(180deg,var(--c50),var(--c51));''','''      <div class="gb-placa gb-poder" style="display:flex;align-items:center;gap:10px;padding:7px 22px 7px 14px;background:linear-gradient(180deg,var(--c50),var(--c51));''')
+troca('''      <div style="display:flex;align-items:center;gap:9px;padding:7px 20px 7px 13px;background:linear-gradient(180deg,var(--c54),var(--c55));''','''      <div class="gb-placa gb-pv" style="display:flex;align-items:center;gap:9px;padding:7px 20px 7px 13px;background:linear-gradient(180deg,var(--c54),var(--c55));''')
+troca('''      <div style="display:flex;align-items:center;gap:9px;padding:7px 20px 7px 13px;background:linear-gradient(180deg,var(--c60),var(--c61));''','''      <div class="gb-placa gb-pa" style="display:flex;align-items:center;gap:9px;padding:7px 20px 7px 13px;background:linear-gradient(180deg,var(--c60),var(--c61));''')
+troca('''          <div title="{{ mo.dica }}" style=''','''          <div class="gb-placa gb-moeda" title="{{ mo.dica }}" style=''')
+troca('''      <button sc-camel-on-click="{{ rollD20 }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:8px 18px;''','''      <button class="gb-ouro gb-brilho" sc-camel-on-click="{{ rollD20 }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:8px 18px;''')
+
+# navegação lateral: coluna, feixe de luz do selecionado e os botões (com o estado "selecionado" no próprio botão)
+troca('''    <div style="position:relative;padding:22px 0 22px 26px">
+      <div style="position:absolute;box-sizing:border-box;left:26px;right:0;top:22px;height:46px;transform:translateY({{ navY }}px);''','''    <div class="gb-navcol" style="position:relative;padding:22px 0 22px 26px">
+      <div class="gb-feixe" style="position:absolute;box-sizing:border-box;left:26px;right:0;top:22px;height:46px;transform:translateY({{ navY }}px);''')
+for _aba in ["identidade","atributos","status","combate","habilidades","inventario","historia","anotacoes","aliados","mesa","sistema"]:
+    troca('''        <button sc-camel-on-click="{{ pick.'''+_aba+''' }}" style="all:unset;''','''        <button class="gb-nav" data-on="{{ navOn.'''+_aba+''' }}" sc-camel-on-click="{{ pick.'''+_aba+''' }}" style="all:unset;''')
+troca('''      navY: TABS.indexOf(s.tab)*54,''','''      navY: TABS.indexOf(s.tab)*54,
+      navOn: TABS.reduce((o,k)=>{ o[k] = s.tab===k ? "1" : "0"; return o; },{}),''')
+
+# painel central (vidro) e o cabeçalho da aba
+troca('''      <div style="position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--c83) 0%,var(--c84) 55%,var(--c85) 100%);''','''      <div class="gb-painel" style="position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--c83) 0%,var(--c84) 55%,var(--c85) 100%);''')
+troca('''        <div style="position:relative;display:flex;align-items:flex-end;gap:16px;padding:20px 30px 14px;border-bottom:1px solid var(--c72)">''','''        <div class="gb-cab" style="position:relative;display:flex;align-items:flex-end;gap:16px;padding:20px 30px 14px;border-bottom:1px solid var(--c72)">''')
+troca('''            <h2 style="margin:0;font-family:'Cinzel',serif;font-size:27px;font-weight:600;letter-spacing:.1em;color:var(--c47);text-transform:uppercase">{{ tabTitle }}</h2>''','''            <h2 class="gb-titulo" style="margin:0;font-family:'Cinzel',serif;font-size:27px;font-weight:600;letter-spacing:.1em;color:var(--c47);text-transform:uppercase">{{ tabTitle }}</h2>''')
+troca('''        <div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 30px 30px;zoom:{{ uiZoom }}">''','''        <div class="gb-corpo" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 30px 30px;zoom:{{ uiZoom }}">''')
+
+# coluna do retrato: vitrine do herói e a placa com nome, nível, PV e PA
+troca('''    <div style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 26px 18px 6px;min-width:0">''','''    <div class="gb-vitrine" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 26px 18px 6px;min-width:0">''')
+troca('''      <div sc-camel-on-click="{{ pickPortrait }}" role="button" sc-camel-tab-index="{{ zero }}" aria-label="Escolher o retrato do herói"''','''      <div class="gb-retrato" sc-camel-on-click="{{ pickPortrait }}" role="button" sc-camel-tab-index="{{ zero }}" aria-label="Escolher o retrato do herói"''')
+troca('''          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px solid var(--c172);''','''          <div class="gb-retvazio" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px solid var(--c172);''')
+troca('''            <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.1em;color:{{ inkIvory }};text-align:center;line-height:1.7;text-shadow:0 1px 6px var(--c259)">retrato do herói<br>clique para enviar a arte</span>''','''            <span class="gb-retdica" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.1em;color:{{ inkIvory }};text-align:center;line-height:1.7;text-shadow:0 1px 6px var(--c259)"><b>Arte do herói</b><br>clique para enviar uma imagem</span>''')
+troca('''      <div style="position:relative;box-sizing:border-box;z-index:2;width:100%;max-width:372px;padding:14px 18px;''','''      <div class="gb-nome" style="position:relative;box-sizing:border-box;z-index:2;width:100%;max-width:372px;padding:14px 18px;''')
+
+# rodapé: barra de comandos
+troca('''  <div style="position:relative;z-index:6;display:flex;align-items:center;gap:22px;height:40px;padding:0 30px;''','''  <div class="gb-rodape" style="position:relative;z-index:6;display:flex;align-items:center;gap:22px;height:40px;padding:0 30px;''')
+
+# estante de heróis: cartas de herói, vaga vazia, "Nova ficha" e as nações
+troca('''          <div role="button" sc-camel-tab-index="{{ zero }}" sc-camel-on-click="{{ h.entrar }}" aria-label="Abrir a ficha de {{ h.nome }}" style=''','''          <div class="gb-heroi" role="button" sc-camel-tab-index="{{ zero }}" sc-camel-on-click="{{ h.entrar }}" aria-label="Abrir a ficha de {{ h.nome }}" style=''')
+troca('''          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:420px;height:246px;padding:26px;background:repeating-linear-gradient(135deg,{{ slotS1 }} 0 10px,{{ slotS2 }} 10px 20px);''','''          <div class="gb-vaga" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:420px;height:246px;padding:26px;background:repeating-linear-gradient(135deg,{{ slotS1 }} 0 10px,{{ slotS2 }} 10px 20px);''')
+troca('''        <button sc-camel-on-click="{{ novaFicha }}" style="all:unset;cursor:pointer;width:180px;''','''        <button class="gb-vaga gb-novo gb-brilho" sc-camel-on-click="{{ novaFicha }}" style="all:unset;cursor:pointer;width:180px;''')
+troca('''            <button sc-camel-on-click="{{ n.sel }}" style="all:unset;cursor:pointer;position:relative;height:132px;''','''            <button class="gb-nacao" sc-camel-on-click="{{ n.sel }}" style="all:unset;cursor:pointer;position:relative;height:132px;''')

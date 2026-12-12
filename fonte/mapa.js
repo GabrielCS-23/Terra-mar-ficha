@@ -823,7 +823,7 @@
     var alvo=null, w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), n;
     while((n=w.nextNode())){ if(/^\s*Opções\s*$/.test(n.nodeValue)){ alvo=n.parentElement.closest("button"); break; } }
     if(!alvo||!alvo.parentElement) return;
-    var b=alvo.cloneNode(true); b.id="tmm-nav"; b.removeAttribute("aria-label");
+    var b=alvo.cloneNode(true); b.id="tmm-nav"; b.removeAttribute("aria-label"); b.setAttribute("data-on","0");   // o Mapa abre por cima: nunca fica "selecionado" no menu
     var tn=document.createTreeWalker(b,NodeFilter.SHOW_TEXT), t; while((t=tn.nextNode())){ if(/Opções/.test(t.nodeValue)){ t.nodeValue="Mapa"; break; } }
     var svg=b.querySelector("svg"); if(svg){ svg.setAttribute("viewBox","0 0 26 26"); svg.innerHTML='<path d="M3 6l6-2 8 3 6-2v15l-6 2-8-3-6 2z" fill="url(#pgBL)"/><path d="M9 4v15M17 7v15" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" fill="none"/>'; }
     b.title="Mapa de Terra-Mar (M)"; b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); abrir(); };

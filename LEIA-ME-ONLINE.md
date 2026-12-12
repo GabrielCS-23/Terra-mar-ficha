@@ -106,6 +106,16 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.1 — Céu de Granblue (visual novo)
+
+- **Visual inspirado em Granblue Fantasy (Relink e Versus):** painel central de vidro sobre o céu, barra superior clara com placas escuras de Poder, PV, PA e moedas, menu lateral com losangos de cristal e um feixe de luz que desliza até a aba escolhida, título da aba com um brilho que passa a cada troca, brasão-bússola discreto no fundo do painel.
+- **Vitrine do herói:** a arte do herói ganha brilho e sombra; sem arte, aparece um emblema de cristal no lugar da caixa listrada. A placa com nome, nível, PV e PA ficou escura e inclinada, como a placa de personagem do Relink.
+- **Barra de comandos embaixo** (como a dos jogos): teclas em destaque e botões da Estante e do início no mesmo estilo.
+- **Estante de heróis:** cartas de vidro que sobem ao passar o mouse; nações com zoom suave na arte.
+- **Painel do Mestre e chat:** o menu do painel usa os mesmos losangos e o feixe; as rolagens no chat viraram cartões no estilo do Foundry (cabeçalho com o nome, total numa caixa grande, veredito em destaque).
+- **Animações:** céu que respira devagar e acompanha o mouse, raios de sol, fagulhas de luz nas bordas, números de PV/PA que pulsam ao mudar. Em computadores mais fracos o app percebe sozinho e passa para o modo leve (sem as animações contínuas). Quem usa "reduzir movimento" no Windows fica sem as animações.
+- O céu noturno e as aparências Blood e Oblivion continuam funcionando (Blood e Oblivion mantêm o visual próprio).
+
 ### Novidades da 5.0.1 — bloqueador de verdade, varredura e acabamento
 
 - **Anúncios cortados antes de tocar:** o bloqueador agora entra no YouTube antes de qualquer script da página e tira a lista de anúncios da resposta do vídeo (o mesmo princípio dos bloqueadores de navegador). O anúncio nem chega a ser carregado; se algum escapar, fica invisível e mudo na hora e é pulado.

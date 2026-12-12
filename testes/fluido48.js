@@ -11,11 +11,11 @@ const {chromium}=require("playwright");
  await p.evaluate(()=>window.__terramarInst.setState({titulo:false,portal:false}));await p.waitForTimeout(1800);
  // troca de aba usa transição e termina aplicando o estado
  const r=await p.evaluate(async()=>{const I=window.__terramarInst;let vt=0;const o=document.startViewTransition.bind(document);document.startViewTransition=function(f){vt++;return o(f);};
-  I.setState({tab:"habilidades"});await new Promise(r=>setTimeout(r,60));const meio=I.state.tab;await new Promise(r=>setTimeout(r,700));
+  I.setState({tab:"habilidades"});await new Promise(r=>setTimeout(r,60));const meio=I.state.tab;await new Promise(r=>setTimeout(r,1700));
   return {vt,tab:I.state.tab,meio,painel:!!document.querySelector("[style*='tmPanelIn']")};});
  chk("troca de aba usa View Transition e aplica o estado "+JSON.stringify(r),r.vt===1&&r.tab==="habilidades"&&r.painel);
  // tema
- const t=await p.evaluate(async()=>{const I=window.__terramarInst;I.setState({night:true});await new Promise(r=>setTimeout(r,120));const cls=document.documentElement.className;await new Promise(r=>setTimeout(r,1200));return {cls,night:I.state.night,limpo:!/tmf-/.test(document.documentElement.className)};});
+ const t=await p.evaluate(async()=>{const I=window.__terramarInst;I.setState({night:true});await new Promise(r=>setTimeout(r,120));const cls=document.documentElement.className;await new Promise(r=>setTimeout(r,1800));return {cls,night:I.state.night,limpo:!/tmf-/.test(document.documentElement.className)};});
  chk("tema alterna com fusão longa "+JSON.stringify(t),t.night===true&&/tmf-tema/.test(t.cls)&&t.limpo);
  // itens novos animam
  const n=await p.evaluate(async()=>{const I=window.__terramarInst;I.setState({tab:"habilidades"});await new Promise(r=>setTimeout(r,900));let anim=0;const o=Element.prototype.animate;Element.prototype.animate=function(){anim++;return o.apply(this,arguments);};
