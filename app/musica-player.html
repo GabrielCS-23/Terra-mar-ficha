@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player da mesa</title>
+<style>
+html,body{margin:0;height:100%;background:#050d16;overflow:hidden;font:600 13px system-ui,sans-serif;color:#d9e7f3}
+#yt,#sp{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}
+#yt iframe,#sp iframe{position:absolute;inset:0;width:100%!important;height:100%!important;border:0;display:block}
+#av{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:54px;color:#d8b46a;background:radial-gradient(circle at 50% 40%,#12304a,#050d16)}
+#msg{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:11px;color:#f0b4bd}
+</style></head><body>
+<div id="yt"></div><div id="sp"></div><div id="av">♪</div><div id="msg"></div>
+<script>
+(function(){
+  "use strict";
+  var pai = window.parent, eng = null, vol = 80, queridoPlay = false, msg = document.getElementById("msg");
+  function enviar(o){ try{ pai.postMessage(Object.assign({ tm:"player" }, o), "*"); }catch(e){} }
+  function erro(t){ msg.textContent = t || ""; enviar({ e:"erro", t:t||"" }); }
+  function mostra(id){ ["yt","sp","av"].forEach(function(k){ document.getElementById(k).style.display = (k===id ? (k==="av"?"flex":"block") : "none"); }); }
+  function parar(){ if(eng){ try{ eng.destroy(); }catch(e){} eng=null; } msg.textContent=""; }
+
+  // ---- áudio direto ----
+  function engAudio(url){
+    var a = new Audio(); a.preload = "auto"; a.volume = vol/100; a.src = url;
+    mostra("av");
+    a.addEventListener("loadedmetadata", function(){ enviar({ e:"pronto", dur:(isFinite(a.duration)?a.duration:0)*1000 }); });
+    a.addEventListener("ended", function(){ enviar({ e:"fim" }); });
+    a.addEventListener("error", function(){ erro("Não foi possível carregar este áudio (link bloqueado ou formato não suportado)."); });
+    var t = setInterval(function(){ enviar({ e:"tempo", pos:a.currentTime*1000, dur:(isFinite(a.duration)?a.duration:0)*1000, tocando:!a.paused }); }, 500);
+    return { play:function(){ var p=a.play(); if(p&&p.catch) p.catch(function(){ enviar({ e:"bloqueado" }); }); }, pause:function(){ a.pause(); },
+      seek:function(ms){ try{ a.currentTime = Math.max(0, ms/1000); }catch(e){} }, vol:function(v){ a.volume = v/100; },
+      destroy:function(){ clearInterval(t); a.pause(); a.removeAttribute("src"); try{ a.load(); }catch(e){} } };
+  }
+
+  // ---- YouTube ----
+  var ytPronto = false, ytFila = [];
+  function carregaYT(fn){
+    if(window.YT && YT.Player){ fn(); return; }
+    ytFila.push(fn);
+    if(document.getElementById("yt-api")) return;
+    window.onYouTubeIframeAPIReady = function(){ ytPronto = true; ytFila.splice(0).forEach(function(f){ f(); }); };
+    var s = document.createElement("script"); s.id = "yt-api"; s.src = "https://www.youtube.com/iframe_api"; s.onerror = function(){ erro("Sem acesso ao YouTube. Confira a internet."); };
+    document.head.appendChild(s);
+  }
+  function engYT(id){
+    mostra("yt");
+    var el = document.getElementById("yt"); el.textContent = ""; var alvo = document.createElement("div"); el.appendChild(alvo);
+    var p = null, pronto = false, fila = [], morto = false, t = null;
+    function quando(f){ if(pronto) f(); else fila.push(f); }
+    carregaYT(function(){
+      if(morto) return;
+      p = new YT.Player(alvo, { width:"100%", height:"100%", videoId:id,
+        playerVars:{ autoplay:0, controls:1, rel:0, playsinline:1, modestbranding:1, iv_load_policy:3, enablejsapi:1 },
+        events:{
+          onReady:function(){ pronto = true; try{ p.setVolume(vol); }catch(e){} var d = {}; try{ d = p.getVideoData() || {}; }catch(e){}
+            enviar({ e:"pronto", dur:(p.getDuration()||0)*1000, titulo:d.title||"" }); fila.splice(0).forEach(function(f){ f(); }); },
+          onStateChange:function(ev){
+            if(ev.data===0) enviar({ e:"fim" });
+            if(ev.data===1){ var d={}; try{ d=p.getVideoData()||{}; }catch(e){} enviar({ e:"pronto", dur:(p.getDuration()||0)*1000, titulo:d.title||"" }); }
+          },
+          onError:function(ev){
+            var c = ev.data;
+            // incorporação desligada pelo dono do vídeo: avisa a ficha, que toca pela página do YouTube (app)
+            if(c===101||c===150||c===153){ msg.textContent = ""; enviar({ e:"bloqueadoYT", ref:id }); return; }
+            erro(c===100 ? "Vídeo removido ou privado." : "Erro ao tocar o vídeo ("+c+").");
+          }
+        } });
+      t = setInterval(function(){ if(!pronto) return; try{ enviar({ e:"tempo", pos:p.getCurrentTime()*1000, dur:(p.getDuration()||0)*1000, tocando:p.getPlayerState()===1 }); }catch(e){} }, 500);
+    });
+    return { play:function(){ quando(function(){ p.playVideo(); }); }, pause:function(){ quando(function(){ p.pauseVideo(); }); },
+      seek:function(ms){ quando(function(){ p.seekTo(Math.max(0, ms/1000), true); }); }, vol:function(v){ quando(function(){ p.setVolume(v); }); },
+      destroy:function(){ morto = true; clearInterval(t); try{ if(p) p.destroy(); }catch(e){} } };
+  }
+
+  // ---- Spotify (o player do Spotify não expõe volume; a música completa exige o login do Spotify no próprio player) ----
+  function engSP(ref){
+    mostra("sp");
+    var el = document.getElementById("sp"); el.textContent = ""; var alvo = document.createElement("div"); el.appendChild(alvo);
+    var ctl = null, fila = [], morto = false, ultPos = 0, ultDur = 0;
+    function quando(f){ if(ctl) f(); else fila.push(f); }
+    function iniciar(api){
+      if(morto) return;
+      api.createController(alvo, { uri:"spotify:"+ref.replace("/",":"), width:"100%", height:"100%" }, function(c){
+        ctl = c;
+        c.addListener("ready", function(){ enviar({ e:"pronto", dur:0 }); fila.splice(0).forEach(function(f){ f(); }); });
+        c.addListener("playback_update", function(ev){
+          var d = ev && ev.data || {}; ultPos = d.position||0; ultDur = d.duration||0;
+          enviar({ e:"tempo", pos:ultPos, dur:ultDur, tocando:!d.isPaused });
+          if(d.duration && d.position >= d.duration-300 && d.isPaused) enviar({ e:"fim" });
+        });
+        fila.splice(0).forEach(function(f){ f(); });
+      });
+    }
+    if(window.__spApi) iniciar(window.__spApi);
+    else {
+      window.onSpotifyIframeApiReady = function(api){ window.__spApi = api; iniciar(api); };
+      var s = document.createElement("script"); s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.async = true; s.onerror = function(){ erro("Sem acesso ao Spotify. Confira a internet."); };
+      document.head.appendChild(s);
+    }
+    return { play:function(){ quando(function(){ ctl.resume ? ctl.resume() : ctl.play(); }); }, pause:function(){ quando(function(){ ctl.pause(); }); },
+      seek:function(ms){ quando(function(){ ctl.seek(Math.max(0, ms/1000)); }); }, vol:function(){}, destroy:function(){ morto = true; try{ if(ctl) ctl.destroy(); }catch(e){} } };
+  }
+
+  window.addEventListener("message", function(ev){
+    var m = ev.data; if(!m || m.tm!=="musica") return;
+    if(m.c==="load"){
+      parar(); queridoPlay = false;
+      try{
+        if(m.tipo==="yt") eng = engYT(m.ref);
+        else if(m.tipo==="sp") eng = engSP(m.ref);
+        else if(m.tipo==="audio") eng = engAudio(m.ref);
+        else return erro("Tipo de link não suportado.");
+      }catch(e){ erro("Não foi possível iniciar o player."); }
+      if(eng) eng.vol(vol);
+    }
+    else if(m.c==="play"){ if(eng) eng.play(); }
+    else if(m.c==="pause"){ if(eng) eng.pause(); }
+    else if(m.c==="seek"){ if(eng) eng.seek(+m.ms||0); }
+    else if(m.c==="vol"){ vol = Math.max(0, Math.min(100, +m.v||0)); if(eng) eng.vol(vol); }
+    else if(m.c==="parar"){ parar(); mostra(""); }
+  });
+  enviar({ e:"iniciado" });
+})();
+</script></body></html>

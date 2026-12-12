@@ -1,0 +1,8 @@
+node_modules/
+app/dist/
+app/Fichas/
+fonte/online.js
+testes/varre/
+*.log
+.DS_Store
+Thumbs.db

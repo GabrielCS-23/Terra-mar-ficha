@@ -1,0 +1,49 @@
+# Monta o instalador do Windows e publica a Release que o app instalado usa para se atualizar.
+# Dispara quando uma etiqueta de versão é enviada (ex.: git tag v5.0.2 && git push --tags)
+# ou à mão, pela aba Actions ("Run workflow").
+name: Publicar versão
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Conferir versão da etiqueta
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if [ "v$V" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::A etiqueta ${GITHUB_REF_NAME} não bate com a versão do app/package.json (v$V)."
+            exit 1
+          fi
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Conferir arquivos do app
+        run: node verificar-assets.js
+
+      - name: Montar e publicar o instalador
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win nsis --publish always

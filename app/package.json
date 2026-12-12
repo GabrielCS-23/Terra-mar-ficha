@@ -1,0 +1,81 @@
+{
+  "name": "ficha-terra-mar",
+  "productName": "Ficha Terra-Mar",
+  "version": "5.0.1",
+  "description": "Ficha de personagem do RPG Fabulas: Terra-Mar",
+  "main": "main.js",
+  "author": "Fabulas: Terra-Mar",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "verificar": "node verificar-assets.js",
+    "predist": "node verificar-assets.js",
+    "dist": "electron-builder --win dir",
+    "preinstalador": "node verificar-assets.js",
+    "instalador": "electron-builder --win nsis",
+    "prepublicar": "node verificar-assets.js",
+    "publicar": "electron-builder --win nsis --publish always"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.terramar.ficha",
+    "productName": "Ficha Terra-Mar",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "mesa.js",
+      "ficha.html",
+      "carregando.html",
+      "musica-player.html",
+      "assets/**/*",
+      "build/icon.png",
+      "verificar-assets.js",
+      "assets-lista.json",
+      "adblock.js",
+      "herois.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "compression": "store",
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Ficha Terra-Mar",
+      "artifactName": "Ficha-Terra-Mar-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "GabrielCS-23",
+        "repo": "Terra-mar-ficha",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "qrcode": "^1.5.4",
+    "electron-updater": "^6.3.9"
+  }
+}

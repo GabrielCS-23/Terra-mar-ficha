@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fabulas: Terra-Mar</title>
+<style>
+  :root{--ouro:#d8b46a;--ouro-claro:#f6e6bd;--ouro-escuro:#a2762f;--noite:#07111f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--noite);font-family:Georgia,'Times New Roman',serif;color:var(--ouro-claro);user-select:none;-webkit-user-select:none;cursor:default}
+  #palco{position:absolute;inset:0;overflow:hidden;opacity:0;animation:entra .9s ease .05s forwards;transition:opacity .55s ease,transform .7s ease,filter .55s ease}
+  #palco.fim{opacity:0!important;transform:scale(1.035);filter:blur(3px);animation:none}
+
+  /* nações ao fundo, em fusão lenta com leve aproximação */
+  .nacao{position:absolute;inset:-5%;background-size:cover;background-position:center;opacity:0;will-change:opacity,transform;animation:nacao 21s ease-in-out infinite}
+  .nacao:nth-child(1){background-image:url(assets/nacoes/baltraz.jpg);animation-delay:0s}
+  .nacao:nth-child(2){background-image:url(assets/nacoes/dyrania.jpg);animation-delay:3.5s}
+  .nacao:nth-child(3){background-image:url(assets/nacoes/valfrost.jpg);animation-delay:7s}
+  .nacao:nth-child(4){background-image:url(assets/nacoes/tyran.jpg);animation-delay:10.5s}
+  .nacao:nth-child(5){background-image:url(assets/nacoes/ferro-porto.jpg);background-position:center 32%;animation-delay:14s}
+  .nacao:nth-child(6){background-image:url(assets/nacoes/valkaris.jpg);animation-delay:17.5s}
+  @keyframes nacao{0%{opacity:0;transform:scale(1.14) translate3d(1.2%,0,0)}5.5%{opacity:1}17.5%{opacity:1}23%{opacity:0;transform:scale(1.02) translate3d(-1.2%,0,0)}100%{opacity:0;transform:scale(1.02)}}
+
+  /* véus para dar leitura e unidade ao conjunto */
+  .veu{position:absolute;inset:0;pointer-events:none}
+  .veu.a{background:radial-gradient(ellipse at 50% 46%,rgba(7,17,31,.12) 0%,rgba(7,17,31,.58) 58%,rgba(5,11,21,.9) 100%)}
+  .veu.b{background:linear-gradient(180deg,rgba(7,17,31,.78) 0%,rgba(7,17,31,0) 30%,rgba(7,17,31,0) 62%,rgba(7,17,31,.92) 100%)}
+  .veu.c{background:radial-gradient(circle at 50% 46%,rgba(246,230,189,.16),transparent 38%);animation:respira 6s ease-in-out infinite}
+  @keyframes respira{50%{opacity:.55}}
+
+  /* moldura dourada */
+  .moldura{position:absolute;inset:16px;border:1px solid rgba(216,180,106,.55);pointer-events:none;box-shadow:inset 0 0 40px rgba(216,180,106,.08)}
+  .moldura::before{content:'';position:absolute;inset:6px;border:1px solid rgba(216,180,106,.2)}
+  .canto{position:absolute;width:13px;height:13px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ouro-claro),var(--ouro-escuro));box-shadow:0 0 12px rgba(216,180,106,.7)}
+  .canto.tl{left:9.5px;top:9.5px}.canto.tr{right:9.5px;top:9.5px}.canto.bl{left:9.5px;bottom:9.5px}.canto.br{right:9.5px;bottom:9.5px}
+
+  /* partículas */
+  .po{position:absolute;bottom:-12px;width:3px;height:3px;border-radius:50%;background:#fff6d6;box-shadow:0 0 10px 3px rgba(255,236,180,.8);opacity:0;animation:sobe 14s linear infinite}
+  @keyframes sobe{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translate3d(24px,-620px,0) scale(1.15);opacity:0}}
+
+  /* centro: tudo preso ao mesmo eixo */
+  #centro{position:absolute;left:50%;top:46%;width:340px;height:340px;margin:-170px 0 0 -170px;display:grid;place-items:center}
+  #centro>*{grid-area:1/1}
+  .halo{width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(246,230,189,.34),rgba(216,180,106,.08) 48%,transparent 68%);animation:respira 5s ease-in-out infinite}
+  .anel{border-radius:50%;border:1px solid rgba(232,214,168,.45)}
+  .anel.um{width:326px;height:326px;animation:gira 50s linear infinite}
+  .anel.dois{width:282px;height:282px;border:1px dashed rgba(232,214,168,.32);animation:giraVolta 36s linear infinite}
+  .anel.tres{width:236px;height:236px;border:2px solid transparent;border-top-color:var(--ouro-claro);border-right-color:rgba(216,180,106,.35);filter:drop-shadow(0 0 6px rgba(246,230,189,.7));animation:gira 2.2s cubic-bezier(.5,.1,.5,.9) infinite}
+  .anel.quatro{width:262px;height:262px;border:1px solid rgba(216,180,106,.22)}
+  @keyframes gira{to{transform:rotate(360deg)}}@keyframes giraVolta{to{transform:rotate(-360deg)}}
+  .gema{position:absolute;left:50%;width:13px;height:13px;margin-left:-6.5px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ouro-claro),var(--ouro-escuro));box-shadow:0 0 14px rgba(216,180,106,.85)}
+  .gema.t{top:2px}.gema.b{bottom:2px}
+  #disco{width:204px;height:204px;border-radius:50%;background:radial-gradient(circle at 50% 38%,rgba(23,55,90,.92),rgba(7,17,31,.96));border:1px solid rgba(216,180,106,.5);box-shadow:0 0 38px rgba(216,180,106,.28),inset 0 0 30px rgba(0,0,0,.55);display:grid;place-items:center}
+  #logo{width:150px;height:auto;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(246,230,189,.35));animation:flutua 6s ease-in-out infinite,brilho 4s ease-in-out infinite}
+  @keyframes flutua{50%{transform:translateY(-6px)}}
+  @keyframes brilho{50%{filter:drop-shadow(0 4px 14px rgba(0,0,0,.65)) drop-shadow(0 0 30px rgba(246,230,189,.7))}}
+
+  /* textos e progresso */
+  #textos{position:absolute;left:0;right:0;bottom:46px;display:flex;flex-direction:column;align-items:center;gap:9px}
+  #titulo{font-size:16px;letter-spacing:.5em;text-transform:uppercase;color:var(--ouro-claro);text-shadow:0 2px 16px rgba(5,11,21,.95);padding-left:.5em}
+  #frase{height:15px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,251,240,.62);transition:opacity .35s ease,transform .35s ease;padding-left:.3em}
+  #frase.troca{opacity:0;transform:translateY(5px)}
+  #trilho{position:relative;width:340px;height:5px;margin-top:6px;background:rgba(7,17,31,.7);border:1px solid rgba(185,143,71,.6);overflow:hidden;box-shadow:0 0 14px rgba(216,180,106,.18)}
+  #barra{position:absolute;left:0;top:0;bottom:0;width:6%;background:linear-gradient(90deg,var(--ouro-escuro),var(--ouro-claro));box-shadow:0 0 12px rgba(246,230,189,.8);transition:width .7s cubic-bezier(.3,.8,.3,1)}
+  #barra::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:varre 1.6s ease-in-out infinite}
+  @keyframes varre{to{transform:translateX(100%)}}
+  #versao{position:absolute;right:30px;bottom:26px;font-size:10px;letter-spacing:.24em;color:rgba(232,214,168,.4)}
+  @keyframes entra{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.nacao:nth-child(1){opacity:1}}
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="nacao"></div><div class="nacao"></div><div class="nacao"></div><div class="nacao"></div><div class="nacao"></div><div class="nacao"></div>
+  <div class="veu a"></div><div class="veu b"></div><div class="veu c"></div>
+  <span class="po" style="left:12%;animation-delay:0s"></span><span class="po" style="left:25%;animation-delay:3s;animation-duration:18s"></span>
+  <span class="po" style="left:38%;animation-delay:6s"></span><span class="po" style="left:61%;animation-delay:1.5s;animation-duration:17s"></span>
+  <span class="po" style="left:74%;animation-delay:8s"></span><span class="po" style="left:88%;animation-delay:4.5s;animation-duration:19s"></span>
+  <div class="moldura"></div>
+  <i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+
+  <div id="centro">
+    <div class="halo"></div>
+    <div class="anel um"><i class="gema t"></i><i class="gema b"></i></div>
+    <div class="anel dois"></div>
+    <div class="anel quatro"></div>
+    <div class="anel tres"></div>
+    <div id="disco"><img id="logo" src="assets/logo-terramar-branco.png" alt="Terra-Mar"></div>
+  </div>
+
+  <div id="textos">
+    <div id="titulo">Fabulas · Terra-Mar</div>
+    <div id="frase">Despertando as nações</div>
+    <div id="trilho"><div id="barra"></div></div>
+  </div>
+  <div id="versao"></div>
+</div>
+<script>
+  // Chamadas pelo processo principal: __prog(0..1) avança a barra; __sair() encerra com fusão.
+  var frases = ["Despertando as nações","Afiando as lâminas","Consultando os mapas","Preparando a ficha do herói"];
+  var fi = 0, ft = null;
+  function proxima(){
+    var f = document.getElementById("frase"); f.classList.add("troca");
+    setTimeout(function(){ fi = (fi + 1) % frases.length; f.textContent = frases[fi]; f.classList.remove("troca"); }, 360);
+  }
+  ft = setInterval(proxima, 1700);
+  window.__prog = function(p){ document.getElementById("barra").style.width = Math.max(6, Math.min(100, Math.round(p * 100))) + "%"; };
+  window.__versao = function(v){ document.getElementById("versao").textContent = v ? "v" + v : ""; };
+  window.__sair = function(){ clearInterval(ft); document.getElementById("palco").classList.add("fim"); };
+</script>
+</body>
+</html>
