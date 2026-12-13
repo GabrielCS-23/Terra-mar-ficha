@@ -106,6 +106,18 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.6.1 — Player de música
+
+- **Sem travada ao adicionar música:** adicionar, mover ou remover uma faixa que não está tocando não faz mais a música atual saltar para todos (antes, qualquer mudança na lista forçava um salto e o YouTube carregava de novo). A lista na tela só cria o que entrou e só tira o que saiu, sem piscar.
+- **YouTube sem lagadas:** a sincronia só corrige uma diferença grande (mais de 4 s), com a música tocando firme e sem corrigir de novo logo em seguida — antes, com internet oscilando, ela saltava no meio do carregamento e o YouTube entrava num ciclo de engasgos. Enquanto carrega, o cartão mostra "carregando…".
+- **Troca de faixa mais rápida:** um player do YouTube só, reaproveitado de música em música (antes era recriado a cada faixa), com a API do YouTube carregada logo que o player abre.
+- **Vídeos de gravadora (sem incorporação):** a janela do YouTube é reaproveitada entre faixas (antes o youtube.com inteiro abria de novo a cada música), fica pausada um tempo em vez de fechar ao parar, toca em 144p enquanto escondida (o áudio do YouTube não depende da qualidade do vídeo — menos banda, menos carregamento) e o app lembra quais vídeos não aceitam o player embutido, indo direto para a janela.
+- **Bloqueador de anúncios mais forte:**
+  - mais 20 endereços de anúncio e rastreio cortados (de 22 para 42);
+  - a janela do YouTube fica muda no mesmo instante em que um anúncio começa;
+  - o pulador vigia só o player (antes acordava a cada mudança da página do YouTube, que muda o tempo todo): reage ao anúncio na hora, avança até o fim em 16×, clica em "Pular" e, se a duração do anúncio ainda não chegou, avança assim que chegar;
+  - o aviso "bloqueador de anúncios detectado" do YouTube some e a música continua.
+
 ### Novidades da 5.6 — Redesign, fase 5: acabamento e verificação
 
 - **Prévias das aparências em Opções:** quatro cartões com uma miniatura de cada paleta (Terra-Mar de dia, Terra-Mar estrelado, Blood e Oblivion). Um clique troca a aparência; o cartão em uso ganha o selo "Em uso" e o brilho de metal. Os interruptores continuam embaixo.

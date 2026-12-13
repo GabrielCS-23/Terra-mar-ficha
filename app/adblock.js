@@ -15,7 +15,6 @@ const PADROES = [
   "*://*.adservice.google.com/*",
   "*://*.2mdn.net/*",
   "*://*.imasdk.googleapis.com/*",
-  "*://*.youtube.com/api/stats/ads*",
   "*://*.youtube.com/api/stats/qoe*adformat*",
   "*://*.youtube.com/pagead/*",
   "*://*.youtube.com/ptracking*",
@@ -25,6 +24,27 @@ const PADROES = [
   "*://*.youtube-nocookie.com/pagead/*",
   "*://*.youtube-nocookie.com/ptracking*",
   "*://*.youtube-nocookie.com/youtubei/v1/log_event*",
+  "*://*.google.com/pagead/*",
+  "*://*.youtube.com/api/stats/ads*",
+  "*://*.youtube.com/pcs/activeview*",
+  "*://*.youtube.com/pagead/viewthroughconversion/*",
+  "*://*.adnxs.com/*",
+  "*://*.amazon-adsystem.com/*",
+  "*://*.moatads.com/*",
+  "*://*.scorecardresearch.com/*",
+  "*://*.criteo.com/*",
+  "*://*.criteo.net/*",
+  "*://*.taboola.com/*",
+  "*://*.outbrain.com/*",
+  "*://*.adsrvr.org/*",
+  "*://*.rubiconproject.com/*",
+  "*://*.pubmatic.com/*",
+  "*://*.casalemedia.com/*",
+  "*://*.openx.net/*",
+  "*://*.quantserve.com/*",
+  "*://*.adform.net/*",
+  "*://*.smartadserver.com/*",
+  "*://*.teads.tv/*",
   "*://*.ads.spotify.com/*",
   "*://*.spclient.wg.spotify.com/ads/*",
   "*://*.adeventtracker.spotify.com/*"
@@ -41,7 +61,7 @@ function bloqueia(url) { return REGEX.some(r => r.test(String(url || ""))); }
 
 // vigia que roda dentro do player do YouTube (quadro do player ou a janela do YouTube)
 const VIGIA = `(() => {
-  if (window.__tmAntiAds) return "ja"; window.__tmAntiAds = true;
+  if (window.__tmAntiAds || window.__tmSemAds) return "ja"; window.__tmAntiAds = true;
   const css = document.createElement("style");
   css.textContent = ".ytp-ad-overlay-container,.ytp-ad-overlay-slot,.ytp-ad-image-overlay,.video-ads .ytp-ad-overlay-ad-info-dialog-container,#player-ads,#masthead-ad,ytd-promoted-sparkles-web-renderer,ytd-display-ad-renderer,ytd-companion-slot-renderer,ytd-action-companion-ad-renderer,ytd-in-feed-ad-layout-renderer,ytd-ad-slot-renderer,.ytd-banner-promo-renderer,tp-yt-paper-dialog:has(ytd-enforcement-message-view-model){display:none!important}";
   (document.head || document.documentElement).appendChild(css);
@@ -102,23 +122,60 @@ const PODA = `(() => {
   css.textContent = ".ad-showing video,.ad-interrupting video{opacity:0!important}.ad-showing .ytp-ad-player-overlay,.ytp-ad-module,.ytp-ad-overlay-container,.ytp-ad-image-overlay,.ytp-ad-text-overlay,.video-ads,#player-ads,ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytd-banner-promo-renderer,ytd-promoted-sparkles-web-renderer,ytd-display-ad-renderer,ytd-companion-slot-renderer{display:none!important}";
   const poeCss = () => { try { (document.head || document.documentElement).appendChild(css); } catch (e) {} };
   if (document.documentElement) poeCss(); else document.addEventListener("readystatechange", poeCss, { once: true });
-  let pulados = 0;
+  // Pulador: vigia só o elemento do player (não a página inteira, que muda o tempo todo e pesava).
+  // Quando o anúncio começa (classe ad-showing), no mesmo instante: mudo, invisível, avança até o fim em 16x
+  // e clica em "Pular". Se a duração do anúncio ainda não chegou, avança assim que ela chegar.
+  let pulados = 0, pl = null, obs = null, vAd = null, emAd = false;
+  window.__tmPulaN = 0;
+  const PULAR = ".ytp-ad-skip-button,.ytp-ad-skip-button-modern,.ytp-skip-ad-button,.ytp-ad-skip-button-container button,.ytp-ad-skip-button-slot button,button[id^='skip-button'],.ytp-skip-ad button";
+  const fimAd = () => { try { const v = vAd; if (v && emAd && isFinite(v.duration) && v.duration > 0) v.currentTime = Math.max(0, v.duration - 0.05); } catch (e) {} };
   const pula = () => {
+    window.__tmPulaN++;
     try {
-      const pl = document.querySelector(".html5-video-player"); if (!pl) return;
+      if (!pl || !pl.isConnected) return;
       const ad = pl.classList.contains("ad-showing") || pl.classList.contains("ad-interrupting");
       const v = pl.querySelector("video");
-      const b = document.querySelector(".ytp-ad-skip-button,.ytp-ad-skip-button-modern,.ytp-skip-ad-button,.ytp-ad-skip-button-container button,button[id^='skip-button']");
-      if (b) { b.click(); pulados++; }
-      if (ad && v) { v.muted = true; v.__tmMudo = true; if (isFinite(v.duration) && v.duration > 0) v.currentTime = Math.max(0, v.duration - 0.05); v.playbackRate = 16; pulados++; }
-      else if (v && v.__tmMudo) { v.__tmMudo = false; v.playbackRate = 1; v.muted = false; }
-      document.querySelectorAll(".ytp-ad-overlay-close-button").forEach(x => x.click());
+      if (ad) {
+        const b = pl.querySelector(PULAR) || document.querySelector(PULAR);
+        if (b) { try { b.click(); } catch (e) {} pulados++; }
+        if (v) {
+          if (!emAd) { emAd = true; pulados++; }
+          v.muted = true; v.__tmMudo = true; v.playbackRate = 16;
+          if (vAd !== v) { vAd = v; v.addEventListener("durationchange", fimAd); v.addEventListener("loadedmetadata", fimAd); }
+          fimAd();
+        }
+        pl.querySelectorAll(".ytp-ad-overlay-close-button").forEach(x => x.click());
+      } else if (emAd || (v && v.__tmMudo)) {
+        emAd = false;
+        if (v && v.__tmMudo) { v.__tmMudo = false; v.playbackRate = 1; v.muted = false; }
+      }
     } catch (e) {}
     window.__tmPulados = pulados;
   };
-  const olha = () => { try { new MutationObserver(pula).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true }); } catch (e) {} };
-  if (document.documentElement) olha(); else document.addEventListener("readystatechange", olha, { once: true });
-  setInterval(pula, 200);
+  // aviso "bloqueador de anúncios detectado": some, e a música continua
+  const aviso = () => {
+    try {
+      const d = document.querySelector("ytd-enforcement-message-view-model");
+      if (!d) return;
+      const dlg = d.closest("tp-yt-paper-dialog") || d;
+      dlg.remove(); document.querySelectorAll("tp-yt-iron-overlay-backdrop").forEach(x => x.remove());
+      const v = document.querySelector(".html5-video-player video"); if (v && v.paused) { const r = v.play(); if (r && r.catch) r.catch(() => {}); }
+    } catch (e) {}
+  };
+  // acha o player (e o novo, se a página trocar de player) e passa a vigiar só a classe dele
+  const prende = () => {
+    try {
+      const novo = document.querySelector(".html5-video-player");
+      if (novo && novo !== pl) {
+        pl = novo; if (obs) obs.disconnect();
+        obs = new MutationObserver(pula); obs.observe(pl, { attributes: true, attributeFilter: ["class"] });
+        pula();
+      }
+    } catch (e) {}
+  };
+  // relógio leve: procura o player, clica "Pular" enquanto houver anúncio e fecha o aviso
+  setInterval(() => { prende(); if (emAd || (pl && pl.classList.contains("ad-showing"))) pula(); aviso(); }, 250);
+  if (document.documentElement) prende(); else document.addEventListener("readystatechange", prende, { once: true });
   return "ok";
 })();`;
 

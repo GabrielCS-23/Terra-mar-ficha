@@ -11,6 +11,11 @@
   var vol = 70, mudo = false, video = false, titulos = {}, ui = {}, confLimpar = false, ultAtual = null;
   // vídeos do YouTube com incorporação desligada tocam pela página do YouTube (só no app desktop)
   var modo = "quadro", bloqueadosYT = {}, emAnuncio = false;
+  // sincronia: quando a faixa voltou a tocar e quando foi o último salto de correção
+  var tocandoDesde = 0, ultSalto = 0;
+  // vídeos sem incorporação já conhecidos vão direto para a página do YouTube (sem tentar o quadro antes)
+  try{ bloqueadosYT = JSON.parse(root.localStorage.getItem("tmo:ytSemQuadro")||"{}") || {}; }catch(e){ bloqueadosYT = {}; }
+  function lembraBloqueado(ref){ bloqueadosYT[ref] = 1; try{ var ks = Object.keys(bloqueadosYT); if(ks.length>300) ks.slice(0, ks.length-300).forEach(function(k){ delete bloqueadosYT[k]; }); root.localStorage.setItem("tmo:ytSemQuadro", JSON.stringify(bloqueadosYT)); }catch(e){} }
   function desk(){ var d = root.terramarDesktop; return d && d.ytCmd && d.aoYt ? d : null; }
 
   try{ var v0 = parseInt(root.localStorage.getItem("tmo:musVol"),10); if(isFinite(v0)) vol = Math.max(0,Math.min(100,v0)); }catch(e){}
@@ -22,6 +27,8 @@
   function cmd(o){ var c = cli(); if(c && c.papel==="mestre") c.musica(o); }
   function hms(ms){ ms = Math.max(0, Math.floor((ms||0)/1000)); var h = Math.floor(ms/3600), m = Math.floor(ms%3600/60), s = ms%60; return (h ? h+":"+(m<10?"0":"") : "")+m+":"+(s<10?"0":"")+s; }
   function alvoPos(){ return M.tocando ? M.pos + (Date.now()-recebido) : M.pos; }
+  // onde o player local deve estar agora (a última posição informada + o tempo desde então, se tocando)
+  function posLocal(){ return P.pos + (P.tocando ? Math.max(0, Date.now()-P.t) : 0); }
   function atual(){ return M.atual>=0 ? M.lista[M.atual] : null; }
   var TIPO = { yt:"YouTube", sp:"Spotify", audio:"Áudio" };
   function nomeDe(it){ return it ? (it.titulo || (it.tipo==="yt" ? "YouTube · "+it.ref : it.tipo==="sp" ? "Spotify · "+it.ref.split("/")[0] : "Áudio")) : ""; }
@@ -53,6 +60,7 @@
       ".tmu .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.tmu .eq i{display:block;width:3px;border-radius:1px;background:#d8b46a;height:3px;transition:height .3s}",
       ".tmu.tocando .eq i{animation:tmuEq .8s ease-in-out infinite}.tmu.tocando .eq i:nth-child(2){animation-delay:.15s}.tmu.tocando .eq i:nth-child(3){animation-delay:.3s}.tmu.tocando .eq i:nth-child(4){animation-delay:.45s}",
       "@keyframes tmuEq{0%,100%{height:3px}50%{height:14px}}",
+      ".tmu.carregando .eq i{animation:tmuEq 1.8s ease-in-out infinite!important;opacity:.55}.tmu.carregando .sub span:last-child{color:#f6e6bd}",
       ".tmu .pb{height:8px;background:#06121f;border:1px solid #2c4a6b;border-radius:4px;margin-top:11px;position:relative;overflow:hidden}.tmu .pb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b98f47,#f6e6bd);width:0;transition:width .5s linear}",
       ".tmu .pb.m{cursor:pointer;transition:height .15s,margin .15s}.tmu .pb.m:hover{height:11px;margin-top:9px;margin-bottom:-2px}.tmu .tm{display:flex;justify-content:space-between;font-size:11px;color:#9db1c7;margin-top:4px;font-variant-numeric:tabular-nums}",
       ".tmu .pe{color:#ffb3bf;font-size:11px;margin-top:5px;line-height:1.4}",
@@ -95,7 +103,7 @@
   function paraJanela(ref){
     var d = desk(), it = atual();
     if(!d || !it || it.tipo!=="yt" || it.ref!==ref) return false;
-    bloqueadosYT[ref] = 1;
+    lembraBloqueado(ref);
     if(modo!=="janela"){ try{ quadro && quadro.contentWindow && quadro.contentWindow.postMessage({ tm:"musica", c:"parar" }, "*"); }catch(e){} }
     modo = "janela"; P.erro = ""; P.pronto = false; emAnuncio = false;
     d.ytCmd({ c:"load", ref:ref, vol:volEf() }).catch(function(){});
@@ -117,7 +125,13 @@
     aoEvento(m);
   });
   function aoEvento(m){
-    if(m.e==="tempo"){ P.pos = m.pos||0; P.dur = m.dur||P.dur; P.tocando = !!m.tocando; P.t = Date.now(); return; }
+    if(m.e==="tempo"){
+      var antes = P.carregando;
+      if(m.tocando && !P.tocando) tocandoDesde = Date.now();
+      P.pos = m.pos||0; P.dur = m.dur||P.dur; P.tocando = !!m.tocando; P.carregando = !!m.carregando; P.t = Date.now();
+      if(antes!==P.carregando) estadoTxt();
+      return;
+    }
     if(m.e==="pronto"){
       P.pronto = true; if(m.dur) P.dur = m.dur; P.erro = "";
       var it = atual(); if(it && m.titulo && !it.titulo && ehMestre()){ it.titulo = m.titulo; cmd({ k:"titulo", id:it.id, titulo:m.titulo }); }
@@ -140,12 +154,14 @@
     if(!it){ if(curId){ enviaPlayer({ c:"parar" }); saiDaJanela(); curId = null; P = { pos:0, dur:0, tocando:false, pronto:false, erro:"", t:0 }; } return; }
     garanteQuadro();
     if(curId!==it.id){
-      curId = it.id; P = { pos:0, dur:0, tocando:false, pronto:false, erro:"", t:0 };
+      curId = it.id; P = { pos:0, dur:0, tocando:false, pronto:false, erro:"", t:0 }; ultSalto = 0;
       saiDaJanela();
       if(it.tipo==="yt" && bloqueadosYT[it.ref] && paraJanela(it.ref)) return;
       enviaPlayer({ c:"load", tipo:it.tipo, ref:it.ref }); enviaPlayer({ c:"vol", v:volEf() }); duro = true;
     }
-    if(duro) enviaPlayer({ c:"seek", ms:alvoPos() });
+    // mesma faixa e já perto de onde a mesa está: não salta (um salto faz o YouTube carregar de novo e soluçar)
+    else if(duro && P.pronto && P.dur>0 && Date.now()-P.t<2500 && Math.abs(posLocal()-alvoPos())<2500) duro = false;
+    if(duro){ ultSalto = Date.now(); enviaPlayer({ c:"seek", ms:alvoPos() }); }
     enviaPlayer({ c: M.tocando ? "play" : "pause" });
   }
   function resolveTitulo(it){
@@ -155,6 +171,7 @@
     var ac = typeof AbortController==="function" ? new AbortController() : null, tm = setTimeout(function(){ try{ ac && ac.abort(); }catch(e){} }, 5000);
     fetch(u, ac ? { signal:ac.signal } : {}).then(function(r){ return r.json(); }).then(function(j){ clearTimeout(tm); if(j && j.title) cmd({ k:"titulo", id:it.id, titulo:String(j.title).slice(0,120) }); }).catch(function(){ clearTimeout(tm); });
   }
+  var ultSigT = null;
   function aoMsg(m){
     if(!m) return;
     var antes = atual() && atual().id;
@@ -165,12 +182,20 @@
     var it = atual();
     if(it && it.id!==antes && M.tocando && !ehMestre()){ try{ root.__terramarAviso && root.__terramarAviso("♪ Tocando agora: "+nomeDe(it)); }catch(e){} }
     M.lista.forEach(resolveTitulo);
-    atualiza(); try{ root.__terramarPintar && root.__terramarPintar(); }catch(e){}
+    atualiza();
+    // o ícone de música na barra só muda quando muda o que toca; mexer na lista não precisa repintar a mesa
+    var sigT = (it ? it.id : "")+"|"+M.tocando;
+    if(sigT!==ultSigT){ ultSigT = sigT; try{ root.__terramarPintar && root.__terramarPintar(); }catch(e){} }
   }
+  // sincronia: corrige só uma deriva grande, com a faixa tocando firme há alguns segundos e sem corrigir de novo logo
+  // em seguida (com internet lenta, saltar durante o carregamento fazia o YouTube carregar de novo — o "lag" em ciclo)
   setInterval(function(){
     if(!curId || !M.tocando || !P.pronto) return;
-    if(!P.tocando){ enviaPlayer({ c:"play" }); return; }
-    if(P.dur>0 && Math.abs(P.pos-alvoPos())>2500 && Date.now()-P.t<1500) enviaPlayer({ c:"seek", ms:alvoPos() });
+    if(!P.tocando){ if(!P.carregando && !emAnuncio) enviaPlayer({ c:"play" }); return; }
+    var agora = Date.now();
+    if(P.dur>0 && agora-P.t<1500 && agora-tocandoDesde>4000 && agora-ultSalto>12000 && Math.abs(posLocal()-alvoPos())>4000){
+      ultSalto = agora; enviaPlayer({ c:"seek", ms:alvoPos() });
+    }
   }, 4000);
 
   // ---------- aba ----------
@@ -181,36 +206,63 @@
     // cartão
     ui.np.style.display = it ? "flex" : "none"; ui.vazio.style.display = it ? "none" : "block";
     if(it){
-      ui.ti.textContent = nomeDe(it);
-      ui.st.textContent = (TIPO[it.tipo]||"")+" · "+(M.tocando ? "tocando" : "pausada")+(M.loop==="faixa" ? " · repete a faixa" : (M.loop==="lista" ? " · repete a lista" : ""));
+      if(ui.ti.textContent!==nomeDe(it)) ui.ti.textContent = nomeDe(it);
+      estadoTxt();
       var cap = it.tipo==="yt" ? "url(https://i.ytimg.com/vi/"+it.ref+"/mqdefault.jpg)" : "";
       if(ui.th.dataset.cap!==cap){ ui.th.dataset.cap = cap; ui.th.style.backgroundImage = cap; ui.th.textContent = cap ? "" : (it.tipo==="sp" ? "♫" : "♪"); }
       ui.pe.textContent = P.erro; ui.pe.style.display = P.erro ? "block" : "none";
     }
-    // lista
-    var sig = M.lista.map(function(x){ return x.id+"|"+x.titulo; }).join(",")+"#"+M.atual+"#"+mestre;
-    if(ui.sig!==sig){
-      ui.sig = sig; ui.ls.textContent = "";
-      if(!M.lista.length) ui.ls.appendChild(E("div","dica", mestre ? "A lista está vazia. Cole um link acima." : "O mestre ainda não adicionou músicas."));
-      M.lista.forEach(function(x, i){
-        var li = E("div","it"+(i===M.atual?" at":"")+(mestre?" m":""));
-        li.appendChild(E("span",null, i===M.atual ? (M.tocando?"▶":"❚❚") : String(i+1)));
-        li.appendChild(E("span","n",nomeDe(x))); li.appendChild(E("em",null,TIPO[x.tipo]||""));
-        if(mestre){
-          li.onclick = function(){ cmd({ k:"tocar", id:x.id }); };
-          [["▲",-1,"Subir"],["▼",1,"Descer"],["✕",0,"Remover"]].forEach(function(b){
-            var bt = E("button",null,b[0]); bt.title = b[2]; bt.setAttribute("aria-label",b[2]+" "+nomeDe(x));
-            bt.onclick = function(e){ e.stopPropagation(); if(b[1]) cmd({ k:"mover", id:x.id, d:b[1] }); else cmd({ k:"rem", id:x.id }); };
-            li.appendChild(bt);
-          });
-        }
-        ui.ls.appendChild(li);
-      });
-    }
+    // lista: atualizada por diferença — itens que já estão na tela ficam (sem piscar nem animar de novo);
+    // só o que entrou é criado e só o que saiu é removido
+    listaPinta(mestre);
     if(ui.pp) ui.pp.textContent = M.tocando ? "❚❚ Pausar" : "▶ Tocar";
     if(ui.lp) ui.lp.textContent = M.loop==="faixa" ? "🔂 Repete a faixa" : (M.loop==="lista" ? "🔁 Repete a lista" : "➡ Sem repetição");
     if(ui.lm) ui.lm.textContent = confLimpar ? "Confirmar limpar" : "Limpar lista";
     tempo();
+  }
+  function estadoTxt(){
+    var it = atual(); if(!it || !ui.st || !ui.raiz || !ui.raiz.isConnected) return;
+    var est = emAnuncio ? "pulando anúncio…" : (M.tocando && (!P.pronto || P.carregando) ? "carregando…" : (M.tocando ? "tocando" : "pausada"));
+    var txt = (TIPO[it.tipo]||"")+" · "+est+(M.loop==="faixa" ? " · repete a faixa" : (M.loop==="lista" ? " · repete a lista" : ""));
+    if(ui.st.textContent!==txt) ui.st.textContent = txt;
+    ui.raiz.classList.toggle("carregando", M.tocando && (!P.pronto || !!P.carregando || emAnuncio));
+  }
+  function itemNovo(x, mestre){
+    var li = E("div","it"+(mestre?" m":"")); li._id = x.id;
+    li._num = E("span"); li.appendChild(li._num);
+    li._nome = E("span","n"); li.appendChild(li._nome); li.appendChild(E("em",null,TIPO[x.tipo]||""));
+    if(mestre){
+      li.onclick = function(){ cmd({ k:"tocar", id:li._id }); };
+      [["▲",-1,"Subir"],["▼",1,"Descer"],["✕",0,"Remover"]].forEach(function(b){
+        var bt = E("button",null,b[0]); bt.title = b[2]; bt._rot = b[2];
+        bt.onclick = function(e){ e.stopPropagation(); if(b[1]) cmd({ k:"mover", id:li._id, d:b[1] }); else cmd({ k:"rem", id:li._id }); };
+        li.appendChild(bt);
+      });
+    }
+    return li;
+  }
+  function listaPinta(mestre){
+    var ls = ui.ls; if(!ls) return;
+    if(ui.lsMestre!==mestre){ ui.lsMestre = mestre; ls.textContent = ""; ui.lsMapa = {}; }
+    var mapa = ui.lsMapa || (ui.lsMapa = {});
+    var vazio = ls.querySelector(".dica");
+    if(!M.lista.length){
+      Object.keys(mapa).forEach(function(k){ if(mapa[k].parentNode) mapa[k].parentNode.removeChild(mapa[k]); }); ui.lsMapa = {};
+      if(!vazio) ls.appendChild(E("div","dica", mestre ? "A lista está vazia. Cole um link acima." : "O mestre ainda não adicionou músicas."));
+      return;
+    }
+    if(vazio) vazio.parentNode.removeChild(vazio);
+    var vivos = {};
+    M.lista.forEach(function(x, i){
+      vivos[x.id] = 1;
+      var li = mapa[x.id]; if(!li){ li = itemNovo(x, mestre); mapa[x.id] = li; }
+      var cls = "it"+(i===M.atual?" at":"")+(mestre?" m":""); if(li.className!==cls) li.className = cls;
+      var num = i===M.atual ? (M.tocando?"▶":"❚❚") : String(i+1); if(li._num.textContent!==num) li._num.textContent = num;
+      var nm = nomeDe(x); if(li._nome.textContent!==nm){ li._nome.textContent = nm; [].forEach.call(li.querySelectorAll("button"), function(bt){ bt.setAttribute("aria-label", bt._rot+" "+nm); }); }
+      // só mexe na posição se estiver fora do lugar (mover um nó reinicia a animação dele)
+      if(ls.children[i]!==li) ls.insertBefore(li, ls.children[i]||null);
+    });
+    Object.keys(mapa).forEach(function(k){ if(!vivos[k]){ var li = mapa[k]; if(li.parentNode) li.parentNode.removeChild(li); delete mapa[k]; } });
   }
   function tempo(){
     var r = ui.raiz; if(!r || !r.isConnected || !ui.pbi) return;
@@ -272,7 +324,7 @@
     cCtl.appendChild(ex);
     cCtl.appendChild(E("div","dica","Volume e silêncio valem só para você. No Spotify o volume é controlado dentro do próprio player (botão acima) e a música completa exige entrar na sua conta Spotify ali."));
     var cLs = cartao("Lista de m\u00fasicas"); ui.ls = E("div","ls"); cLs.appendChild(ui.ls);
-    ui.sig = ""; atualiza();
+    ui.lsMapa = {}; ui.lsMestre = null; atualiza();
   }
   function parar(){ M = { lista:[], atual:-1, tocando:false, loop:"nenhum", pos:0, rev:0 }; aplicadoRev = -1; aplicar(false); curId = null; }
 

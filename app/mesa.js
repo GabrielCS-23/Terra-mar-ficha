@@ -878,15 +878,16 @@ function criarMesa(opcoes) {
       if (!tit && a.tipo === "audio") { try { tit = decodeURIComponent(new URL(a.url).pathname.split("/").pop() || "").replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[_-]+/g, " ").slice(0, 120); } catch (e) {} }
       const item = Object.assign({ id: "m" + sorteio(7, "abcdefghjkmnpqrstuvwxyz23456789") }, a, { titulo: tit });
       musica.lista.push(item);
-      if (m.tocar) { tocarMusica(musica.lista.length - 1); anota("musica", "♪ " + (item.titulo || "música sem título")); }
-      return musicaMudou();
+      if (m.tocar) { tocarMusica(musica.lista.length - 1); anota("musica", "♪ " + (item.titulo || "música sem título")); return musicaMudou(); }
+      // só entrou na lista: o que está tocando não mudou, então a posição não muda de versão (ninguém salta na faixa)
+      return musicaMudou(false);
     }
     if (k === "rem") {
       const i = idx(m.id); if (i < 0) return;
       musica.lista.splice(i, 1);
-      if (i === musica.atual) { musica.atual = -1; musica.tocando = false; musica.base = 0; }
-      else if (i < musica.atual) musica.atual--;
-      return musicaMudou();
+      if (i === musica.atual) { musica.atual = -1; musica.tocando = false; musica.base = 0; return musicaMudou(); }
+      if (i < musica.atual) musica.atual--;
+      return musicaMudou(false);
     }
     if (k === "limpar") { musica.lista = []; musica.atual = -1; musica.tocando = false; musica.base = 0; return musicaMudou(); }
     if (k === "tocar") { const i = idx(m.id); if (i < 0) return; tocarMusica(i); anota("musica", "♪ " + (musica.lista[i].titulo || "música sem título")); return musicaMudou(); }

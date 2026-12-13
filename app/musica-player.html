@@ -32,43 +32,66 @@ html,body{margin:0;height:100%;background:#050d16;overflow:hidden;font:600 13px 
   }
 
   // ---- YouTube ----
-  var ytPronto = false, ytFila = [];
-  function carregaYT(fn){
+  // Um player só, reaproveitado de faixa em faixa (cueVideoById): trocar de música não recria o quadro do
+  // YouTube (antes cada faixa nova esperava a página do player carregar de novo).
+  var ytPronto = false, ytFila = [], ytApiErro = false;
+  function carregaYT(fn, silencioso){
     if(window.YT && YT.Player){ fn(); return; }
     ytFila.push(fn);
-    if(document.getElementById("yt-api")) return;
+    if(document.getElementById("yt-api")){ if(ytApiErro && !silencioso) erro("Sem acesso ao YouTube. Confira a internet."); return; }
     window.onYouTubeIframeAPIReady = function(){ ytPronto = true; ytFila.splice(0).forEach(function(f){ f(); }); };
-    var s = document.createElement("script"); s.id = "yt-api"; s.src = "https://www.youtube.com/iframe_api"; s.onerror = function(){ erro("Sem acesso ao YouTube. Confira a internet."); };
+    var s = document.createElement("script"); s.id = "yt-api"; s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = function(){ ytApiErro = true; if(!silencioso) erro("Sem acesso ao YouTube. Confira a internet."); };
     document.head.appendChild(s);
+  }
+  var Y = { p:null, pronto:false, fila:[], criando:false, cb:null };
+  function ytPlayer(fn, silencioso){
+    if(Y.p && Y.pronto){ fn(); return; }
+    // a API não carregou antes (sem internet no pré-carregamento): tenta de novo agora
+    if(Y.criando && ytApiErro && !silencioso){ var v = document.getElementById("yt-api"); if(v) v.parentNode.removeChild(v); ytApiErro = false; Y.criando = false; }
+    Y.fila.push(fn);
+    if(Y.criando) return; Y.criando = true;
+    carregaYT(function(){
+      var el = document.getElementById("yt"); el.textContent = ""; var alvo = document.createElement("div"); el.appendChild(alvo);
+      Y.p = new YT.Player(alvo, { width:"100%", height:"100%",
+        playerVars:{ autoplay:0, controls:1, rel:0, playsinline:1, modestbranding:1, iv_load_policy:3, enablejsapi:1, disablekb:1, fs:1 },
+        events:{
+          onReady:function(){ Y.pronto = true; Y.fila.splice(0).forEach(function(f){ try{ f(); }catch(e){} }); },
+          onStateChange:function(ev){ if(Y.cb) Y.cb.estado(ev.data); },
+          onError:function(ev){ if(Y.cb) Y.cb.erro(ev.data); }
+        } });
+    }, silencioso);
   }
   function engYT(id){
     mostra("yt");
-    var el = document.getElementById("yt"); el.textContent = ""; var alvo = document.createElement("div"); el.appendChild(alvo);
-    var p = null, pronto = false, fila = [], morto = false, t = null;
+    var pronto = false, fila = [], morto = false, t = null, st = -1, eu = {};
     function quando(f){ if(pronto) f(); else fila.push(f); }
-    carregaYT(function(){
+    function dados(){ var d = {}; try{ d = Y.p.getVideoData() || {}; }catch(e){} return d; }
+    function avisaPronto(){ var dur = 0; try{ dur = (Y.p.getDuration()||0)*1000; }catch(e){} enviar({ e:"pronto", dur:dur, titulo:dados().title||"" }); }
+    ytPlayer(function(){
       if(morto) return;
-      p = new YT.Player(alvo, { width:"100%", height:"100%", videoId:id,
-        playerVars:{ autoplay:0, controls:1, rel:0, playsinline:1, modestbranding:1, iv_load_policy:3, enablejsapi:1 },
-        events:{
-          onReady:function(){ pronto = true; try{ p.setVolume(vol); }catch(e){} var d = {}; try{ d = p.getVideoData() || {}; }catch(e){}
-            enviar({ e:"pronto", dur:(p.getDuration()||0)*1000, titulo:d.title||"" }); fila.splice(0).forEach(function(f){ f(); }); },
-          onStateChange:function(ev){
-            if(ev.data===0) enviar({ e:"fim" });
-            if(ev.data===1){ var d={}; try{ d=p.getVideoData()||{}; }catch(e){} enviar({ e:"pronto", dur:(p.getDuration()||0)*1000, titulo:d.title||"" }); }
-          },
-          onError:function(ev){
-            var c = ev.data;
-            // incorporação desligada pelo dono do vídeo: avisa a ficha, que toca pela página do YouTube (app)
-            if(c===101||c===150||c===153){ msg.textContent = ""; enviar({ e:"bloqueadoYT", ref:id }); return; }
-            erro(c===100 ? "Vídeo removido ou privado." : "Erro ao tocar o vídeo ("+c+").");
-          }
-        } });
-      t = setInterval(function(){ if(!pronto) return; try{ enviar({ e:"tempo", pos:p.getCurrentTime()*1000, dur:(p.getDuration()||0)*1000, tocando:p.getPlayerState()===1 }); }catch(e){} }, 500);
+      Y.cb = { dono:eu,
+        estado:function(s){
+          if(morto) return; st = s;
+          // 5 = pronta para tocar (cue), 1 = tocando, 2 = pausada: qualquer um deles libera os comandos
+          if(!pronto && (s===5 || s===1 || s===2)){ pronto = true; try{ Y.p.setVolume(vol); }catch(e){} avisaPronto(); fila.splice(0).forEach(function(f){ f(); }); }
+          if(s===1) avisaPronto();
+          if(s===0) enviar({ e:"fim" });
+        },
+        erro:function(c){
+          if(morto) return;
+          // incorporação desligada pelo dono do vídeo: avisa a ficha, que toca pela página do YouTube (app)
+          if(c===101||c===150||c===153){ msg.textContent = ""; enviar({ e:"bloqueadoYT", ref:id }); return; }
+          erro(c===100 ? "Vídeo removido ou privado." : "Erro ao tocar o vídeo ("+c+").");
+        }
+      };
+      try{ Y.p.cueVideoById(id); }catch(e){ erro("Não foi possível iniciar o player."); }
+      t = setInterval(function(){ if(!pronto || morto) return; try{ enviar({ e:"tempo", pos:Y.p.getCurrentTime()*1000, dur:(Y.p.getDuration()||0)*1000, tocando:st===1, carregando:st===3 }); }catch(e){} }, 500);
     });
-    return { play:function(){ quando(function(){ p.playVideo(); }); }, pause:function(){ quando(function(){ p.pauseVideo(); }); },
-      seek:function(ms){ quando(function(){ p.seekTo(Math.max(0, ms/1000), true); }); }, vol:function(v){ quando(function(){ p.setVolume(v); }); },
-      destroy:function(){ morto = true; clearInterval(t); try{ if(p) p.destroy(); }catch(e){} } };
+    return { play:function(){ quando(function(){ Y.p.playVideo(); }); }, pause:function(){ quando(function(){ Y.p.pauseVideo(); }); },
+      seek:function(ms){ quando(function(){ Y.p.seekTo(Math.max(0, ms/1000), true); }); }, vol:function(v){ quando(function(){ Y.p.setVolume(v); }); },
+      // não destrói o player: só para e solta; a próxima faixa do YouTube reaproveita o mesmo quadro
+      destroy:function(){ morto = true; clearInterval(t); if(Y.cb && Y.cb.dono===eu) Y.cb = null; try{ if(Y.p && Y.pronto) Y.p.stopVideo(); }catch(e){} } };
   }
 
   // ---- Spotify (o player do Spotify não expõe volume; a música completa exige o login do Spotify no próprio player) ----
@@ -119,5 +142,6 @@ html,body{margin:0;height:100%;background:#050d16;overflow:hidden;font:600 13px 
     else if(m.c==="parar"){ parar(); mostra(""); }
   });
   enviar({ e:"iniciado" });
+  setTimeout(function(){ try{ ytPlayer(function(){}, true); }catch(e){} }, 300);
 })();
 </script></body></html>
