@@ -126,3 +126,46 @@ troca('''  componentDidUpdate(prev){
     this.syncFields();''','''  componentDidUpdate(prev){
     this.syncFields();
     try{ const _s = this.state; if(!_s.portrait && _s.portraits && _s.nome){ const _p = _s.portraits[_s.nome]; if(_p) this.setState({portrait:_p}); } }catch(e){}''')
+
+# --- 5.6.3 (fuzz de dados): renomear na estante um herói que NÃO está aberto deixava a arte presa no nome antigo ---
+troca('''      if(campo==="nome" && st.nome===antigo.nome){
+        patch.nome = valor;
+        if(st.portraits[antigo.nome]){
+          const p = {...st.portraits}; p[valor] = p[antigo.nome]; delete p[antigo.nome]; patch.portraits = p;
+        }
+      }''','''      if(campo==="nome" && st.nome===antigo.nome) patch.nome = valor;
+      // a arte é guardada pelo nome: acompanha o herói renomeado, aberto ou não
+      if(campo==="nome" && valor!==antigo.nome && st.portraits && st.portraits[antigo.nome] && !st.portraits[valor]){
+        const p = {...st.portraits}; p[valor] = p[antigo.nome];
+        if(!st.heroes.some((x,k)=>k!==i && x.nome===antigo.nome)) delete p[antigo.nome];
+        patch.portraits = p;
+      }''')
+# --- 5.6.3 (fuzz de dados): ao abrir um herói da estante, a aplicação "exata" zerava por um instante as artes de TODOS os heróis
+# (só voltavam quando a transição de tela terminava). Se algo gravasse nesse meio-tempo, as artes podiam ir embora.
+# As artes são da estante inteira, não de um herói: ficam como estão, a menos que a ficha aplicada traga as suas.
+troca('''const __L=["heroes","heroiAtual","night","tema","volMusica","uiZoom","mapaPriv"];''','''const __L=["heroes","heroiAtual","night","tema","volMusica","uiZoom","mapaPriv","portraits"];''')
+# --- 5.6.3 (fuzz de dados): "Ctrl+Z desfaz" ao tirar um herói da estante não funcionava se a pessoa apagasse
+# logo depois de criar/abrir/renomear (o histórico só anota 0,65 s depois da última mudança). Agora apagar anota
+# o antes e o depois na hora.
+troca('''  marcarHistorico(){''','''  fixarHistorico(){
+    if(this._restaurando || !this._pronto) return;
+    clearTimeout(this._histT);
+    let bruto; try{ bruto = this.brutoLeve(); }catch(e){ return; }
+    if(!this._hist) this._hist = [];
+    if(this._hist[this._hist.length-1] === bruto) return;
+    this._hist.push(bruto);
+    if(this._hist.length > 40) this._hist.shift();
+    this._refazer = [];
+  }
+  marcarHistorico(){''')
+troca('''          clearTimeout(this._confHero);
+          this.setState(st=>{
+            const alvo = st.heroes[i]; if(!alvo) return {confirmHero:null};''','''          clearTimeout(this._confHero);
+          this.fixarHistorico();
+          this.setState(st=>{
+            const alvo = st.heroes[i]; if(!alvo) return {confirmHero:null};''')
+troca('''            return patch;
+          });
+          this.say((h.nome||"Herói")+" saiu da estante — Ctrl+Z desfaz.");''','''            return patch;
+          }, ()=>this.fixarHistorico());
+          this.say((h.nome||"Herói")+" saiu da estante — Ctrl+Z desfaz.");''')

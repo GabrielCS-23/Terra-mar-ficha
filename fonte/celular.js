@@ -28,6 +28,31 @@
     var s=document.createElement("style"); s.id="tmo-cel-css";
     var G='[style*="grid-template-columns: 258px minmax(0px, 1fr) 480px"]', H="[style*='z-index: 8; display: flex; align-items: stretch; height: 66px']", R="[style*='z-index: 6; display: flex; align-items: center; gap: 22px; height: 40px']";
     s.textContent=[
+      // 5.6.3: cabeçalho da estante cabia só no PC (título de 42px saía da tela)
+      "body.tmo-cel .gb-etit{font-size:30px!important;letter-spacing:.1em!important;text-align:center;line-height:1.15}",
+      "body.tmo-cel .gb-etit ~ p{text-align:center;padding:0 18px;box-sizing:border-box;max-width:100%}",
+      "body.tmo-cel .gb-etit ~ div[style*='width:280px'],body.tmo-cel .gb-etit ~ div[style*='width: 280px']{max-width:70%}",
+      "body.tmo-cel .gb-ebtns{flex-wrap:wrap;justify-content:center;padding:0 12px}",
+      // atributos: no celular a linha vira duas (nome + MOD em cima, − valor + embaixo); antes o MOD cobria o "+"
+      "body.tmo-cel [style*='56px minmax(120px, 1fr)']{grid-template-columns:44px minmax(0,1fr) auto!important;gap:8px 10px!important;padding:10px 12px!important}",
+      "body.tmo-cel [style*='56px minmax(120px, 1fr)']>:nth-child(1){grid-row:1/3;transform:scale(.8);justify-self:center}",
+      "body.tmo-cel [style*='56px minmax(120px, 1fr)']>:nth-child(3){grid-column:2/4;grid-row:2;justify-content:flex-start!important}",
+      "body.tmo-cel [style*='56px minmax(120px, 1fr)']>:nth-child(4){grid-column:3;grid-row:1}",
+      // cabeçalhos de seção com botões (Descanso, Exportar...) e fileiras de filtros: quebram linha em vez de sair da tela
+      "body.tmo-cel .gb-corpo [style^='display: flex; align-items: center; gap: 12px; margin: 22px 0px']{flex-wrap:wrap;row-gap:8px}",
+      "body.tmo-cel .gb-corpo [style^='display: flex; align-items: center; gap: 12px; margin: 22px 0px']>div[style*='flex: 1']{min-width:40px}",
+      "body.tmo-cel .gb-corpo [style^='display: flex; align-items: center; gap: 6px;']{flex-wrap:wrap}",
+      // itens da mochila: nome em cima, tamanho/CD/quantidade/slot embaixo; duplicar e remover ficam visíveis
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)']{grid-template-columns:46px repeat(3,minmax(0,1fr)) 28px 28px!important;min-width:0!important;gap:6px 6px!important;padding-left:10px!important;padding-right:10px!important}",
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)']>:nth-child(1){grid-column:1;grid-row:1/3}",
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)']>:nth-child(2){grid-column:2/5;grid-row:1}",
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)']>:nth-child(3){grid-column:2;grid-row:2;min-width:0;width:100%!important}",
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)']>:nth-child(4){grid-column:3;grid-row:2}",
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)']>:nth-child(5){grid-column:4;grid-row:2}",
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)']>:nth-child(6){grid-column:5/7;grid-row:2}",
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)']>:nth-child(7){grid-column:5;grid-row:1}",
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)']>:nth-child(8){grid-column:6;grid-row:1}",
+      "body.tmo-cel [style*='52px minmax(140px, 1fr) minmax(64px, 76px)'] input[type=number]{width:40px!important}",
       // cabeçalho: logo menor e os números em faixa que rola de lado
       "body.tmo-cel "+H+"{height:auto!important;flex-wrap:wrap!important;overflow:hidden}",
       "body.tmo-cel "+H+" > div:first-child{min-width:0!important;padding:8px 12px!important;flex:1 1 100%!important}",
@@ -79,7 +104,15 @@
     var I=root.__terramarInst; if(!I || !I.state) return;
     var nav=document.querySelector('[style*="grid-template-columns: 258px minmax(0px, 1fr) 480px"] > :nth-child(1) > div[style*="flex-direction: column"]'); if(!nav) return;
     var bs=[].slice.call(nav.querySelectorAll(":scope > button")), i=ORDEM.indexOf(I.state.tab);
-    bs.forEach(function(b,k){ var on=k===i; if(b.classList.contains("tmo-ativo")!==on){ b.classList.toggle("tmo-ativo",on); if(on){ try{ b.scrollIntoView({ inline:"center", block:"nearest", behavior:"smooth" }); }catch(e){} } } });
+    bs.forEach(function(b,k){ var on=k===i; if(b.classList.contains("tmo-ativo")!==on){ b.classList.toggle("tmo-ativo",on); if(on){ try{ centraAba(b); }catch(e){} } } });
+  }
+  // rola só a própria faixa de abas (scrollIntoView rolava também a ficha e o palco)
+  function centraAba(b){
+    var sc=b.parentElement; while(sc && sc!==document.body){ var ox=getComputedStyle(sc).overflowX; if((ox==="auto"||ox==="scroll") && sc.scrollWidth>sc.clientWidth) break; sc=sc.parentElement; }
+    if(!sc || sc===document.body) return;
+    var rb=b.getBoundingClientRect(), rs=sc.getBoundingClientRect(), z=rs.width ? sc.clientWidth/rs.width : 1;
+    var alvo=sc.scrollLeft + ((rb.left+rb.width/2)-(rs.left+rs.width/2))*z;
+    try{ sc.scrollTo({left:Math.max(0,alvo), behavior:"smooth"}); }catch(e){ sc.scrollLeft=alvo; }
   }
   var ligado=null;
   function aplica(){

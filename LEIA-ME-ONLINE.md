@@ -106,6 +106,29 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.6.3 — Investigação dos dados e do celular
+
+Um teste automático passou a criar, abrir, editar, renomear, trocar a arte, apagar e desfazer heróis em ordem aleatória, fechando e reabrindo o app no meio. Foram 80 rodadas, e cada resultado era conferido contra o que deveria existir. Isso achou e corrigiu:
+
+- **Renomear pela estante um herói que não está aberto** deixava a arte dele para trás (ela ficava presa no nome antigo).
+- **Ao abrir um herói**, as artes de toda a estante sumiam por uma fração de segundo. Se o app gravasse justo nesse instante, elas podiam se perder.
+- **"Ctrl+Z desfaz"** ao tirar um herói da estante não funcionava se fosse feito logo depois de criar, abrir ou renomear.
+
+No celular (ficha aberta pelo navegador):
+
+- A ficha inteira escorregava para o lado ao trocar de aba (o título e as bordas ficavam cortados).
+- O título da Estante de Heróis saía da tela.
+- Nos atributos, o quadro MOD cobria o botão "+". Agora a linha vira duas.
+- Na mochila, os botões de duplicar/remover e a quantidade ficavam fora da tela.
+- Os botões **Descanso** (Status) e **Exportar** (Anotações) ficavam escondidos fora da tela.
+
+Outros acertos:
+
+- Botões escolhidos curtos (Normal/Vantagem, Recentes/Antigas, Todas…) tinham o texto em cima da parte apagada do brilho e ficavam difíceis de ler. Agora o fundo é cheio.
+- Player de música: se o YouTube não carregasse na abertura do app e carregasse depois, podiam nascer dois players do YouTube. Agora é sempre um só.
+
+Também foram conferidos: as 12 seções do Painel do Mestre nas 4 aparências (sem problemas) e uma sessão de 25 minutos com mestre e 4 jogadores (cerca de 34 mil ações), sem vazamento de memória e sem a ficha ficar mais lenta.
+
 ### Novidades da 5.6.2 — Arte do herói
 
 - **Corrigido:** depois de reabrir o app (por exemplo, após atualizar) e entrar por "Continuar", a arte do herói não aparecia. Ela continuava guardada, mas a foto da ficha ficava vazia. Agora aparece sempre.

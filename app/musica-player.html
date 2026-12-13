@@ -48,10 +48,12 @@ html,body{margin:0;height:100%;background:#050d16;overflow:hidden;font:600 13px 
   function ytPlayer(fn, silencioso){
     if(Y.p && Y.pronto){ fn(); return; }
     // a API não carregou antes (sem internet no pré-carregamento): tenta de novo agora
-    if(Y.criando && ytApiErro && !silencioso){ var v = document.getElementById("yt-api"); if(v) v.parentNode.removeChild(v); ytApiErro = false; Y.criando = false; }
+    // (a espera da tentativa que falhou sai da fila: senão, quando a API chegasse, nasceriam dois players)
+    if(Y.criando && ytApiErro && !silencioso){ var v = document.getElementById("yt-api"); if(v) v.parentNode.removeChild(v); ytApiErro = false; Y.criando = false; ytFila.length = 0; }
     Y.fila.push(fn);
     if(Y.criando) return; Y.criando = true;
     carregaYT(function(){
+      if(Y.p) return;   // um player só, mesmo que a API avise duas vezes
       var el = document.getElementById("yt"); el.textContent = ""; var alvo = document.createElement("div"); el.appendChild(alvo);
       Y.p = new YT.Player(alvo, { width:"100%", height:"100%",
         playerVars:{ autoplay:0, controls:1, rel:0, playsinline:1, modestbranding:1, iv_load_policy:3, enablejsapi:1, disablekb:1, fs:1 },

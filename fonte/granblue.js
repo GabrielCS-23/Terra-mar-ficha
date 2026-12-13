@@ -53,7 +53,7 @@
       "raios":"rgba(255,255,255,.16)", "brasao":brasao("bussola","%232e8fbe","%23b98f47"), "brasao-op":".13",
       // mesa (painel escuro)
       "m-tab":"linear-gradient(90deg,rgba(23,57,90,.7),rgba(13,33,54,.25) 70%,rgba(13,33,54,0))", "m-tab-hover":"linear-gradient(90deg,rgba(33,84,127,.9),rgba(30,110,170,.35) 70%,rgba(30,110,170,0))",
-      "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(200,240,255,.85) 5%,rgba(54,165,228,.9) 16%,rgba(30,120,196,.75) 50%,rgba(30,120,196,0) 100%)", "m-gr":"#8fd0f5",
+      "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(200,240,255,.85) 5%,rgba(54,165,228,.9) 16%,rgba(30,120,196,.75) 50%,rgba(30,120,196,0) 100%)", "m-gr":"#8fd0f5", "m-chip":"rgba(30,120,196,.9)",
       "rol":"linear-gradient(180deg,rgba(26,64,100,.82),rgba(8,22,38,.9))", "rol-borda":"rgba(160,220,255,.3)", "m-txt":"#eef3fb", "m-luz":"rgba(56,140,210,.32)", "m-fundo":"linear-gradient(180deg,#0e2740,#071322)", "rol-txt":"#cfe3f3",
       "campo":"linear-gradient(180deg,rgba(255,255,255,.95),rgba(240,248,255,.88))", "campo-borda":"rgba(110,170,215,.55)", "campo-txt":"#12314d",
       "bt2":"linear-gradient(180deg,rgba(255,255,255,.95),rgba(225,239,250,.9))", "bt2-borda":"rgba(110,170,215,.6)", "bt2-hover":"linear-gradient(180deg,#fff,rgba(205,232,252,.95))",
@@ -83,7 +83,7 @@
       "fag":"radial-gradient(circle,#ffe2b0 0,rgba(255,120,60,.9) 30%,rgba(200,40,20,0) 72%)",
       "raios":"rgba(255,60,80,.07)", "brasao":brasao("rosa","%23c8283c","%23e5b95d"), "brasao-op":".16",
       "m-tab":"linear-gradient(90deg,rgba(58,22,29,.75),rgba(28,15,17,.3) 70%,rgba(28,15,17,0))", "m-tab-hover":"linear-gradient(90deg,rgba(90,20,32,.9),rgba(160,26,46,.35) 70%,rgba(160,26,46,0))",
-      "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,200,208,.85) 5%,rgba(214,46,70,.9) 16%,rgba(150,18,40,.75) 50%,rgba(150,18,40,0) 100%)", "m-gr":"#f0a0aa",
+      "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,200,208,.85) 5%,rgba(214,46,70,.9) 16%,rgba(150,18,40,.75) 50%,rgba(150,18,40,0) 100%)", "m-gr":"#f0a0aa", "m-chip":"rgba(150,18,40,.9)",
       "rol":"linear-gradient(180deg,rgba(58,22,29,.85),rgba(12,5,6,.92))", "rol-borda":"rgba(229,185,93,.3)", "m-txt":"#f6ebe0", "m-luz":"rgba(200,40,60,.2)", "m-fundo":"linear-gradient(180deg,#200b0f,#0b0405)", "rol-txt":"#ead7c0",
       "campo":"linear-gradient(180deg,rgba(10,4,5,.9),rgba(30,10,14,.85))", "campo-borda":"rgba(200,40,60,.45)", "campo-txt":"#f3ede2",
       "bt2":"linear-gradient(180deg,rgba(58,20,27,.9),rgba(24,8,11,.92))", "bt2-borda":"rgba(229,185,93,.4)", "bt2-hover":"linear-gradient(180deg,rgba(110,24,38,.95),rgba(40,10,15,.95))",
@@ -113,7 +113,7 @@
       "fag":"radial-gradient(circle,#fff 0,rgba(200,170,255,.85) 28%,rgba(143,107,255,0) 72%)",
       "raios":"rgba(170,130,255,.08)", "brasao":brasao("olho","%238f6bff","%23f0b978"), "brasao-op":".18",
       "m-tab":"linear-gradient(90deg,rgba(42,35,88,.78),rgba(17,15,33,.3) 70%,rgba(17,15,33,0))", "m-tab-hover":"linear-gradient(90deg,rgba(60,48,130,.9),rgba(110,80,220,.35) 70%,rgba(110,80,220,0))",
-      "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(226,212,255,.85) 5%,rgba(132,94,240,.9) 16%,rgba(84,52,190,.75) 50%,rgba(84,52,190,0) 100%)", "m-gr":"#c9b6ff",
+      "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(226,212,255,.85) 5%,rgba(132,94,240,.9) 16%,rgba(84,52,190,.75) 50%,rgba(84,52,190,0) 100%)", "m-gr":"#c9b6ff", "m-chip":"rgba(84,52,190,.9)",
       "rol":"linear-gradient(180deg,rgba(42,35,88,.86),rgba(9,7,22,.92))", "rol-borda":"rgba(240,185,120,.3)", "m-txt":"#efeaff", "m-luz":"rgba(143,107,255,.24)", "m-fundo":"linear-gradient(180deg,#191339,#07061a)", "rol-txt":"#e2d9fb",
       "campo":"linear-gradient(180deg,rgba(8,6,20,.9),rgba(26,20,58,.85))", "campo-borda":"rgba(143,107,255,.5)", "campo-txt":"#efe9ff",
       "bt2":"linear-gradient(180deg,rgba(46,38,96,.9),rgba(18,14,42,.92))", "bt2-borda":"rgba(240,185,120,.4)", "bt2-hover":"linear-gradient(180deg,rgba(84,62,170,.95),rgba(30,24,70,.95))",
@@ -297,7 +297,8 @@
     C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c91),var(--c131)\"],"+C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c91),var(--c100)\"],"+C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c91),var(--c92)\"]{background:var(--gb-suave)!important;border-color:var(--gb-suave-borda)!important}",
     APAG.join(",")+"{background:var(--gb-cartao)!important;border-color:var(--gb-cartao-borda)!important;opacity:.86!important;transition:opacity .2s ease,background .2s ease!important}",
     APAG.map(function(s){ return s+":hover"; }).join(",")+"{opacity:1!important;background:var(--gb-bt2-hover)!important}",
-    ESCOLHIDO.join(",")+"{background:var(--gb-m-feixe)!important;border-color:rgba(255,255,255,.7)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:0 0 14px var(--gb-feixe-brilho)!important}",
+    // 5.6.3: o feixe some para a direita; num botão curto o texto ficava em cima da parte apagada (Normal, Recentes, Todas...)
+    ESCOLHIDO.join(",")+"{background:var(--gb-m-feixe),linear-gradient(var(--gb-m-chip),var(--gb-m-chip))!important;border-color:rgba(255,255,255,.7)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:0 0 14px var(--gb-feixe-brilho)!important}",
     ESCOLHIDO.map(function(s){ return s+" *"; }).join(",")+"{color:#fff!important}",
     // dados da aba Mesa: peças de vidro com o cristal no hover
     C+" button[style*=\"var(--c174),var(--c237)\"]{background:var(--gb-cartao)!important;border-color:var(--gb-cartao-borda)!important;transition:transform .22s cubic-bezier(.3,1.4,.5,1),box-shadow .25s ease!important}",
@@ -486,6 +487,9 @@
   // ---------- Habilidades: anel de recarga (5.6) ----------
   css += "\n"+[
     G+"{--gb-anel-cor:#3fb4f0;--gb-anel-trilho:rgba(6,18,31,.55)}",
+    // 5.6.3: o palco corta o que passa da borda, mas com "hidden" ainda podia ser rolado por código
+    // (rolar a faixa de abas no celular empurrava a ficha inteira para o lado). "clip" não rola nunca.
+    G+"{overflow:clip!important}",
     G+'[data-tema="blood"]{--gb-anel-cor:#e0384f;--gb-anel-trilho:rgba(20,4,7,.6)}',
     G+'[data-tema="oblivion"]{--gb-anel-cor:#a184ff;--gb-anel-trilho:rgba(10,8,26,.6)}',
     G+" .gb-anel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;box-shadow:0 0 12px rgba(0,0,0,.25),0 0 14px color-mix(in srgb,var(--gb-anel-cor) 45%,transparent)}",
