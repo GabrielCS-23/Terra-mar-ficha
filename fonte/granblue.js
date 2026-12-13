@@ -201,7 +201,8 @@
     N+" .gb-titulo{text-shadow:none}",
 
     // ---------- vitrine do herói ----------
-    G+" .gb-retrato img{filter:drop-shadow(0 18px 30px rgba(0,0,0,.45)) drop-shadow(0 0 30px var(--gb-aura))!important}",
+    // a sombra vai na moldura da foto, nunca na <img>: a <img> carrega no style o filtro que a desinverte à noite
+    G+" .gb-retrato div:has(>img[aria-hidden]){filter:drop-shadow(0 18px 30px rgba(0,0,0,.45)) drop-shadow(0 0 30px var(--gb-aura))}",
     G+" .gb-retvazio{position:relative;background:var(--gb-vazio)!important;border:0!important;backdrop-filter:none!important;transition:background .3s ease}",
     G+" .gb-retvazio::before{content:'';position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-105px 0 0 -105px;border:1px solid rgba(255,255,255,.75);transform:rotate(45deg);box-shadow:0 0 30px var(--gb-aura),inset 0 0 30px rgba(255,255,255,.2)}",
     "@media (prefers-reduced-motion:no-preference){"+G+" .gb-retvazio::before{animation:gbHalo 6s ease-in-out infinite}}",

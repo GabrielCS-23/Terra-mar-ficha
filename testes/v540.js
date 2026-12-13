@@ -31,6 +31,14 @@ let ok=true;const chk=(n,v)=>{console.log(v?"ok  ":"FALHA",n);if(!v)ok=false;};
  chk("barra de botões da estante no estilo novo",await p.evaluate(()=>/linear-gradient/.test(getComputedStyle(document.querySelector(".gb-ebtns button")).backgroundImage)));
  await p.evaluate(()=>document.querySelector(".gb-nacao").click());await p.waitForTimeout(800);
  chk("janela da nação em vidro com o fio de luz",await p.evaluate(()=>{const j=document.querySelector(".gb-janela");return !!j&&/linear-gradient/.test(getComputedStyle(j,"::before").backgroundImage);}));
+ // 5.4.1: fotos no modo noite nunca ficam invertidas (retrato da vitrine, fotos de itens e o fundo desfocado delas)
+ await p.evaluate(()=>{const c=document.createElement("canvas");c.width=c.height=32;const g=c.getContext("2d");g.fillStyle="#d02020";g.fillRect(0,0,32,32);const u=c.toDataURL();const I=window.__terramarInst;
+  I.setState({titulo:false,portal:false});I.setState(st=>({portrait:u,portraits:{...st.portraits,[st.nome]:u},itens:[{nome:"Poção",img:u}],tema:"terramar",night:true,tab:"identidade"}));});
+ await p.waitForTimeout(1500);
+ const conta=()=>p.evaluate(()=>[...document.querySelectorAll(".gb-palco img")].filter(i=>i.src.startsWith("data:image/png")&&i.getBoundingClientRect().width>8).map(im=>{let n=0,e=im;while(e&&e.nodeType===1){n+=((getComputedStyle(e).filter||"").match(/invert\(1\)/g)||[]).length;e=e.parentElement;}return n;}));
+ let ns=await conta();
+ await p.evaluate(()=>window.__terramarInst.setState({tab:"inventario"}));await p.waitForTimeout(900);ns=ns.concat(await conta());
+ chk("fotos à noite com as cores certas ("+ns.length+" fotos)",ns.length>=3&&ns.every(n=>n%2===0));
  await p.close();
  // abertura do app
  p=await br.newPage({viewport:{width:980,height:580}});p.on("pageerror",x=>erros.push("abertura "+x.message));

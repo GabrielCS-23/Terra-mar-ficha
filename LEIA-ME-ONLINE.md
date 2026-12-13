@@ -106,6 +106,10 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Correção 5.4.1
+
+- **Fotos no modo noite:** o retrato do herói voltou a aparecer com as cores certas no modo noite de Terra-Mar (a sombra nova da vitrine apagava o filtro que desfaz a inversão). O fundo desfocado atrás das fotos de itens, habilidades, anotações e aliados também deixou de sair invertido.
+
 ### Novidades da 5.4 — Redesign, fase 3: as telas de entrada
 
 - **Título com menu de jogo:** Iniciar aventura, Continuar sessão (quando há uma sessão salva), Mesa online e Mapa de Terra-Mar, em itens de vidro com losango de cristal. O item escolhido ganha o feixe de luz e a tecla Enter; as setas ↑ ↓ andam pelo menu e Enter confirma. Os botões de música viraram teclas da barra de comandos.
