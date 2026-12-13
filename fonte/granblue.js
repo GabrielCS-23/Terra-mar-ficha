@@ -11,6 +11,8 @@
   // (placas, menu, rodapé, partículas) são "desinvertidas" para manter a cor exata. Blood e Oblivion
   // trocam só os tokens: as formas são as mesmas.
   function brasao(tipo, c1, c2){
+    // as cores chegam como "%23rrggbb"; o SVG inteiro passa por encodeURIComponent abaixo, então voltam a "#"
+    c1=String(c1).replace(/^%23/,"#"); c2=String(c2).replace(/^%23/,"#");
     var s = tipo==="rosa"
       ? "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='"+c1+"' stroke-width='1'><circle cx='100' cy='100' r='92'/><circle cx='100' cy='100' r='84' stroke-dasharray='1 6'/>"
         +"<path d='M100 40c16 14 24 30 0 52c-24-22-16-38 0-52z M100 160c16-14 24-30 0-52c-24 22-16 38 0 52z M40 100c14-16 30-24 52 0c-22 24-38 16-52 0z M160 100c-14-16-30-24-52 0c22 24 38 16 52 0z' fill='"+c1+"' fill-opacity='.16'/>"
@@ -52,7 +54,7 @@
       // mesa (painel escuro)
       "m-tab":"linear-gradient(90deg,rgba(23,57,90,.7),rgba(13,33,54,.25) 70%,rgba(13,33,54,0))", "m-tab-hover":"linear-gradient(90deg,rgba(33,84,127,.9),rgba(30,110,170,.35) 70%,rgba(30,110,170,0))",
       "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(200,240,255,.85) 5%,rgba(54,165,228,.9) 16%,rgba(30,120,196,.75) 50%,rgba(30,120,196,0) 100%)", "m-gr":"#8fd0f5",
-      "rol":"linear-gradient(180deg,rgba(26,64,100,.82),rgba(8,22,38,.9))", "rol-borda":"rgba(160,220,255,.3)", "rol-txt":"#cfe3f3",
+      "rol":"linear-gradient(180deg,rgba(26,64,100,.82),rgba(8,22,38,.9))", "rol-borda":"rgba(160,220,255,.3)", "m-txt":"#eef3fb", "m-luz":"rgba(56,140,210,.32)", "m-fundo":"linear-gradient(180deg,#0e2740,#071322)", "rol-txt":"#cfe3f3",
       "campo":"linear-gradient(180deg,rgba(255,255,255,.95),rgba(240,248,255,.88))", "campo-borda":"rgba(110,170,215,.55)", "campo-txt":"#12314d",
       "bt2":"linear-gradient(180deg,rgba(255,255,255,.95),rgba(225,239,250,.9))", "bt2-borda":"rgba(110,170,215,.6)", "bt2-hover":"linear-gradient(180deg,#fff,rgba(205,232,252,.95))",
       "cartao-sombra":"0 12px 26px -20px rgba(8,34,70,.55)", "cartao":"linear-gradient(180deg,rgba(255,255,255,.82),rgba(236,246,255,.66))", "cartao-borda":"rgba(150,200,235,.7)", "cartao-hover":"rgba(71,184,238,.75)",
@@ -82,7 +84,7 @@
       "raios":"rgba(255,60,80,.07)", "brasao":brasao("rosa","%23c8283c","%23e5b95d"), "brasao-op":".16",
       "m-tab":"linear-gradient(90deg,rgba(58,22,29,.75),rgba(28,15,17,.3) 70%,rgba(28,15,17,0))", "m-tab-hover":"linear-gradient(90deg,rgba(90,20,32,.9),rgba(160,26,46,.35) 70%,rgba(160,26,46,0))",
       "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,200,208,.85) 5%,rgba(214,46,70,.9) 16%,rgba(150,18,40,.75) 50%,rgba(150,18,40,0) 100%)", "m-gr":"#f0a0aa",
-      "rol":"linear-gradient(180deg,rgba(58,22,29,.85),rgba(12,5,6,.92))", "rol-borda":"rgba(229,185,93,.3)", "rol-txt":"#ead7c0",
+      "rol":"linear-gradient(180deg,rgba(58,22,29,.85),rgba(12,5,6,.92))", "rol-borda":"rgba(229,185,93,.3)", "m-txt":"#f6ebe0", "m-luz":"rgba(200,40,60,.2)", "m-fundo":"linear-gradient(180deg,#200b0f,#0b0405)", "rol-txt":"#ead7c0",
       "campo":"linear-gradient(180deg,rgba(10,4,5,.9),rgba(30,10,14,.85))", "campo-borda":"rgba(200,40,60,.45)", "campo-txt":"#f3ede2",
       "bt2":"linear-gradient(180deg,rgba(58,20,27,.9),rgba(24,8,11,.92))", "bt2-borda":"rgba(229,185,93,.4)", "bt2-hover":"linear-gradient(180deg,rgba(110,24,38,.95),rgba(40,10,15,.95))",
       "cartao-sombra":"0 12px 26px -18px rgba(0,0,0,.8)", "cartao":"linear-gradient(180deg,rgba(40,14,19,.82),rgba(20,7,10,.8))", "cartao-borda":"rgba(229,185,93,.32)", "cartao-hover":"rgba(214,46,70,.75)",
@@ -112,7 +114,7 @@
       "raios":"rgba(170,130,255,.08)", "brasao":brasao("olho","%238f6bff","%23f0b978"), "brasao-op":".18",
       "m-tab":"linear-gradient(90deg,rgba(42,35,88,.78),rgba(17,15,33,.3) 70%,rgba(17,15,33,0))", "m-tab-hover":"linear-gradient(90deg,rgba(60,48,130,.9),rgba(110,80,220,.35) 70%,rgba(110,80,220,0))",
       "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(226,212,255,.85) 5%,rgba(132,94,240,.9) 16%,rgba(84,52,190,.75) 50%,rgba(84,52,190,0) 100%)", "m-gr":"#c9b6ff",
-      "rol":"linear-gradient(180deg,rgba(42,35,88,.86),rgba(9,7,22,.92))", "rol-borda":"rgba(240,185,120,.3)", "rol-txt":"#e2d9fb",
+      "rol":"linear-gradient(180deg,rgba(42,35,88,.86),rgba(9,7,22,.92))", "rol-borda":"rgba(240,185,120,.3)", "m-txt":"#efeaff", "m-luz":"rgba(143,107,255,.24)", "m-fundo":"linear-gradient(180deg,#191339,#07061a)", "rol-txt":"#e2d9fb",
       "campo":"linear-gradient(180deg,rgba(8,6,20,.9),rgba(26,20,58,.85))", "campo-borda":"rgba(143,107,255,.5)", "campo-txt":"#efe9ff",
       "bt2":"linear-gradient(180deg,rgba(46,38,96,.9),rgba(18,14,42,.92))", "bt2-borda":"rgba(240,185,120,.4)", "bt2-hover":"linear-gradient(180deg,rgba(84,62,170,.95),rgba(30,24,70,.95))",
       "cartao-sombra":"0 12px 26px -18px rgba(0,0,0,.8)", "cartao":"linear-gradient(180deg,rgba(36,29,82,.82),rgba(16,13,38,.8))", "cartao-borda":"rgba(240,185,120,.3)", "cartao-hover":"rgba(143,107,255,.8)",
@@ -379,7 +381,7 @@
   var M='#tmo-p.grande';
   var R='.tmo-roll';
   css += "\n"+[
-    M+" .tmo-tab{position:relative;background:var(--gb-m-tab)!important;border:0!important;border-left:1px solid var(--gb-nav-borda)!important;clip-path:none!important;color:#eef3fb!important;gap:20px!important;padding:11px 14px 11px 16px!important;text-shadow:0 1px 2px rgba(0,0,0,.6);transition:background .25s ease,padding .28s cubic-bezier(.3,1.3,.5,1),color .2s ease!important}",
+    M+" .tmo-tab{position:relative;background:var(--gb-m-tab)!important;border:0!important;border-left:1px solid var(--gb-nav-borda)!important;clip-path:none!important;color:var(--gb-m-txt)!important;gap:20px!important;padding:11px 14px 11px 16px!important;text-shadow:0 1px 2px rgba(0,0,0,.6);transition:background .25s ease,padding .28s cubic-bezier(.3,1.3,.5,1),color .2s ease!important}",
     M+" .tmo-tab::before{content:'';position:absolute;left:10px;top:50%;width:24px;height:24px;margin-top:-12px;transform:rotate(45deg);background:var(--gb-cristal);box-shadow:0 0 0 1px rgba(255,255,255,.75),0 0 8px var(--gb-cristal-brilho);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}",
     M+" .tmo-tab svg{position:relative;z-index:1;color:#fff!important;width:14px!important;height:14px!important;margin-left:3px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}",
     M+" .tmo-tab:hover{transform:none!important;padding-left:19px!important;background:var(--gb-m-tab-hover)!important}",
@@ -401,10 +403,135 @@
     "@keyframes gbRolagem{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}"
   ].join("\n");
 
+  // Painel do Mestre, fase 4: céu da aparência, brasão ao fundo, cabeçalhos com fio e varredura, blocos de vidro
+  var HDS=[M+" .tmo-body .gph",M+" .tmo-body .cbh",M+" .tmo-body .tmo-cl2 .hd"], BLS=[M+" .tmo-body .sec",M+" .tmo-body .tmo-sec",M+" .tmo-body section.cd",M+" .tmo-body .cx"];
+  function cada(l,suf){ return l.map(function(s){ return s+suf; }).join(","); }
+  css += "\n"+[
+    M+"{background:radial-gradient(110% 80% at 78% -12%,var(--gb-m-luz),transparent 62%),var(--gb-m-fundo)!important}",
+    // brasão no painel (fixo), não no corpo: dentro do corpo rolável ele criava rolagem horizontal
+    M+"::after{content:'';position:absolute;right:0;bottom:0;width:430px;height:430px;background:var(--gb-brasao) left 0 top 0/520px 520px no-repeat;opacity:var(--gb-brasao-op);pointer-events:none;z-index:-1}",
+    M+" .tmo-hd{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))!important;border-bottom-color:transparent!important;box-shadow:0 1px 0 rgba(255,255,255,.06)}",
+    M+" .tmo-hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gb-fio);opacity:.55;pointer-events:none}",
+    M+" .tmo-hd{position:relative}",
+    cada(HDS,"")+"{position:relative;overflow:hidden;flex-shrink:0;background:var(--gb-rol)!important;box-shadow:0 0 0 1px var(--gb-vidro-anel),0 18px 40px -22px rgba(0,0,0,.9)!important}",
+    cada(HDS,"::before")+"{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--gb-fio);pointer-events:none}",
+    cada(HDS,"::after")+"{content:'';position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:translateX(-120%) skewX(-18deg);opacity:0;pointer-events:none}",
+    cada(HDS," h5")+","+M+" .tmo-cl2 .hd b,"+M+" .tmo-body .gph .tt b{text-shadow:0 0 18px var(--gb-feixe-brilho)}",
+    cada(BLS,"")+"{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 30px -20px rgba(0,0,0,.85)}",
+    cada(BLS,"::before")+"{content:'';position:absolute;left:16px;right:16px;top:-1px;height:1px;background:var(--gb-fio);opacity:.5;pointer-events:none}",
+    // entrada: só os elementos marcados na troca de seção (o que a seção redesenhar depois já entra pronto)
+    "@media (prefers-reduced-motion:no-preference){"+M+" .gb-varre::after{animation:gbVarre 1.1s .15s cubic-bezier(.3,.8,.3,1)}"+M+" .gb-sobe{animation:gbSobeMesa .4s cubic-bezier(.2,.9,.3,1) both}}",
+    // começa já meio visível: numa máquina lenta a seção nunca aparece vazia
+    "@keyframes gbSobeMesa{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}",
+    "html.gb-leve "+M+" .gb-sobe,html.gb-leve "+M+" .gb-varre::after{animation:none!important}"
+  ].join("\n");
+
+  // janelas da mesa (XP, loja, catálogo, exportar diário, mostrar, alvo, busca, backup) e o painel pequeno:
+  // o vidro das janelas da ficha, com o fio de luz no topo
+  var WIN=["#tmo-p:not(.grande)","#tmo-o .cx","#tmo-dgx .cx",".tmo-alvo .cx",".tmo-rcm .cx","#tmx-bk .c","#tmx-bs .c","#tmx-gd .c"];
+  css += "\n"+[
+    WIN.slice(1).join(",")+"{position:relative}",
+    // vidro por cima de um fundo sólido da aparência: legível mesmo sem desfoque (modo leve, celular)
+    WIN.join(",")+"{background:var(--gb-rol),var(--gb-m-fundo)!important;border-color:var(--gb-rol-borda)!important;box-shadow:0 0 0 1px var(--gb-vidro-anel),0 30px 70px -20px rgba(0,0,0,.85)!important;backdrop-filter:blur(14px)}",
+    cada(WIN,"::before")+"{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--gb-fio);pointer-events:none;z-index:2}",
+    "#tmo-p:not(.grande) .tmo-hd{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0))!important}",
+    "#tmo-p:not(.grande) .tmo-tab.on{text-shadow:0 0 12px var(--gb-feixe-brilho)}",
+    "html.gb-leve #tmo-p:not(.grande),html.gb-leve #tmo-o .cx,html.gb-leve #tmo-dgx .cx,html.gb-leve .tmo-rcm .cx{backdrop-filter:none}"
+  ].join("\n");
+
   function poeCss(){
     if(document.getElementById("gb-css")) return;
     var s=document.createElement("style"); s.id="gb-css"; s.textContent=css; (document.head||document.documentElement).appendChild(s);
   }
+
+  // ---------- tons da mesa: a mesa online nasceu azul-marinho; em Blood e Oblivion ----------
+  // lemos as regras da mesa e regravamos só as cores de estrutura (superfícies azul-escuras e
+  // textos azul-claros) girando o matiz para a aparência. Cores com sentido de jogo ficam:
+  // PA azul, vida verde, dano vermelho, ouro. Prefixo :where() = mesma especificidade do
+  // original; a folha entra depois dos originais e o gb-css vai para o fim, por cima de tudo.
+  var MESA_SEL=/(?:[#.])(?:tmo|tmx|tmt|tmm|tmr|tmu|tmf)(?:-|\b)|\.tm-/;
+  var SEMANTICA=/\.pa\b|\bpa i\b|\.mana|\.k-pa|\.tmo-bar\.pa/;
+  var PROPS=/^(color|background-color|background-image|border-(top|right|bottom|left)-color|outline-color|box-shadow|text-shadow|fill|stroke|caret-color|accent-color|text-decoration-color|column-rule-color)$/;
+  var GIRO={
+    blood:   { escuro:{h:350,s:.8,l:.72,smax:.6}, claro:{h:33,s:.55,l:1}, vivo:{h:352,s:.95,l:.9} },
+    oblivion:{ escuro:{h:250,s:.8,l:.98,smax:.6}, claro:{h:258,s:.9,l:1},  vivo:{h:258,s:.95,l:1} }
+  };
+  function hsl(r,g,b){ r/=255; g/=255; b/=255; var mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, h=0, s=0, d=mx-mn;
+    if(d){ s=l>.5? d/(2-mx-mn) : d/(mx+mn); h= mx===r? (g-b)/d+(g<b?6:0) : mx===g? (b-r)/d+2 : (r-g)/d+4; h*=60; } return [h,s,l]; }
+  function rgb(h,s,l){ h=((h%360)+360)%360/360; function f(p,q,t){ if(t<0)t+=1; if(t>1)t-=1; return t<1/6? p+(q-p)*6*t : t<1/2? q : t<2/3? p+(q-p)*(2/3-t)*6 : p; }
+    if(!s){ var v=Math.round(l*255); return [v,v,v]; } var q=l<.5? l*(1+s) : l+s-l*s, p=2*l-q; return [f(p,q,h+1/3),f(p,q,h),f(p,q,h-1/3)].map(function(x){ return Math.round(x*255); }); }
+  function girarCor(r,g,b,a,giro){
+    var c=hsl(r,g,b), h=c[0], s=c[1], l=c[2];
+    if(h<195 || h>235 || s<.12) return null;
+    var k = l<.5 ? giro.escuro : (s<.75 && l>=.6 ? giro.claro : giro.vivo);
+    var ns=s*k.s; if(k.smax) ns=Math.min(ns,k.smax);
+    var o=rgb(k.h, ns, Math.min(1,l*k.l));
+    return a===1 ? "rgb("+o.join(", ")+")" : "rgba("+o.join(", ")+", "+a+")";
+  }
+  function girarValor(v,giro){
+    if(!v) return null; var mudou=false;
+    var n=v.replace(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:\s*[,\/]\s*([\d.]+%?))?\s*\)|#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g, function(m,r,g,b,a,hx){
+      var R,G,B,A=1;
+      if(hx){ if(hx.length===3) hx=hx.replace(/./g,"$&$&"); R=parseInt(hx.slice(0,2),16); G=parseInt(hx.slice(2,4),16); B=parseInt(hx.slice(4,6),16); }
+      else { R=+r; G=+g; B=+b; if(a!==undefined) A= /%$/.test(a)? parseFloat(a)/100 : +a; }
+      var x=girarCor(R,G,B,A,giro); if(x){ mudou=true; return x; } return m; });
+    return mudou ? n : null;
+  }
+  var PROPS_CURTAS=/^(background|border|border-(top|right|bottom|left)|border-color|outline|column-rule|text-decoration)$/;
+  function partirDecl(s){ var out=[], dentro=0, aspa="", ini=0; for(var i=0;i<s.length;i++){ var ch=s[i];
+      if(aspa){ if(ch===aspa) aspa=""; continue; } if(ch==='"'||ch==="'"){ aspa=ch; continue; }
+      if(ch==="(") dentro++; else if(ch===")") dentro--; else if(ch===";"&&!dentro){ out.push(s.slice(ini,i)); ini=i+1; } }
+    out.push(s.slice(ini)); return out.filter(function(x){ return x.trim(); }); }
+  function partirSel(s){ var out=[], dentro=0, ini=0; for(var i=0;i<s.length;i++){ var ch=s[i]; if(ch==="(") dentro++; else if(ch===")") dentro--; else if(ch===","&&!dentro){ out.push(s.slice(ini,i).trim()); ini=i+1; } } out.push(s.slice(ini).trim()); return out; }
+  function regrasDe(lista, tema, giro, saida){
+    for(var i=0;i<lista.length;i++){ var r=lista[i];
+      if(r.cssRules && r.media){ var dentro=[]; regrasDe(r.cssRules, tema, giro, dentro); if(dentro.length) saida.push("@media "+r.media.mediaText+"{"+dentro.join("\n")+"}"); continue; }
+      if(!r.selectorText || !r.style || !MESA_SEL.test(r.selectorText) || r.selectorText.indexOf(".gb-")>=0) continue;
+      var sels=partirSel(r.selectorText).filter(function(x){ return !SEMANTICA.test(x); }); if(!sels.length) continue;
+      // lido do texto da regra: com "all:unset" o Chromium não devolve as longhands pelo CSSOM
+      var dec=[];
+      partirDecl(r.style.cssText).forEach(function(d){ var k=d.indexOf(":"); if(k<1) return;
+        var pr=d.slice(0,k).trim().toLowerCase(), v=d.slice(k+1).trim(), imp=/!\s*important\s*$/i.test(v);
+        if(!PROPS.test(pr) && !PROPS_CURTAS.test(pr)) return;
+        if(imp) v=v.replace(/!\s*important\s*$/i,"").trim();
+        var nv=girarValor(v, giro); if(nv) dec.push(pr+":"+nv+(imp?"!important":"")); });
+      if(dec.length) saida.push(sels.map(function(x){ return ':where(html[data-tm="'+tema+'"]) '+x; }).join(",")+"{"+dec.join(";")+"}");
+    }
+  }
+  var assinaturaTons="";
+  function tonsDaMesa(){
+    var folhas=[].slice.call(document.querySelectorAll("style")).filter(function(s){ return s.id!=="gb-css" && s.id!=="gb-mesa-tons" && s.id!=="tm-tema"; });
+    var ass=folhas.map(function(s){ return (s.id||"")+":"+s.textContent.length; }).join("|"); if(ass===assinaturaTons) return; assinaturaTons=ass;
+    var saida=[];
+    Object.keys(GIRO).forEach(function(tema){ folhas.forEach(function(s){ try{ if(s.sheet) regrasDe(s.sheet.cssRules, tema, GIRO[tema], saida); }catch(e){} }); });
+    var el=document.getElementById("gb-mesa-tons"); if(!el){ el=document.createElement("style"); el.id="gb-mesa-tons"; }
+    el.textContent=saida.join("\n");
+    var cab=document.head||document.documentElement; cab.appendChild(el);
+    var gb=document.getElementById("gb-css"); if(gb) cab.appendChild(gb);
+  }
+  // troca de seção no Painel do Mestre: liga .gb-entra no corpo por um instante (entrada e varredura de luz)
+  var secAtual=null, entraT=null;
+  // o observador do corpo roda como microtarefa: a classe entra antes da pintura, sem piscar
+  var corpoVisto=null;
+  function prenderCorpo(){ var c=document.getElementById("tmo-body"); if(!c || c===corpoVisto) return; corpoVisto=c;
+    try{ new MutationObserver(vigiarSecao).observe(c,{childList:true}); }catch(e){} }
+  function vigiarSecao(){
+    var p=document.getElementById("tmo-p"), corpo=document.getElementById("tmo-body"); if(!p || !corpo || !p.classList.contains("grande")) { secAtual=null; return; }
+    // sem aba ligada (meio de um redesenho) não é troca de seção
+    var on=p.querySelector("#tmo-tabs .tmo-tab.on"), nome=on? on.textContent.trim() : ""; if(!nome || nome===secAtual) return; secAtual=nome;
+    root.__terramarGB && (root.__terramarGB.entradas=(root.__terramarGB.entradas||0)+1);
+    if(document.documentElement.classList.contains("gb-leve") || reduzido()) return;
+    // marca os blocos presentes agora; cada um some da animação ao terminar
+    var alvos=[], n=0;
+    [].forEach.call(corpo.children, function(f){ if(f.classList.contains("gph")) alvos.push(f); else [].forEach.call(f.children, function(g){ alvos.push(g); }); });
+    alvos.slice(0,14).forEach(function(el){ el.style.animationDelay=Math.min(n++,5)*45+"ms"; el.classList.add("gb-sobe");
+      el.addEventListener("animationend", function fim(ev){ if(ev.target!==el) return; el.classList.remove("gb-sobe"); el.style.animationDelay=""; el.removeEventListener("animationend", fim); }); });
+    [].forEach.call(corpo.querySelectorAll(".gph,.cbh,.tmo-cl2 .hd"), function(h){ h.classList.remove("gb-varre"); void h.offsetWidth; h.classList.add("gb-varre"); });
+    clearTimeout(entraT); entraT=setTimeout(function(){ [].forEach.call(document.querySelectorAll("#tmo-body .gb-sobe,#tmo-body .gb-varre"), function(el){ el.classList.remove("gb-sobe","gb-varre"); el.style.animationDelay=""; }); }, 1600);
+  }
+  var tonsAg=null;
+  // microtarefa: o CSS recolorido entra antes da próxima pintura, sem lampejo azul ao abrir uma seção pela primeira vez
+  function agendarTons(){ if(tonsAg) return; tonsAg=true; Promise.resolve().then(function(){ tonsAg=null; try{ tonsDaMesa(); }catch(e){} }); }
 
   // ---------- vida: raios, fagulhas, varredura de luz ao trocar de aba, pulso nos números ----------
   var palco=null, ultAba=null, obsPalco=null, obsNum=null;
@@ -490,10 +617,14 @@
   }, true);
   poeCss();
   var agendado=false;
-  function confere(){ agendado=false; if(!palco || !palco.isConnected || !palco.querySelector(".gb-raios") || (palco.querySelector(".gb-cab") && !palco.querySelector(".gb-luz"))) enfeitar(); }
+  function confere(){ agendado=false; prenderCorpo(); vigiarSecao(); if(!palco || !palco.isConnected || !palco.querySelector(".gb-raios") || (palco.querySelector(".gb-cab") && !palco.querySelector(".gb-luz"))) enfeitar(); }
   var obsDoc=new MutationObserver(function(){ if(!agendado){ agendado=true; requestAnimationFrame(confere); } });
-  function iniciar(){ poeCss(); enfeitar(); obsDoc.observe(document.body,{ childList:true, subtree:true }); }
+  function iniciar(){ poeCss(); enfeitar(); obsDoc.observe(document.body,{ childList:true, subtree:true });
+    agendarTons(); try{ new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var m=ms[i], alvo=m.target.nodeType===1? m.target : m.target.parentNode;
+        if(alvo && alvo.tagName==="STYLE"){ if(alvo.id!=="gb-mesa-tons" && alvo.id!=="gb-css"){ agendarTons(); return; } continue; }
+        for(var j=0;j<m.addedNodes.length;j++){ var n=m.addedNodes[j]; if(n.tagName==="STYLE" && n.id!=="gb-mesa-tons" && n.id!=="gb-css"){ agendarTons(); return; } } } })
+      .observe(document.head||document.documentElement,{childList:true,subtree:true,characterData:true}); }catch(e){} }
   if(document.body) iniciar(); else document.addEventListener("DOMContentLoaded", iniciar);
   aplicaModo(modoSalvo());
-  root.__terramarGB={ enfeitar:enfeitar, varrer:varrer, modo:modo, modoAtual:modoSalvo, css:function(){ return css; } };
+  root.__terramarGB={ tons:tonsDaMesa, enfeitar:enfeitar, varrer:varrer, modo:modo, modoAtual:modoSalvo, css:function(){ return css; } };
 })(typeof window!=="undefined"?window:this);

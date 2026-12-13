@@ -17,11 +17,11 @@ let ok=true;const chk=(n,v)=>{console.log(v?"ok  ":"FALHA",n);if(!v)ok=false;};
  const foco=await p.evaluate(()=>getComputedStyle(document.activeElement).backgroundImage.slice(0,60));
  chk("item focado ganha o feixe",/linear-gradient\(90deg, rgba\(255, 255, 255/.test(foco));
  await p.keyboard.press("ArrowDown");await p.keyboard.press("ArrowDown");await p.waitForTimeout(100);
- await p.keyboard.press("Enter");await p.waitForTimeout(700);
+ await p.keyboard.press("Enter");await p.waitForFunction(()=>document.getElementById("tmo-p").className==="on",null,{timeout:5000}).catch(()=>{});
  chk("Enter em Mesa online abre o painel da mesa",await p.evaluate(()=>document.getElementById("tmo-p").className==="on"&&window.__terramarInst.state.titulo===true));
  await p.close();
  p=await nova();
- await p.keyboard.press("ArrowDown");await p.keyboard.press("Enter");await p.waitForTimeout(1700);
+ await p.keyboard.press("ArrowDown");await p.keyboard.press("Enter");await p.waitForFunction(()=>window.__terramarInst.state.titulo===false&&window.__terramarInst.state.portal===true,null,{timeout:6000}).catch(()=>{});await p.waitForTimeout(300);
  chk("Enter em Iniciar aventura leva à estante",await p.evaluate(()=>window.__terramarInst.state.titulo===false&&window.__terramarInst.state.portal===true));
  // estante com heróis
  await p.evaluate(()=>document.querySelector(".gb-novo").click());await p.waitForTimeout(1200);

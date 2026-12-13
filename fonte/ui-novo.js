@@ -1475,7 +1475,7 @@
       }
     }
     var stI=(root.__terramarInst && root.__terramarInst.state) || {}, temVol=stI.volEfeitos!=null;
-    h+="<h5>Preferências</h5><div class='prf'><label style='margin:0;display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font:13px Saira,system-ui,sans-serif;color:#eaf1f8'><input type='checkbox' id='tmo-som' style='width:auto'"+(cfg.som===false?"":" checked")+"> Som ao chegar mensagem ou rolagem</label>";
+    h+="<h5>Preferências</h5><div class='prf'><label style='margin:0;display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font:13px Saira,system-ui,sans-serif;color:var(--gb-m-txt,#eaf1f8)'><input type='checkbox' id='tmo-som' style='width:auto'"+(cfg.som===false?"":" checked")+"> Som ao chegar mensagem ou rolagem</label>";
     if(temVol){
       h+="<div class='rg'><span>Efeitos</span><input type='range' min='0' max='100' id='tmo-vef' aria-label='Volume dos efeitos da mesa' value='"+(+stI.volEfeitos||0)+"'><b id='tmo-vefv'>"+(+stI.volEfeitos||0)+"%</b></div>"+
         "<div class='rg'><span>Ambiente</span><input type='range' min='0' max='100' id='tmo-vam' aria-label='Volume do som ambiente' value='"+(+stI.volAmbiente||0)+"'><b id='tmo-vamv'>"+(+stI.volAmbiente||0)+"%</b></div>"+

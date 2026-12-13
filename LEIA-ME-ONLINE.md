@@ -106,6 +106,14 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.5 — Redesign, fase 4: a mesa online
+
+- **Mesa nas três aparências:** em Blood e Oblivion, o Painel do Mestre, o painel pequeno, o chat, os avisos, a barra de turnos e todas as janelas da mesa deixaram o azul-marinho e seguem a aparência (preto e carmesim, ou violeta e noite). As cores com sentido de jogo continuam as mesmas: PA azul, vida verde, dano vermelho, ouro e as cores das moedas e dos tipos de dano.
+- **Painel do Mestre:** céu da aparência com brilho no alto e o brasão ao fundo (bússola, rosa ou olho); cabeçalho de cada seção em vidro com o fio de luz e uma varredura de luz ao trocar de seção; blocos com o fio no topo e entrada em cascata.
+- **Janelas da mesa** (XP, loja, catálogo, exportar o diário, mostrar aos jogadores, escolher alvo, busca, backups) **e o painel pequeno:** vidro da aparência com o fio de luz, sobre um fundo sólido, legível mesmo no celular e no modo de animações leves.
+- **Correção:** o brasão da aparência (bússola, rosa, olho) nunca chegava a aparecer no fundo dos painéis da ficha, porque as cores do desenho eram codificadas duas vezes. Agora aparece, discreto, na ficha e no Painel do Mestre.
+- **Correção:** seções que se redesenham sozinhas logo depois de abrir (Músicas, Sons & Clima) não repetem mais a animação de entrada; o que chega depois já aparece pronto.
+
 ### Correção 5.4.1
 
 - **Fotos no modo noite:** o retrato do herói voltou a aparecer com as cores certas no modo noite de Terra-Mar (a sombra nova da vitrine apagava o filtro que desfaz a inversão). O fundo desfocado atrás das fotos de itens, habilidades, anotações e aliados também deixou de sair invertido.

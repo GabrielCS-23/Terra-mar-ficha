@@ -4,7 +4,7 @@
   "use strict";
   if(typeof document==="undefined") return;
 
-  var FICHA_V = 7, APP_V = "5.4.1";
+  var FICHA_V = 7, APP_V = "5.5.0";
   var STATUS_KEYS = ["vida","fadiga","sede","fome","sanidade","calor","frio","doencas"];
   root.__terramarVersao = {ficha:FICHA_V, app:APP_V};
 

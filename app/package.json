@@ -1,7 +1,7 @@
 {
   "name": "ficha-terra-mar",
   "productName": "Ficha Terra-Mar",
-  "version": "5.4.1",
+  "version": "5.5.0",
   "description": "Ficha de personagem do RPG Fabulas: Terra-Mar",
   "main": "main.js",
   "author": "Fabulas: Terra-Mar",

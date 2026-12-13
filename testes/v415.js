@@ -80,7 +80,9 @@ const {criarMesa}=require("../app/mesa.js");
  chk("online: botão Tempo da ficha não conta (quem passa é o mestre)",(await st(A)).habs[0]===3);
  // tempo perdido: Ana sai, mestre passa 2 turnos e 1 dia, Ana volta
  await A.waitForTimeout(1200);
- await A.evaluate(()=>window.__terramarCliente.desligar());await A.waitForTimeout(800);await A.close();
+ // sai como quem clica em Sair: sem reconexão automática ao reabrir (senão o app volta sozinho e recupera
+ // os turnos antes de o teste preparar a ficha, e o setState abaixo apagaria a recuperação)
+ await A.evaluate(()=>{const C=window.__terramarCliente;C.desligar();C.cfg.auto=false;window.terramarDesktop.gravarOnline(JSON.stringify(C.cfg));});await A.waitForTimeout(800);await A.close();
  await M.evaluate(()=>window.__terramarCliente.tempoOp("turno"));await M.waitForTimeout(400);
  await M.evaluate(()=>window.__terramarCliente.tempoOp("turno"));await M.waitForTimeout(400);
  A=await (async()=>{const p=await ctxA.newPage();p.on("pageerror",x=>erros.push("Ana2 "+x.message));await p.goto("file://"+(process.argv[2]||__dirname+"/../app/ficha.html"));await p.waitForFunction(()=>window.__terramarInst&&window.__terramarInst._pronto&&window.__terramarCliente);await p.evaluate(()=>window.__terramarInst.setState({titulo:false,portal:false,habs:[{nome:"Golpe",turno:"3 TURNOS",cd:3}]}));await p.waitForTimeout(500);
