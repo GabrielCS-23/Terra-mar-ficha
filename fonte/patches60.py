@@ -76,3 +76,44 @@ troca(_lin,'''                <div style="display:flex;align-items:center;gap:20
 '''+_lin)
 troca('''      dadosOpcoes: [''','''      animOpcoes: [["auto","Automático"],["completas","Completas"],["leves","Leves"]].map(([k,tx])=>{ const atual=(function(){ try{ const v=localStorage.getItem("tmo:anim"); return ["auto","completas","leves"].includes(v)?v:"auto"; }catch(e){ return "auto"; } })(); const on=(s.animModo||atual)===k; return { t:tx, on:on?"true":"false", cor:on?"#0d2136":"var(--c67)", bg:on?"linear-gradient(180deg,#f6e6bd,#d8b46a)":"linear-gradient(180deg,var(--c91),var(--c92))", set:()=>{ this.setState({animModo:k}); try{ window.__terramarGB && window.__terramarGB.modo(k); }catch(err){} } }; }),
       dadosOpcoes: [''')
+
+# ===== fase 3 (5.4): telas de entrada =====
+# título: menu vertical de losangos (Iniciar aventura, Continuar sessão, Mesa online, Mapa de Terra-Mar)
+troca('''        <button sc-camel-on-click="{{ iniciarAventura }}" aria-label="Iniciar aventura" style="''','''        <div class="gb-tmenu" role="menu" aria-label="Menu principal">
+        <button class="gb-titem gb-tprim" role="menuitem" sc-camel-on-click="{{ iniciarAventura }}" aria-label="Iniciar aventura" style="''')
+troca('''          Iniciar Aventura
+        </button>
+''','''          Iniciar Aventura
+        </button>
+        <sc-if value="{{ temAuto }}">
+          <button class="gb-titem" role="menuitem" sc-camel-on-click="{{ continuarDoTitulo }}" aria-label="Continuar a sessão anterior" style="all:unset;cursor:pointer">
+            <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M4 12a8 8 0 108-8M4 12V6M4 12h6"></path></svg>
+            Continuar sessão
+          </button>
+        </sc-if>
+        <button class="gb-titem" role="menuitem" sc-camel-on-click="{{ abrirMesaTitulo }}" aria-label="Abrir a mesa online" style="all:unset;cursor:pointer">
+          <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="width:18px;height:18px"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.7 10.6l6.6-3.2M8.7 13.4l6.6 3.2"></path></svg>
+          Mesa online
+        </button>
+        <button class="gb-titem" role="menuitem" sc-camel-on-click="{{ abrirMapaTitulo }}" aria-label="Abrir o mapa de Terra-Mar" style="all:unset;cursor:pointer">
+          <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="width:18px;height:18px"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"></path></svg>
+          Mapa de Terra-Mar
+        </button>
+        </div>
+''')
+troca('''      iniciarAventura: this._iniciar = ()=>{''','''      continuarDoTitulo: ()=>{ try{ this._iniciar(); }catch(e){} setTimeout(()=>{ try{ this.sairDaFichaAlheia(); this.setState({portal:false}); this.say("Sessão anterior retomada."); }catch(e){} }, 1250); },
+      abrirMesaTitulo: ()=>{ setTimeout(()=>{ try{ const b=document.getElementById("tmo-b"); if(b) b.click(); }catch(e){} }, 40); },
+      abrirMapaTitulo: ()=>{ try{ this._iniciar(); }catch(e){} setTimeout(()=>{ try{ this.setState({portal:false}); window.__terramarMapa && window.__terramarMapa.abrir(); }catch(e){} }, 1250); },
+      iniciarAventura: this._iniciar = ()=>{''')
+troca('''      <button sc-camel-on-click="{{ alternarMusicaSempre }}" aria-label=''','''      <button class="gb-tcmd" sc-camel-on-click="{{ alternarMusicaSempre }}" aria-label=''')
+troca('''      <button sc-camel-on-click="{{ alternarMusica }}" aria-label="Ligar ou desligar a música" title="Música do menu" style=''','''      <button class="gb-tcmd" sc-camel-on-click="{{ alternarMusica }}" aria-label="Ligar ou desligar a música" title="Música do menu" style=''')
+# estante: título e barra de botões
+troca('''        <h2 style="margin:0;font-family:'Cinzel',serif;font-size:42px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:{{ inkIvory }};text-shadow:0 2px 22px var(--c192)">Estante de Heróis</h2>''','''        <h2 class="gb-etit" style="margin:0;font-family:'Cinzel',serif;font-size:42px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:{{ inkIvory }};text-shadow:0 2px 22px var(--c192)">Estante de Heróis</h2>''')
+troca('''        <div style="display:flex;gap:10px;margin-top:4px">
+          <button sc-camel-on-click="{{ toggleEditHeroes }}"''','''        <div class="gb-ebtns" style="display:flex;gap:10px;margin-top:4px">
+          <button sc-camel-on-click="{{ toggleEditHeroes }}"''')
+# janelas: forja, nação, confirmações
+troca('''      <div style="position:relative;width:820px;height:92vh;max-height:92vh;''','''      <div class="gb-janela" style="position:relative;width:820px;height:92vh;max-height:92vh;''')
+troca('''      <div style="position:relative;width:900px;max-height:82vh;''','''      <div class="gb-janela" style="position:relative;width:900px;max-height:82vh;''')
+troca('''      <div style="position:relative;width:560px;box-sizing:border-box;display:flex;flex-direction:column;gap:15px;padding:28px 32px 26px;background:linear-gradient(180deg,var(--c320),var(--c323));''','''      <div class="gb-janela" style="position:relative;width:560px;box-sizing:border-box;display:flex;flex-direction:column;gap:15px;padding:28px 32px 26px;background:linear-gradient(180deg,var(--c320),var(--c323));''')
+troca('''      <div style="position:relative;width:540px;box-sizing:border-box;display:flex;flex-direction:column;gap:15px;padding:28px 32px 26px;background:linear-gradient(180deg,var(--c320),var(--c323));''','''      <div class="gb-janela" style="position:relative;width:540px;box-sizing:border-box;display:flex;flex-direction:column;gap:15px;padding:28px 32px 26px;background:linear-gradient(180deg,var(--c320),var(--c323));''')

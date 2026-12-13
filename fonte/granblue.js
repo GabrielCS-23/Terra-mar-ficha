@@ -304,6 +304,64 @@
     C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c27)\"]{background:var(--gb-metal)!important;box-shadow:0 0 18px var(--gb-cristal-brilho),0 0 0 1px #fff!important}"
   ].join("\n");
 
+  // ===== fase 3: telas de entrada =====
+  css += "\n"+[
+    // menu do título, como o do Versus: itens de vidro escuro com losango, o focado ganha o feixe e a tecla Enter
+    G+" .gb-tmenu{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:40px;width:min(460px,80vw)}",
+    G+" .gb-titem{all:unset;box-sizing:border-box!important;cursor:pointer;position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:20px!important;min-width:0!important;margin:0!important;padding:13px 70px 13px 58px!important;font:600 16px 'Cinzel',serif!important;letter-spacing:.2em!important;text-transform:uppercase;color:#fff!important;background:linear-gradient(90deg,rgba(6,16,32,.72),rgba(6,16,32,.42) 70%,rgba(6,16,32,.1))!important;border:0!important;border-left:1px solid rgba(255,255,255,.35)!important;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)!important;text-shadow:0 1px 3px rgba(0,0,0,.8);animation:none!important;box-shadow:none!important;transition:background .25s ease,padding .3s cubic-bezier(.3,1.3,.5,1),letter-spacing .25s ease!important}",
+    G+" .gb-titem>span:first-child{display:none!important}",
+    G+" .gb-titem::before{content:'';position:absolute;left:16px;top:50%;width:24px;height:24px;margin-top:-12px;transform:rotate(45deg);background:var(--gb-cristal);box-shadow:0 0 0 1px rgba(255,255,255,.85),0 0 10px var(--gb-cristal-brilho);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}",
+    G+" .gb-titem svg{position:absolute!important;left:22px;width:12px!important;height:12px!important;z-index:1;color:#fff}",
+    G+" .gb-titem::after{content:'Enter';position:absolute;right:28px;top:50%;margin-top:-10px;height:20px;padding:0 8px;display:flex;align-items:center;border:1px solid rgba(255,255,255,.8);border-radius:5px;font:700 10px Saira,sans-serif;letter-spacing:.08em;color:#fff;opacity:0;transform:translateX(-6px);transition:opacity .2s ease,transform .25s ease}",
+    G+" .gb-titem:hover,"+G+" .gb-titem:focus-visible{background:var(--gb-feixe)!important;padding-left:66px!important;letter-spacing:.24em!important;outline:none}",
+    G+" .gb-titem:hover::before,"+G+" .gb-titem:focus-visible::before{background:var(--gb-metal);transform:rotate(45deg) scale(1.15)}",
+    G+" .gb-titem:hover::after,"+G+" .gb-titem:focus-visible::after{opacity:1;transform:none}",
+    G+" .gb-titem:hover svg,"+G+" .gb-titem:focus-visible svg{left:30px;color:var(--gb-metal-txt)}",
+    G+" .gb-tprim{font-size:19px!important;padding-top:16px!important;padding-bottom:16px!important}",
+    "@media (prefers-reduced-motion:no-preference){"+G+" .gb-tmenu>.gb-titem{animation:gbEntra .5s cubic-bezier(.2,.9,.3,1) both!important}"+G+" .gb-tmenu>.gb-titem:nth-child(2){animation-delay:.08s!important}"+G+" .gb-tmenu>.gb-titem:nth-child(3){animation-delay:.16s!important}"+G+" .gb-tmenu>.gb-titem:nth-child(4){animation-delay:.24s!important}}",
+    // comandos do título (música): teclas da barra de comandos
+    G+" .gb-tcmd{background:rgba(6,16,32,.6)!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:6px;color:#fff!important;backdrop-filter:blur(6px);transition:background .2s ease,transform .2s ease!important}",
+    G+" .gb-tcmd:hover{background:rgba(var(--gb-acento),.5)!important;transform:translateY(-1px)}",
+    // estante: título com brilho e a barra de botões em vidro
+    G+" .gb-etit{text-shadow:0 2px 22px rgba(var(--gb-acento),.55),0 0 2px rgba(255,255,255,.6)!important;letter-spacing:.18em!important}",
+    G+" .gb-ebtns button{background:var(--gb-rodape-bt)!important;border:1px solid var(--gb-rodape-borda)!important;color:#fff!important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding:8px 20px!important;transition:background .2s ease,transform .2s ease!important}",
+    G+" .gb-ebtns button:hover{background:var(--gb-rodape-bt-hover)!important;transform:translateY(-1px)}",
+    // cartas de herói: nome em Cinzel, rodapé de Nível/Poder em placa escura
+    G+" .gb-heroi>span[style*=\"Marcellus\"]{font-family:'Cinzel',serif!important;font-size:20px!important;letter-spacing:.06em;color:var(--gb-tinta)!important}",
+    G+" .gb-heroi>div:last-child{background:var(--gb-placa);border-top:1px solid var(--gb-placa-borda);margin:4px -18px -18px;padding:8px 0 10px;width:calc(100% + 36px)!important}",
+    G+" .gb-heroi>div:last-child span{color:var(--gb-placa-rot)!important}"+G+" .gb-heroi>div:last-child b{color:#fff!important;text-shadow:0 0 10px var(--gb-placa-brilho)}",
+    // janelas grandes (forja, história da nação, confirmações): vidro com fio de luz
+    G+" .gb-janela{backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 0 0 1px var(--gb-vidro-anel),0 40px 90px -30px rgba(0,0,0,.75)!important}",
+    G+" .gb-janela::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--gb-fio);pointer-events:none;z-index:6}",
+    "html.gb-leve "+G+" .gb-janela{backdrop-filter:none}"
+  ].join("\n");
+  // as janelas grandes ganham as mesmas peças do conteúdo (botões, campos, subtítulos, cartões, placas)
+  (function(){
+    var J='.gb-palco .gb-janela';
+    css += "\n"+[
+      J+" button[style*=\"var(--c91),var(--c92)\"]{background:var(--gb-bt2)!important;border-color:var(--gb-bt2-borda)!important}",
+      J+" button[style*=\"var(--c91),var(--c92)\"]:hover{background:var(--gb-bt2-hover)!important;box-shadow:0 0 0 1px rgba(var(--gb-acento),.35)}",
+      J+" button[style*=\"var(--c65),var(--c66)\"],"+J+" button[style*=\"var(--c227),var(--c291)\"]{background:var(--gb-ouro)!important;color:var(--gb-ouro-txt)!important;border-color:var(--gb-ouro-borda)!important}",
+      J+" input:not([type=range]):not([type=checkbox]):not([style*=\"background: transparent\"]),"+J+" textarea{background:var(--gb-campo)!important;border-color:var(--gb-campo-borda)!important;color:var(--gb-campo-txt)!important}",
+      J+" span[style*=\"Cinzel\"][style*=\"uppercase\"]{color:var(--gb-sub-txt)!important}",
+      J+" div[style*=\"width: 9px; height: 9px; transform: rotate(45deg)\"]{background:var(--gb-cristal)!important;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 0 10px var(--gb-cristal-brilho)!important}",
+      J+" div[style*=\"var(--c97),var(--c98)\"]{background:var(--gb-sub-linha)!important}",
+      J+" div[style*=\"background: linear-gradient\"][style*=\"border: 1px solid\"]:not([style*=\"rotate(45deg)\"]):not([style*=\"position: absolute\"]){background:var(--gb-cartao)!important;border-color:var(--gb-cartao-borda)!important}"
+    ].join("\n");
+  })();
+
+  // heróis guardados e aviso de atualização (janelas do app): vidro escuro da aparência com o fio de luz
+  css += "\n"+[
+    ".tmo-hb{backdrop-filter:blur(6px)}",
+    ".tmo-hb .cx,#tmo-upd{background:var(--gb-rol)!important;border:1px solid var(--gb-rol-borda)!important;box-shadow:0 0 0 1px var(--gb-vidro-anel),0 30px 70px -20px rgba(0,0,0,.85)!important;backdrop-filter:blur(14px)}",
+    ".tmo-hb .cx::before,#tmo-upd::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--gb-fio);pointer-events:none}",
+    "#tmo-upd{position:fixed}",
+    ".tmo-hb .h{background:var(--gb-m-tab)!important;border-color:var(--gb-rol-borda)!important;transition:background .2s ease,transform .2s ease}.tmo-hb .h:hover{background:var(--gb-m-feixe)!important;transform:translateX(3px)}",
+    ".tmo-hb button:not(.fx),#tmo-upd button:not(.x){background:var(--gb-ouro)!important;color:var(--gb-ouro-txt)!important;border-color:var(--gb-ouro-borda)!important}",
+    "#tmo-upd .br i{background:linear-gradient(90deg,#1e78bd,#7fd3ff 70%,#fff)!important}",
+    ".tmo-hb h4{text-shadow:0 0 18px rgba(var(--gb-acento),.5)}"
+  ].join("\n");
+
   // Mapa (tela cheia): barra e painel lateral no vidro escuro da aparência, abas com feixe, ferramenta ativa em metal
   css += "\n"+[
     "#tmm .tmm-top{background:var(--gb-rodape)!important;border-bottom:1px solid var(--gb-rodape-borda)!important;box-shadow:0 1px 0 rgba(var(--gb-acento),.4),0 10px 26px -14px rgba(0,0,0,.8);backdrop-filter:blur(10px)}",
@@ -421,6 +479,14 @@
     var n=0, t0=performance.now();
     (function q(){ n++; if(performance.now()-t0<2500) requestAnimationFrame(q); else { var fps=n/((performance.now()-t0)/1000); root.__terramarGB.fps=Math.round(fps); if(fps<30 && modoSalvo()==="auto") document.documentElement.classList.add("gb-leve"); } })();
   }
+  window.addEventListener("keydown",function(e){
+    var m=document.querySelector(".gb-tmenu"); if(!m || !m.offsetParent) return;
+    if(e.key==="Enter" && document.activeElement && m.contains(document.activeElement)){ e.preventDefault(); e.stopImmediatePropagation(); document.activeElement.click(); return; }
+    if(e.key!=="ArrowDown" && e.key!=="ArrowUp") return;
+    var it=[].slice.call(m.querySelectorAll(".gb-titem")); if(!it.length) return;
+    var i=it.indexOf(document.activeElement); i = e.key==="ArrowDown" ? (i+1)%it.length : (i<=0 ? it.length-1 : i-1);
+    it[i].focus(); e.preventDefault();
+  }, true);
   poeCss();
   var agendado=false;
   function confere(){ agendado=false; if(!palco || !palco.isConnected || !palco.querySelector(".gb-raios") || (palco.querySelector(".gb-cab") && !palco.querySelector(".gb-luz"))) enfeitar(); }

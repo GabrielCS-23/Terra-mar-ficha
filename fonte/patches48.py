@@ -1,6 +1,6 @@
 # v4.8: atributos em 0, interruptores de crítico, dreno nas habilidades
 import re as _re
-troca('_versao:7, _app:"4.7.0",','_versao:7, _app:"5.3.0",')
+troca('_versao:7, _app:"4.7.0",','_versao:7, _app:"5.4.0",')
 troca('Versão 4.7 · Edição Áurea','Versão 4.8 · Edição Áurea')
 
 # ---- 1) atributos começam em 0 (a raça e a origem somam por cima)

@@ -106,6 +106,13 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.4 — Redesign, fase 3: as telas de entrada
+
+- **Título com menu de jogo:** Iniciar aventura, Continuar sessão (quando há uma sessão salva), Mesa online e Mapa de Terra-Mar, em itens de vidro com losango de cristal. O item escolhido ganha o feixe de luz e a tecla Enter; as setas ↑ ↓ andam pelo menu e Enter confirma. Os botões de música viraram teclas da barra de comandos.
+- **Estante de heróis:** cartas com o nome em Cinzel e a placa escura de Nível e Poder no pé, barra de botões (Editar heróis, Novo herói, Restaurar, Continuar) no estilo novo, título com brilho da aparência.
+- **Janelas de entrada** (história da nação, trocar de raça ou de origem, forja de PV/PA/desvio, heróis guardados, aviso de atualização): vidro da aparência com o fio de luz, cartões, campos e botões das peças novas.
+- **Abertura do app:** a barra de carregamento virou uma barra de PV com losangos nas pontas e a porcentagem ao lado.
+
 ### Novidades da 5.3 — Redesign, fase 2: o conteúdo da ficha
 
 - **Todas as abas no visual novo:** cartões de vidro com borda da aparência que sobem de leve ao passar o mouse, subtítulos com losango de cristal e filete de metal, campos de vidro com halo no foco, botões comuns em vidro e os dourados em metal com brilho.
