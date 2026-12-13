@@ -187,14 +187,17 @@
       ["Veja e edite fichas","Na aba Jogadores, <b>Abrir ficha</b> leva você até a ficha do jogador. <b>Voltar à minha</b> traz você de volta, sem misturar as fichas."],
       ["Mapa e mesa tática","O Mapa tem pins, trilhas, régua em km e tempo de viagem. Marque <b>Todos veem a minha mesa tática</b> na aba Mostrar para dividir o tabuleiro."],
       ["Combate","Use a aba Combate para iniciativa e dano. O dano mexe nas barras de PV e PA do jogador."],
-      ["Segurança","<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> abre Backups e versões. A mesa também guarda uma cópia por dia."]
+      ["Segurança","<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> abre Backups e versões. A mesa também guarda uma cópia por dia."],
+      ["Painel do Mestre","Com a mesa aberta, <kbd>P</kbd> abre o Painel do Mestre: grupo, combate, bestiário, recompensas, diário, sons e o resto ficam nas seções da lateral. O painel segue a aparência da sua ficha."]
     ],
     jogador: [
       ["Entre na mesa","Abra o Radmin VPN, depois em Online → <b>Entrar na mesa de um mestre</b>. Digite o endereço, o código e seu nome."],
       ["Sua ficha","Tudo que você muda é salvo na mesa do mestre na hora. Se cair a conexão, o app reconecta e continua de onde parou."],
       ["Achar qualquer coisa","Aperte <kbd>/</kbd> para buscar habilidade, item, lugar ou regra."],
       ["Atalhos","<kbd>1</kbd>–<kbd>9</kbd> trocam de aba · <kbd>D</kbd> rola 1d20 · <kbd>T</kbd> passa um turno · <kbd>Ctrl</kbd>+<kbd>K</kbd> anotação rápida · <kbd>?</kbd> lista completa."],
-      ["Backups","<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>: o app guarda versões da sua ficha neste computador. Dá para exportar, importar e voltar a uma versão anterior."]
+      ["Backups","<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>: o app guarda versões da sua ficha neste computador. Dá para exportar, importar e voltar a uma versão anterior."],
+      ["Aparência","Em Opções, toque num dos cartões: Terra-Mar de dia, Terra-Mar à noite, Blood ou Oblivion. Se o PC engasgar, deixe <b>Animações da ficha</b> em Leves."],
+      ["Tela de título","As setas <kbd>↑</kbd> <kbd>↓</kbd> andam pelo menu e <kbd>Enter</kbd> confirma: Iniciar aventura, Continuar sessão, Mesa online ou Mapa."]
     ]
   };
   function fechaGuia(){ if(gd){ gd.remove(); gd = null; } try{ localStorage.setItem("tmx:guia","1"); }catch(e){} }
@@ -206,7 +209,7 @@
     function pinta(){
       c.textContent = "";
       c.appendChild(E("h2",null,"Guia rápido"));
-      var p = E("p",null,"Bem-vindo a Fabulas: Terra-Mar. Escolha seu papel — dá para reabrir este guia buscando \"guia\" (/)."); p.style.color = "#9db1c7"; c.appendChild(p);
+      var p = E("p",null,"Bem-vindo a Fabulas: Terra-Mar. Escolha seu papel — dá para reabrir este guia buscando \"guia\" (/)."); p.style.color = "var(--gb-rol-txt,#9db1c7)"; c.appendChild(p);
       var t = E("div","t");
       [["mestre","Sou o mestre"],["jogador","Sou jogador"]].forEach(function(x){ var b = E("button", x[0]===cur?"on":"", x[1]); b.setAttribute("aria-pressed", x[0]===cur?"true":"false"); b.onclick = function(){ cur = x[0]; pinta(); }; t.appendChild(b); });
       c.appendChild(t);

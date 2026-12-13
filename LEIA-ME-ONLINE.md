@@ -106,6 +106,26 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.6 — Redesign, fase 5: acabamento e verificação
+
+- **Prévias das aparências em Opções:** quatro cartões com uma miniatura de cada paleta (Terra-Mar de dia, Terra-Mar estrelado, Blood e Oblivion). Um clique troca a aparência; o cartão em uso ganha o selo "Em uso" e o brilho de metal. Os interruptores continuam embaixo.
+- **Recarga em anel:** em Habilidades, cada habilidade recarregando mostra um anel com quanto da recarga já passou e o que falta no meio (turnos, dias, ou dias corridos da semana).
+- **Dados:** o total conta até o valor (quando os dados animados estão desligados); sucesso extremo solta raios atrás do losango e a falha extrema treme com um brilho vermelho.
+- **Números do topo:** PV, PA, Poder e moedas piscam vermelho quando descem e verde quando sobem.
+- **Subida de nível:** medalha girando com raios, feixe de luz e fagulhas, sem atrapalhar os cliques. Não dispara ao trocar de herói nem ao abrir a ficha de outro jogador.
+- **Título:** o convite "clique na tela para ouvir a trilha" pulsa devagar enquanto a trilha não tocou.
+- **Guia rápido** atualizado: aparências, animações, menu do título e Painel do Mestre.
+- **Verificação completa da ficha:** um auditor automático percorreu as 4 aparências × 11 abas, a estante e as janelas (148 telas), medindo o contraste nos pixels reais, texto cortado, sobreposto ou fora da tela, botões sem nome, imagens quebradas e erros. Os alertas de contraste caíram de 2.735 para 177, e o que sobrou é decorativo ou apagado de propósito (ranks ainda bloqueados). Correções:
+  - à noite, as janelas escuras (estante, nação, forja, confirmações, rolagem) saíam em sépia; agora são azul-marinho de verdade;
+  - o pulso dos números do topo nunca funcionava depois de entrar na ficha (ficava vigiando a tela do título);
+  - o mapa tático vazio em Blood e Oblivion era um xadrez cinza-claro; agora segue a aparência;
+  - categorias das anotações (Sessão, Pessoa, Segredo…) ficavam escuras demais em Blood e Oblivion;
+  - o botão "Foto" das anotações acendia como se estivesse selecionado;
+  - rótulos das moedas, "Lv." das habilidades, o convite do retrato e o contador do chip escolhido ficaram legíveis;
+  - "Desligada.." / "Ativa agora.." com ponto duplicado em Opções;
+  - o interruptor do céu noturno não tinha nome para leitor de tela;
+  - um campo sem valor (ficha antiga ou editada à mão) aparecia escrito "undefined"; agora fica vazio.
+
 ### Novidades da 5.5 — Redesign, fase 4: a mesa online
 
 - **Mesa nas três aparências:** em Blood e Oblivion, o Painel do Mestre, o painel pequeno, o chat, os avisos, a barra de turnos e todas as janelas da mesa deixaram o azul-marinho e seguem a aparência (preto e carmesim, ou violeta e noite). As cores com sentido de jogo continuam as mesmas: PA azul, vida verde, dano vermelho, ouro e as cores das moedas e dos tipos de dano.

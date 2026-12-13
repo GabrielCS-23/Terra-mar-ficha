@@ -252,7 +252,8 @@
   // botões de alternância (Recentes/Antigas, Normal/Vantagem, filtros): o escolhido é pintado pela ficha com c91/c92
   // e os outros com c273/c274 ou c174/c180 — o escolhido ganha o feixe, os outros ficam vidro apagado
   var APAG = [C+' button[style*="var(--c273),var(--c274)"]', C+' button[style*="var(--c174),var(--c180)"]'];
-  var ESCOLHIDO = [C+' *:has(> button[style*="var(--c273),var(--c274)"]) > button[style*="var(--c91),var(--c92)"]', C+' *:has(> button[style*="var(--c174),var(--c180)"]) > button[style*="var(--c91),var(--c92)"]'];
+  // (o botão de foto fica ao lado do "fixar" desligado e não é um grupo de escolha: fica fora)
+  var ESCOLHIDO = [C+' *:has(> button[style*="var(--c273),var(--c274)"]) > button[style*="var(--c91),var(--c92)"]:not([aria-label*="foto"])', C+' *:has(> button[style*="var(--c174),var(--c180)"]) > button[style*="var(--c91),var(--c92)"]:not([aria-label*="foto"])'];
   css += "\n"+[
     T+"{--c91:#ffffff;--c92:#dfeaf3;--c111:rgba(255,255,255,.8);--c138:rgba(255,255,255,.86);--c95:rgba(255,255,255,.88);--c96:rgba(226,238,248,.7);--c103:#ffffff;--c198:rgba(255,255,255,.95);--c230:rgba(255,255,255,.9);--c273:rgba(255,255,255,.95);--c274:rgba(232,243,252,.9);--c320:rgba(255,255,255,.97);--c27:#ffffff;--c79:rgba(255,255,255,.8);--c50:rgba(255,255,255,.95);--c51:rgba(226,238,248,.9);--c201:rgba(255,255,255,.8);--c194:rgba(236,246,255,.6)}",
     // subtítulos: losango de cristal, rótulo em Cinzel na cor da tinta e filete de metal que some
@@ -444,6 +445,161 @@
     var s=document.createElement("style"); s.id="gb-css"; s.textContent=css; (document.head||document.documentElement).appendChild(s);
   }
 
+  // ---------- Opções: cartões de prévia das aparências (5.6) ----------
+  // a miniatura mostra a OUTRA paleta, então usa cores fixas; o cartão em volta segue a aparência atual
+  var AP={
+    dia:     {ceu:"radial-gradient(60% 40% at 30% 70%,rgba(255,255,255,.85),transparent 70%),radial-gradient(50% 35% at 80% 40%,rgba(255,255,255,.7),transparent 70%),linear-gradient(180deg,#3f97dc,#a9d8f7)", topo:"rgba(255,255,255,.8)", cr:"linear-gradient(135deg,#bfeaff,#2c8fd6)", vidro:"rgba(255,255,255,.78)", vb:"rgba(255,255,255,.95)", tx:"#2a4a6b", pl:"#0f2a46", plb:"#d8b46a"},
+    noite:   {ceu:"radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 40% 75%,#cfe6ff,transparent),radial-gradient(40% 30% at 80% 15%,rgba(180,210,255,.35),transparent),linear-gradient(180deg,#071528,#173a63)", topo:"rgba(8,22,40,.88)", cr:"linear-gradient(135deg,#dff3ff,#3d7fb8)", vidro:"rgba(12,32,56,.82)", vb:"rgba(140,190,240,.45)", tx:"#cfe3f3", pl:"#06121f", plb:"#e6d3a0"},
+    blood:   {ceu:"radial-gradient(3px 3px at 25% 80%,rgba(255,120,60,.9),transparent),radial-gradient(2px 2px at 65% 65%,rgba(255,90,50,.8),transparent),radial-gradient(70% 50% at 50% 110%,rgba(200,40,60,.55),transparent),linear-gradient(180deg,#1a0609,#3a0d16)", topo:"rgba(18,6,8,.92)", cr:"linear-gradient(135deg,#ff8a96,#8a1022)", vidro:"rgba(30,10,14,.88)", vb:"rgba(229,185,93,.5)", tx:"#ead7c0", pl:"#0b0304", plb:"#c8283c"},
+    oblivion:{ceu:"radial-gradient(30% 30% at 70% 40%,transparent 55%,rgba(240,185,120,.55) 60%,transparent 66%),radial-gradient(70% 60% at 70% 40%,rgba(143,107,255,.45),transparent 70%),linear-gradient(180deg,#05040f,#1a1440)", topo:"rgba(18,14,40,.92)", cr:"linear-gradient(135deg,#e2d4ff,#5b3fc4)", vidro:"rgba(28,22,62,.84)", vb:"rgba(240,185,120,.45)", tx:"#e2d9fb", pl:"#0a0820", plb:"#f0b978"}
+  };
+  css += "\n"+[
+    G+" .gb-aps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}",
+    "@media (max-width:900px){"+G+" .gb-aps{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+    G+" .gb-ap{position:relative!important;display:flex!important;flex-direction:column!important;gap:8px!important;padding:8px 8px 10px!important;box-sizing:border-box!important;min-width:0;background:var(--gb-cartao)!important;border:1px solid var(--gb-cartao-borda)!important;box-shadow:0 10px 24px -16px var(--gb-cartao-sombra);transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s ease,border-color .2s ease}",
+    G+" .gb-ap:hover{transform:translateY(-4px);border-color:var(--gb-metal-linha)!important;box-shadow:0 16px 30px -16px var(--gb-cartao-sombra),0 0 0 1px var(--gb-metal-linha)}",
+    G+" .gb-ap:focus-visible{outline:2px solid var(--gb-metal-linha);outline-offset:2px}",
+    G+" .gb-ap[data-on=\"1\"]{border-color:transparent!important;box-shadow:0 0 0 2px var(--gb-metal-linha),0 0 22px var(--gb-feixe-brilho),0 14px 28px -16px var(--gb-cartao-sombra)}",
+    G+" .gb-ap-mini{position:relative;display:block;height:96px;overflow:hidden;border-radius:2px 12px 2px 12px}",
+    G+" .gb-ap-mini i{position:absolute;display:block}",
+    G+" .gb-ap-ceu{inset:0}",
+    G+" .gb-ap-topo{left:0;right:0;top:0;height:13px}",
+    G+" .gb-ap-menu{left:8px;top:22px;width:10px;bottom:14px}",
+    G+" .gb-ap-menu i{position:relative!important;width:9px;height:9px;margin:0 0 8px;transform:rotate(45deg);box-shadow:0 0 0 1px rgba(255,255,255,.7)}",
+    G+" .gb-ap-vidro{left:28px;right:10px;top:22px;bottom:10px;border:1px solid;padding:7px 8px}",
+    G+" .gb-ap-vidro i{position:relative!important;height:3px;margin:0 0 6px;border-radius:2px;opacity:.75}",
+    G+" .gb-ap-vidro i:nth-child(1){width:55%;height:5px}"+G+" .gb-ap-vidro i:nth-child(2){width:80%}"+G+" .gb-ap-vidro i:nth-child(3){width:62%}",
+    G+" .gb-ap-placa{right:16px;bottom:16px;width:44px;height:12px;transform:skewX(-14deg)}",
+    "@media (prefers-reduced-motion:no-preference){"+G+" .gb-ap[data-on=\"1\"] .gb-ap-mini::after{content:'';position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:gbVarre 2.6s 0s ease-in-out infinite}}",
+    "html.gb-leve "+G+" .gb-ap .gb-ap-mini::after{animation:none!important;display:none}",
+    G+" .gb-ap-nome{display:flex;flex-direction:column;gap:1px;padding:0 4px}",
+    G+" .gb-ap-nome b{font:700 13px Cinzel,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gb-tinta)}",
+    G+" .gb-ap-nome small{font-size:11.5px;color:var(--gb-sub-txt)}",
+    G+" .gb-ap-uso{position:absolute;right:12px;top:12px;padding:2px 8px;font:700 10px Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;background:var(--gb-metal);color:var(--gb-metal-txt);box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease}",
+    G+" .gb-ap[data-on=\"1\"] .gb-ap-uso{opacity:1;transform:none}",
+    // noite do Terra-Mar: a tela é invertida por filtro, então a miniatura desfaz a inversão para mostrar as cores reais
+    N+" .gb-ap-mini,"+N+" .gb-ap-uso{filter:"+DESINV+"}"
+  ].concat(Object.keys(AP).map(function(k){ var c=AP[k], s=G+' .gb-ap[data-ap="'+k+'"]';
+    return s+" .gb-ap-ceu{background:"+c.ceu+"}"+s+" .gb-ap-topo{background:"+c.topo+"}"+s+" .gb-ap-menu i{background:"+c.cr+"}"+
+      s+" .gb-ap-vidro{background:"+c.vidro+";border-color:"+c.vb+"}"+s+" .gb-ap-vidro i{background:"+c.tx+"}"+s+" .gb-ap-placa{background:"+c.pl+";border-left:3px solid "+c.plb+"}"; })).join("\n");
+
+  // ---------- Habilidades: anel de recarga (5.6) ----------
+  css += "\n"+[
+    G+"{--gb-anel-cor:#3fb4f0;--gb-anel-trilho:rgba(6,18,31,.55)}",
+    G+'[data-tema="blood"]{--gb-anel-cor:#e0384f;--gb-anel-trilho:rgba(20,4,7,.6)}',
+    G+'[data-tema="oblivion"]{--gb-anel-cor:#a184ff;--gb-anel-trilho:rgba(10,8,26,.6)}',
+    G+" .gb-anel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;box-shadow:0 0 12px rgba(0,0,0,.25),0 0 14px color-mix(in srgb,var(--gb-anel-cor) 45%,transparent)}",
+    G+" .gb-anel::before{content:'';position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1b3350,#071423);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}",
+    G+'[data-tema="blood"] .gb-anel::before{background:radial-gradient(circle at 50% 30%,#3a121a,#0c0405)}',
+    G+'[data-tema="oblivion"] .gb-anel::before{background:radial-gradient(circle at 50% 30%,#2a2160,#09071c)}',
+    G+" .gb-anel b,"+G+" .gb-anel small{position:relative;z-index:1;color:#fff;line-height:1}",
+    G+" .gb-anel b{font:700 18px Cinzel,Georgia,serif}",
+    G+" .gb-anel small{font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-top:1px}",
+    "@media (prefers-reduced-motion:no-preference){"+G+" .gb-anel{animation:gbAnelEntra .5s cubic-bezier(.3,1.4,.5,1) both}}",
+    "@keyframes gbAnelEntra{from{transform:scale(.6) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}",
+    // nasce escuro: à noite (tela invertida por filtro) desfaz a inversão
+    N+" .gb-anel{filter:"+DESINV+"}"
+  ].join("\n");
+
+  // ---------- animações prometidas no plano (5.6): dados, números, convite do título ----------
+  css += "\n"+[
+    // rolagem: raios no crítico, tremor e brasa vermelha na falha extrema
+    G+" .gb-roldiam::before{content:'';position:absolute;inset:-70px;border-radius:50%;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,226,150,0) 0deg 7deg,rgba(255,226,150,.6) 8.5deg 9.5deg,rgba(255,226,150,0) 11deg 18deg);-webkit-mask:radial-gradient(circle,#000 28%,transparent 70%);mask:radial-gradient(circle,#000 28%,transparent 70%)}",
+    G+' .gb-rolagem[data-res="crit"] .gb-roldiam::before{opacity:1}',
+    G+' .gb-rolagem[data-res="falha"] .gb-roldiam::before{opacity:1;background:radial-gradient(circle,rgba(200,40,40,.5),transparent 62%)}',
+    "@media (prefers-reduced-motion:no-preference){"+
+      G+' .gb-rolagem[data-res="crit"] .gb-roldiam::before{animation:gbRaios 1.1s cubic-bezier(.2,.9,.3,1) both,gbGira 24s 1.1s linear infinite}'+
+      G+' .gb-rolagem[data-res="falha"] .gb-roldiam{animation:gbTremor .55s .5s cubic-bezier(.36,.07,.19,.97) both}'+
+    "}",
+    "@keyframes gbRaios{from{transform:scale(.5) rotate(-40deg);opacity:0}45%{opacity:1}to{transform:scale(1) rotate(0);opacity:1}}",
+    "@keyframes gbGira{to{transform:rotate(360deg)}}",
+    "@keyframes gbTremor{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}",
+    "html.gb-leve "+G+" .gb-roldiam,html.gb-leve "+G+" .gb-roldiam::before{animation:none!important}",
+    N+" .gb-roldiam::before{filter:"+DESINV+"}",
+    // número contando: a cópia por cima conta, o original fica invisível até o fim
+    G+" .gb-rolnum.gb-contando{color:transparent!important;text-shadow:none!important}",
+    G+" .gb-conta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:68px;line-height:1;pointer-events:none;font-variant-numeric:tabular-nums}",
+    // números do topo: dano em vermelho, cura em verde, por um instante
+    G+" .gb-placa b.gb-perda{animation:gbPerda .9s ease-out}"+G+" .gb-placa b.gb-ganho{animation:gbGanho .9s ease-out}",
+    "@keyframes gbPerda{0%{color:#ff5a6e;text-shadow:0 0 14px rgba(255,60,80,.9);transform:scale(1.18)}100%{transform:none}}",
+    "@keyframes gbGanho{0%{color:#5df59a;text-shadow:0 0 14px rgba(60,230,140,.9);transform:scale(1.18)}100%{transform:none}}",
+    // título: convite da trilha pulsa devagar enquanto a trilha não tocou
+    "@media (prefers-reduced-motion:no-preference){.gb-convite{animation:gbConvite 2.6s ease-in-out infinite}}",
+    "@keyframes gbConvite{0%,100%{opacity:.72;box-shadow:0 0 0 rgba(255,255,255,0)}50%{opacity:1;box-shadow:0 0 22px rgba(255,255,255,.28)}}",
+    "html.gb-leve .gb-convite{animation:none!important}"
+  ].join("\n");
+
+  // ---------- subida de nível: medalha girando, feixe e fagulhas (5.6) ----------
+  css += "\n"+[
+    ".gb-medalha{position:fixed;inset:0;z-index:2147480000;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(4,10,22,.55),rgba(4,10,22,.25) 34%,transparent 62%)}",
+    ".gb-medalha .md-raios{position:absolute;width:520px;height:520px;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 8deg,rgba(255,236,180,.45) 10deg 11deg,transparent 13deg 22deg);-webkit-mask:radial-gradient(circle,#000 22%,transparent 68%);mask:radial-gradient(circle,#000 22%,transparent 68%)}",
+    ".gb-medalha .md-feixe{position:absolute;width:760px;height:120px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.75),rgba(var(--gb-acento),.35) 40%,transparent 72%);filter:blur(6px)}",
+    ".gb-medalha .md-disco{position:relative;width:150px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}",
+    ".gb-medalha .md-disco::before{content:'';position:absolute;inset:0;transform:rotate(45deg);background:var(--gb-metal);border:3px solid rgba(255,255,255,.85);box-shadow:0 0 40px rgba(255,226,150,.8),inset 0 0 26px rgba(0,0,0,.25)}",
+    ".gb-medalha .md-disco::after{content:'';position:absolute;inset:16px;transform:rotate(45deg);border:1px solid rgba(0,0,0,.25)}",
+    ".gb-medalha small,.gb-medalha b{position:relative;z-index:1;color:var(--gb-metal-txt);line-height:1}",
+    ".gb-medalha small{font:700 11px Cinzel,Georgia,serif;letter-spacing:.24em}",
+    ".gb-medalha b{font:700 52px Cinzel,Georgia,serif}",
+    ".gb-medalha .md-txt{position:absolute;top:calc(50% + 128px);padding:8px 26px;font:700 16px Cinzel,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,transparent,rgba(0,0,0,.55) 20%,rgba(0,0,0,.55) 80%,transparent);text-shadow:0 0 14px rgba(var(--gb-acento),.9)}",
+    ".gb-medalha .md-fag{position:absolute;width:8px;height:8px;transform:rotate(45deg);background:#fff;box-shadow:0 0 10px 2px rgba(255,226,150,.9)}",
+    "@media (prefers-reduced-motion:no-preference){",
+    "  .gb-medalha{animation:mdSai .5s 2.3s ease-in both}",
+    "  .gb-medalha .md-disco{animation:mdGira .9s cubic-bezier(.2,1.3,.4,1) both}",
+    "  .gb-medalha .md-raios{animation:mdRaios 1s ease-out both,gbGira 16s 1s linear infinite}",
+    "  .gb-medalha .md-feixe{animation:mdFeixe .9s ease-out both}",
+    "  .gb-medalha .md-txt{animation:mdTxt .6s .35s cubic-bezier(.2,1.2,.4,1) both}",
+    "  .gb-medalha .md-fag{animation:mdFag 1.3s cubic-bezier(.15,.7,.3,1) both}",
+    "}",
+    "@media (prefers-reduced-motion:reduce){.gb-medalha{animation:mdSai .4s 1.8s ease-in both}}",
+    "@keyframes mdGira{from{transform:scale(.3) rotateY(540deg);opacity:0}70%{transform:scale(1.08) rotateY(0)}to{transform:none;opacity:1}}",
+    "@keyframes mdRaios{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}",
+    "@keyframes mdFeixe{from{transform:scaleX(.1);opacity:0}40%{opacity:1}to{transform:none;opacity:.8}}",
+    "@keyframes mdTxt{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}",
+    "@keyframes mdFag{from{transform:translate(0,0) rotate(45deg) scale(1);opacity:1}to{transform:translate(var(--fx),var(--fy)) rotate(45deg) scale(.2);opacity:0}}",
+    "@keyframes mdSai{to{opacity:0}}",
+    "html.gb-leve .gb-medalha .md-fag{display:none}html.gb-leve .gb-medalha .md-raios{animation:none}"
+  ].join("\n");
+  var nvlChave=null, nvlAnt=null;
+  function medalha(n){
+    var v=document.querySelector(".gb-medalha"); if(v) v.remove();
+    var m=document.createElement("div"); m.className="gb-medalha"; m.setAttribute("role","status"); m.setAttribute("aria-live","polite");
+    m.innerHTML='<i class="md-raios"></i><i class="md-feixe"></i><span class="md-disco"><small>Nível</small><b></b></span><span class="md-txt">Subiu de nível!</span>';
+    m.querySelector("b").textContent=String(n);
+    if(!document.documentElement.classList.contains("gb-leve")) for(var i=0;i<12;i++){ var f=document.createElement("i"); f.className="md-fag"; var a=i/12*Math.PI*2+Math.random()*.4, d=150+Math.random()*120;
+      f.style.setProperty("--fx",Math.round(Math.cos(a)*d)+"px"); f.style.setProperty("--fy",Math.round(Math.sin(a)*d)+"px"); f.style.animationDelay=(Math.random()*.15).toFixed(2)+"s"; m.appendChild(f); }
+    document.body.appendChild(m); setTimeout(function(){ if(m.parentNode) m.remove(); }, 2900);
+  }
+  function vigiarNivel(){
+    var b=palco && palco.querySelector(".gb-nvl"), I=root.__terramarInst; if(!b || !I || !I.state) return;
+    var chave=(I.state.heroiAtual||"")+"|"+(I.state.nome||""), n=parseInt(b.textContent,10); if(isNaN(n)) return;
+    // outro herói, ficha recém-carregada ou alheia (mestre abrindo ficha de jogador): só memoriza
+    if(chave!==nvlChave || root.__terramarAlheio){ nvlChave=chave; nvlAnt=n; return; }
+    if(nvlAnt!==null && n>nvlAnt) medalha(n);
+    nvlAnt=n;
+  }
+
+  // ---------- verificação 5.6: contraste medido nas telas (texto x fundo) ----------
+  css += "\n"+[
+    // moedas do topo: rótulo e glifo na cor da moeda, mais claros sobre a placa escura
+    G+" .gb-moeda > span:first-child,"+G+" .gb-moeda > span > span{filter:brightness(1.75) saturate(.85)}",
+    // "Lv." das habilidades: cor de rótulo
+    G+" .gb-lvrot{color:var(--gb-sub-txt)!important;font-weight:700}",
+    // convite do retrato sobre as nuvens do dia: placa de vidro por trás
+    CL+":not([data-noite=\"1\"]) .gb-retdica{background:rgba(255,255,255,.6);padding:7px 14px;border-radius:2px 10px 2px 10px;box-shadow:0 0 0 1px rgba(255,255,255,.8);backdrop-filter:blur(4px)}",
+    // contador dentro de um chip escolhido (Todas · 1): pastilha escura para o número branco
+    ESCOLHIDO.map(function(s){ return s+' span[style*="min-width: 18px"]'; }).join(",")+"{background:rgba(6,20,40,.55)!important;border-color:rgba(255,255,255,.45)!important}",
+    // à noite o losango do retrato vazio brilha claro: o convite usa letra clara com sombra escura
+    N+" .gb-retdica,"+N+" .gb-retdica b{color:#eef5ff!important;text-shadow:0 1px 3px rgba(0,10,25,.95),0 0 14px rgba(0,10,25,.7)!important}",
+    // escolhido no dia: o feixe é claro, então a letra branca ganha sombra mais firme
+    ESCOLHIDO.map(function(s){ return s.replace(".gb-palco ",CL+" "); }).join(",")+"{text-shadow:0 1px 2px rgba(6,30,60,.9),0 0 8px rgba(6,30,60,.5)!important}",
+    // categorias das anotações: as cores nasceram para o fundo claro; em Blood e Oblivion o texto usa a versão clara
+  ].concat([["31, 95, 128","#6cc0ea"],["138, 106, 31","#e6bd5c"],["104, 71, 155","#b89cf0"],["28, 117, 48","#64d681"],["163, 40, 60","#ff7186"],["163, 74, 21","#ff9d62"]].map(function(c){
+    // só na aba Anotações: as mesmas cores aparecem em outros lugares (o rótulo de PV no Blood é o mesmo carmesim do "Segredo")
+    return ['blood','oblivion'].map(function(tm){ return G+'[data-tema="'+tm+'"][data-aba="anotacoes"] .gb-corpo [style*="color: rgb('+c[0]+')"]:not([style*="background: rgb('+c[0]+')"])'; }).join(",")+"{color:"+c[1]+"!important}"; })).concat([
+    // anel de recarga: unidade mais legível
+    G+" .gb-anel small{color:rgba(255,255,255,.92)!important;font-size:9px!important;font-weight:700}"
+  ]).join("\n");
+
   // ---------- tons da mesa: a mesa online nasceu azul-marinho; em Blood e Oblivion ----------
   // lemos as regras da mesa e regravamos só as cores de estrutura (superfícies azul-escuras e
   // textos azul-claros) girando o matiz para a aparência. Cores com sentido de jogo ficam:
@@ -564,13 +720,17 @@
     cab.classList.remove("gb-troca"); void cab.offsetWidth; cab.classList.add("gb-troca");
     clearTimeout(varrer._t); varrer._t=setTimeout(function(){ cab.classList.remove("gb-troca"); },1000);
   }
-  var numAnt={};
+  var numAnt={}, topoVisto=null;
   function vigiarNumeros(p){
-    if(obsNum) return;
-    var alvo=p.querySelector(".gb-topo"); if(!alvo) return;
+    // a ficha pode ser recriada (título → ficha, estante → ficha): religa no topo novo, senão o pulso some
+    var alvo=p.querySelector(".gb-topo"); if(!alvo || alvo===topoVisto) return;
+    if(obsNum) obsNum.disconnect(); topoVisto=alvo; numAnt={};
+    [].forEach.call(alvo.querySelectorAll(".gb-placa b"),function(b,i){ numAnt[i]=b.textContent; });
     obsNum=new MutationObserver(function(){
       [].forEach.call(alvo.querySelectorAll(".gb-placa b"),function(b,i){
-        var v=b.textContent; if(numAnt[i]!==undefined && numAnt[i]!==v && !reduzido()){ b.classList.remove("gb-pulso"); void b.offsetWidth; b.classList.add("gb-pulso"); }
+        var v=b.textContent; if(numAnt[i]!==undefined && numAnt[i]!==v && !reduzido()){ b.classList.remove("gb-pulso","gb-perda","gb-ganho"); void b.offsetWidth; b.classList.add("gb-pulso");
+          var na=parseFloat((numAnt[i].match(/-?\d+(?:[.,]\d+)?/)||[])[0]), nv=parseFloat((v.match(/-?\d+(?:[.,]\d+)?/)||[])[0]);
+          if(!isNaN(na) && !isNaN(nv) && na!==nv){ var cl = nv<na ? "gb-perda" : "gb-ganho"; b.classList.add(cl); setTimeout(function(){ b.classList.remove(cl); }, 950); } }
         numAnt[i]=v;
       });
     });
@@ -617,7 +777,20 @@
   }, true);
   poeCss();
   var agendado=false;
-  function confere(){ agendado=false; prenderCorpo(); vigiarSecao(); if(!palco || !palco.isConnected || !palco.querySelector(".gb-raios") || (palco.querySelector(".gb-cab") && !palco.querySelector(".gb-luz"))) enfeitar(); }
+  function contarRolagem(){
+    // o mesmo elemento é reaproveitado quando outra rolagem chega com o cartão aberto: conta de novo se o total mudou
+    var n=document.querySelector(".gb-rolagem .gb-rolnum"); if(!n) return;
+    var alvo=n.textContent.trim(); if(n.getAttribute("data-gb-contou")===alvo || n.classList.contains("gb-contando")) return;
+    n.setAttribute("data-gb-contou",alvo); if(!/^-?\d{1,4}$/.test(alvo) || reduzido() || document.documentElement.classList.contains("gb-leve")) return;
+    var fim=parseInt(alvo,10); if(Math.abs(fim)<2) return;
+    var c=document.createElement("span"); c.className="gb-conta"; c.setAttribute("aria-hidden","true");
+    var cs=getComputedStyle(n); c.style.color=cs.color; c.style.textShadow=cs.textShadow;
+    n.parentNode.appendChild(c); n.classList.add("gb-contando");
+    var t0=performance.now(), dur=Math.min(700, 260+Math.abs(fim)*18);
+    (function passo(t){ var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); c.textContent=String(Math.round(fim*e));
+      if(k<1 && c.isConnected) requestAnimationFrame(passo); else { if(c.parentNode) c.parentNode.removeChild(c); n.classList.remove("gb-contando"); } })(t0);
+  }
+  function confere(){ agendado=false; prenderCorpo(); vigiarSecao(); try{ contarRolagem(); }catch(e){} if(palco && palco.isConnected){ vigiarNumeros(palco); try{ vigiarNivel(); }catch(e){} } if(!palco || !palco.isConnected || !palco.querySelector(".gb-raios") || (palco.querySelector(".gb-cab") && !palco.querySelector(".gb-luz"))) enfeitar(); }
   var obsDoc=new MutationObserver(function(){ if(!agendado){ agendado=true; requestAnimationFrame(confere); } });
   function iniciar(){ poeCss(); enfeitar(); obsDoc.observe(document.body,{ childList:true, subtree:true });
     agendarTons(); try{ new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var m=ms[i], alvo=m.target.nodeType===1? m.target : m.target.parentNode;
@@ -626,5 +799,5 @@
       .observe(document.head||document.documentElement,{childList:true,subtree:true,characterData:true}); }catch(e){} }
   if(document.body) iniciar(); else document.addEventListener("DOMContentLoaded", iniciar);
   aplicaModo(modoSalvo());
-  root.__terramarGB={ tons:tonsDaMesa, enfeitar:enfeitar, varrer:varrer, modo:modo, modoAtual:modoSalvo, css:function(){ return css; } };
+  root.__terramarGB={ medalha:medalha, tons:tonsDaMesa, enfeitar:enfeitar, varrer:varrer, modo:modo, modoAtual:modoSalvo, css:function(){ return css; } };
 })(typeof window!=="undefined"?window:this);

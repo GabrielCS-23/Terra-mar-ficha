@@ -74,6 +74,7 @@ exec(open('patches57.py',encoding='utf8').read())
 exec(open('patches58.py',encoding='utf8').read())
 exec(open('patches59.py',encoding='utf8').read())
 exec(open('patches60.py',encoding='utf8').read())
+exec(open('patches61.py',encoding='utf8').read())
 import os
 if os.environ.get('DUMP'): open('/tmp/tpl.txt','w',encoding='utf8').write(t)
 js=open('tema.js',encoding='utf8').read()+open('granblue.js',encoding='utf8').read()+open('celular.js',encoding='utf8').read()+open('selects.js',encoding='utf8').read()+open('core-part.js',encoding='utf8').read()+open('ui-novo.js',encoding='utf8').read()+open('mapa.js',encoding='utf8').read()+open('extras.js',encoding='utf8').read()+open('busca.js',encoding='utf8').read()+open('tatica2.js',encoding='utf8').read()+open('musica.js',encoding='utf8').read()+open('relogio.js',encoding='utf8').read()+open('recompensas.js',encoding='utf8').read()+open('clima.js',encoding='utf8').read()+open('sistema.js',encoding='utf8').read()+open('limites.js',encoding='utf8').read()+open('rapido.js',encoding='utf8').read()+open('fluido.js',encoding='utf8').read()
