@@ -52,7 +52,11 @@
       // mesa (painel escuro)
       "m-tab":"linear-gradient(90deg,rgba(23,57,90,.7),rgba(13,33,54,.25) 70%,rgba(13,33,54,0))", "m-tab-hover":"linear-gradient(90deg,rgba(33,84,127,.9),rgba(30,110,170,.35) 70%,rgba(30,110,170,0))",
       "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(200,240,255,.85) 5%,rgba(54,165,228,.9) 16%,rgba(30,120,196,.75) 50%,rgba(30,120,196,0) 100%)", "m-gr":"#8fd0f5",
-      "rol":"linear-gradient(180deg,rgba(26,64,100,.82),rgba(8,22,38,.9))", "rol-borda":"rgba(160,220,255,.3)", "rol-txt":"#cfe3f3"
+      "rol":"linear-gradient(180deg,rgba(26,64,100,.82),rgba(8,22,38,.9))", "rol-borda":"rgba(160,220,255,.3)", "rol-txt":"#cfe3f3",
+      "campo":"linear-gradient(180deg,rgba(255,255,255,.95),rgba(240,248,255,.88))", "campo-borda":"rgba(110,170,215,.55)", "campo-txt":"#12314d",
+      "bt2":"linear-gradient(180deg,rgba(255,255,255,.95),rgba(225,239,250,.9))", "bt2-borda":"rgba(110,170,215,.6)", "bt2-hover":"linear-gradient(180deg,#fff,rgba(205,232,252,.95))",
+      "cartao-sombra":"0 12px 26px -20px rgba(8,34,70,.55)", "cartao":"linear-gradient(180deg,rgba(255,255,255,.82),rgba(236,246,255,.66))", "cartao-borda":"rgba(150,200,235,.7)", "cartao-hover":"rgba(71,184,238,.75)",
+      "suave":"linear-gradient(135deg,#ffffff 0%,#e4f3fd 45%,#a8d5f1 100%)", "suave-borda":"rgba(90,160,210,.8)", "placa-rot":"#9fd3f5", "sub-txt":"#12314d", "sub-linha":"linear-gradient(90deg,rgba(216,180,106,.9),rgba(71,184,238,.35) 45%,rgba(71,184,238,0))"
     },
     blood: {
       "vidro":"linear-gradient(180deg,rgba(34,12,16,.86) 0%,rgba(22,8,11,.82) 55%,rgba(16,6,8,.86) 100%)",
@@ -78,7 +82,11 @@
       "raios":"rgba(255,60,80,.07)", "brasao":brasao("rosa","%23c8283c","%23e5b95d"), "brasao-op":".16",
       "m-tab":"linear-gradient(90deg,rgba(58,22,29,.75),rgba(28,15,17,.3) 70%,rgba(28,15,17,0))", "m-tab-hover":"linear-gradient(90deg,rgba(90,20,32,.9),rgba(160,26,46,.35) 70%,rgba(160,26,46,0))",
       "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,200,208,.85) 5%,rgba(214,46,70,.9) 16%,rgba(150,18,40,.75) 50%,rgba(150,18,40,0) 100%)", "m-gr":"#f0a0aa",
-      "rol":"linear-gradient(180deg,rgba(58,22,29,.85),rgba(12,5,6,.92))", "rol-borda":"rgba(229,185,93,.3)", "rol-txt":"#ead7c0"
+      "rol":"linear-gradient(180deg,rgba(58,22,29,.85),rgba(12,5,6,.92))", "rol-borda":"rgba(229,185,93,.3)", "rol-txt":"#ead7c0",
+      "campo":"linear-gradient(180deg,rgba(10,4,5,.9),rgba(30,10,14,.85))", "campo-borda":"rgba(200,40,60,.45)", "campo-txt":"#f3ede2",
+      "bt2":"linear-gradient(180deg,rgba(58,20,27,.9),rgba(24,8,11,.92))", "bt2-borda":"rgba(229,185,93,.4)", "bt2-hover":"linear-gradient(180deg,rgba(110,24,38,.95),rgba(40,10,15,.95))",
+      "cartao-sombra":"0 12px 26px -18px rgba(0,0,0,.8)", "cartao":"linear-gradient(180deg,rgba(40,14,19,.82),rgba(20,7,10,.8))", "cartao-borda":"rgba(229,185,93,.32)", "cartao-hover":"rgba(214,46,70,.75)",
+      "suave":"linear-gradient(135deg,#5a2029 0%,#2c0d13 55%,#140508 100%)", "suave-borda":"rgba(229,185,93,.6)", "placa-rot":"#f0a0aa", "sub-txt":"#f6e7c3", "sub-linha":"linear-gradient(90deg,rgba(229,185,93,.9),rgba(200,40,60,.4) 45%,rgba(200,40,60,0))"
     },
     oblivion: {
       "vidro":"linear-gradient(180deg,rgba(30,24,66,.84) 0%,rgba(20,16,46,.8) 55%,rgba(14,11,34,.86) 100%)",
@@ -104,7 +112,11 @@
       "raios":"rgba(170,130,255,.08)", "brasao":brasao("olho","%238f6bff","%23f0b978"), "brasao-op":".18",
       "m-tab":"linear-gradient(90deg,rgba(42,35,88,.78),rgba(17,15,33,.3) 70%,rgba(17,15,33,0))", "m-tab-hover":"linear-gradient(90deg,rgba(60,48,130,.9),rgba(110,80,220,.35) 70%,rgba(110,80,220,0))",
       "m-feixe":"linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(226,212,255,.85) 5%,rgba(132,94,240,.9) 16%,rgba(84,52,190,.75) 50%,rgba(84,52,190,0) 100%)", "m-gr":"#c9b6ff",
-      "rol":"linear-gradient(180deg,rgba(42,35,88,.86),rgba(9,7,22,.92))", "rol-borda":"rgba(240,185,120,.3)", "rol-txt":"#e2d9fb"
+      "rol":"linear-gradient(180deg,rgba(42,35,88,.86),rgba(9,7,22,.92))", "rol-borda":"rgba(240,185,120,.3)", "rol-txt":"#e2d9fb",
+      "campo":"linear-gradient(180deg,rgba(8,6,20,.9),rgba(26,20,58,.85))", "campo-borda":"rgba(143,107,255,.5)", "campo-txt":"#efe9ff",
+      "bt2":"linear-gradient(180deg,rgba(46,38,96,.9),rgba(18,14,42,.92))", "bt2-borda":"rgba(240,185,120,.4)", "bt2-hover":"linear-gradient(180deg,rgba(84,62,170,.95),rgba(30,24,70,.95))",
+      "cartao-sombra":"0 12px 26px -18px rgba(0,0,0,.8)", "cartao":"linear-gradient(180deg,rgba(36,29,82,.82),rgba(16,13,38,.8))", "cartao-borda":"rgba(240,185,120,.3)", "cartao-hover":"rgba(143,107,255,.8)",
+      "suave":"linear-gradient(135deg,#4a3a9a 0%,#221a52 55%,#0e0b26 100%)", "suave-borda":"rgba(240,185,120,.6)", "placa-rot":"#c9b6ff", "sub-txt":"#f1e6ff", "sub-linha":"linear-gradient(90deg,rgba(240,185,120,.9),rgba(143,107,255,.4) 45%,rgba(143,107,255,0))"
     }
   };
   var G = '.gb-palco';
@@ -226,6 +238,84 @@
     // ---------- modo leve ----------
     "html.gb-leve "+G+" .gb-ceu,html.gb-leve "+G+" .gb-nav::before,html.gb-leve "+G+" .gb-retvazio::before{animation:none!important}html.gb-leve "+G+" .gb-fag,html.gb-leve "+G+" .gb-raios{display:none!important}html.gb-leve "+G+" .gb-navcol{filter:none!important}html.gb-leve "+G+" .gb-painel,html.gb-leve "+G+" .gb-topo{backdrop-filter:blur(6px)!important}"
   ].join("\n");
+  // ===== conteúdo das abas e janelas da ficha (fase 2) =====
+  // A ficha escreve as cores direto em cada elemento por variáveis (--cN). Aqui: o Terra-Mar de dia troca o
+  // marfim por branco-gelo (vidro), e as peças são reconhecidas pela variável que usam no estilo — assim os
+  // estados (selecionado, ligado) que a ficha pinta com outras cores continuam valendo.
+  var C = '.gb-palco .gb-corpo', T = '.gb-palco[data-tema="terramar"]', MOD = '.gb-palco [style*="tmModalIn"]';
+  var par = function(a,b){ return C+' div[style*="var(--'+a+'),var(--'+b+')"]'; };
+  var CARTOES = [par("c40","c141"),par("c40","c128"),par("c111","c112"),par("c138","c139"),par("c138","c162"),par("c164","c139"),par("c44","c116"),par("c111","c118"),par("c148","c149"),par("c155","c156"),par("c172","c173"),par("c196","c197"),par("c205","c206"),par("c40","c204"),par("c125","c238")];
+  var PLACAS = [par("c95","c96"),par("c50","c136"),par("c230","c128")];
+  // botões de alternância (Recentes/Antigas, Normal/Vantagem, filtros): o escolhido é pintado pela ficha com c91/c92
+  // e os outros com c273/c274 ou c174/c180 — o escolhido ganha o feixe, os outros ficam vidro apagado
+  var APAG = [C+' button[style*="var(--c273),var(--c274)"]', C+' button[style*="var(--c174),var(--c180)"]'];
+  var ESCOLHIDO = [C+' *:has(> button[style*="var(--c273),var(--c274)"]) > button[style*="var(--c91),var(--c92)"]', C+' *:has(> button[style*="var(--c174),var(--c180)"]) > button[style*="var(--c91),var(--c92)"]'];
+  css += "\n"+[
+    T+"{--c91:#ffffff;--c92:#dfeaf3;--c111:rgba(255,255,255,.8);--c138:rgba(255,255,255,.86);--c95:rgba(255,255,255,.88);--c96:rgba(226,238,248,.7);--c103:#ffffff;--c198:rgba(255,255,255,.95);--c230:rgba(255,255,255,.9);--c273:rgba(255,255,255,.95);--c274:rgba(232,243,252,.9);--c320:rgba(255,255,255,.97);--c27:#ffffff;--c79:rgba(255,255,255,.8);--c50:rgba(255,255,255,.95);--c51:rgba(226,238,248,.9);--c201:rgba(255,255,255,.8);--c194:rgba(236,246,255,.6)}",
+    // subtítulos: losango de cristal, rótulo em Cinzel na cor da tinta e filete de metal que some
+    MOD+" span[style*=\"Cinzel\"][style*=\"uppercase\"]{color:var(--gb-sub-txt)!important}",
+    MOD+" div[style*=\"width: 9px; height: 9px; transform: rotate(45deg)\"]{background:var(--gb-cristal)!important;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 0 10px var(--gb-cristal-brilho)!important}",
+    MOD+" div[style*=\"var(--c97),var(--c98)\"]{background:var(--gb-sub-linha)!important}",
+    C+" span[style*=\"letter-spacing: 0.24em\"][style*=\"Cinzel\"]{color:var(--gb-sub-txt)!important;font-size:15px!important;letter-spacing:.2em!important;text-shadow:0 1px 0 var(--gb-tinta-luz)}",
+    C+" div[style*=\"width: 9px; height: 9px; transform: rotate(45deg)\"],"+C+" span[style*=\"width: 9px; height: 9px; transform: rotate(45deg)\"]{width:12px!important;height:12px!important;background:var(--gb-cristal)!important;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 0 10px var(--gb-cristal-brilho)!important}",
+    C+" div[style*=\"var(--c97),var(--c98)\"]{background:var(--gb-sub-linha)!important;height:2px!important}",
+    // cartões: sombra suave e brilho na aresta de cima (só nos que ainda não têm sombra própria)
+    C+" div[style*=\"background: linear-gradient\"][style*=\"border: 1px solid\"]:not([style*=\"box-shadow\"]):not([style*=\"rotate(45deg)\"]){box-shadow:var(--gb-cartao-sombra),inset 0 1px 0 rgba(255,255,255,.35)}",
+    // botões comuns viram vidro; os dourados viram metal com brilho; os estados pintados pela ficha ficam
+    C+" button[style*=\"var(--c91),var(--c92)\"],"+MOD+" button[style*=\"var(--c91),var(--c92)\"]{background:var(--gb-bt2)!important;border-color:var(--gb-bt2-borda)!important;transition:transform .18s ease,box-shadow .22s ease,background .22s ease!important}",
+    C+" button[style*=\"var(--c91),var(--c92)\"]:hover,"+MOD+" button[style*=\"var(--c91),var(--c92)\"]:hover{background:var(--gb-bt2-hover)!important;transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(var(--gb-acento),.6),0 0 0 1px rgba(var(--gb-acento),.35)}",
+    C+" button[style*=\"var(--c65),var(--c66)\"],"+MOD+" button[style*=\"var(--c65),var(--c66)\"]{background:var(--gb-ouro)!important;color:var(--gb-ouro-txt)!important;border-color:var(--gb-ouro-borda)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 14px -8px rgba(0,0,0,.6)!important;position:relative;overflow:hidden!important}",
+    C+" button[style*=\"var(--c65),var(--c66)\"]::after,"+MOD+" button[style*=\"var(--c65),var(--c66)\"]::after{content:'';position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-140%) skewX(-18deg);pointer-events:none}",
+    "@media (prefers-reduced-motion:no-preference){"+C+" button[style*=\"var(--c65),var(--c66)\"]:hover::after,"+MOD+" button[style*=\"var(--c65),var(--c66)\"]:hover::after{animation:gbVarre .8s ease}}",
+    // campos: vidro fundo, filete de metal à esquerda, halo da aparência no foco
+    C+" input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]):not([style*=\"background: transparent\"]),"+C+" textarea:not([style*=\"background: transparent\"]),"+MOD+" textarea,"+MOD+" input[type=text]{background:var(--gb-campo)!important;border-color:var(--gb-campo-borda)!important;color:var(--gb-campo-txt)!important;border-left-color:var(--gb-metal-linha)!important;transition:box-shadow .2s ease,border-color .2s ease!important}",
+    C+" input:focus,"+C+" textarea:focus,"+MOD+" textarea:focus,"+MOD+" input:focus{box-shadow:0 0 0 3px rgba(var(--gb-acento),.28)!important;border-color:rgba(var(--gb-acento),.85)!important;outline:none!important}",
+    // losangos grandes (ícones de cartão, ranks, slots): brilho de cristal
+    C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c91),var(--c92)\"]{box-shadow:inset 0 0 14px rgba(255,255,255,.45),0 0 14px var(--gb-cristal-brilho)!important}",
+    // janelas da ficha (nota rápida, atalhos, exportar, nações, forja, confirmações): vidro com o fio de luz
+    MOD+"{backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 0 0 1px var(--gb-vidro-anel),0 40px 80px -30px rgba(0,0,0,.7)!important}",
+    MOD+"::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--gb-fio);pointer-events:none;z-index:5}",
+    "html.gb-leve "+MOD+"{backdrop-filter:none}",
+    // cartões (blocos e linhas de lista das abas): vidro com a borda da aparência, sobe de leve no mouse
+    CARTOES.join(",")+"{background:var(--gb-cartao)!important;border-color:var(--gb-cartao-borda)!important;transition:transform .22s cubic-bezier(.3,1.3,.5,1),box-shadow .25s ease,border-color .25s ease!important}",
+    CARTOES.map(function(s){ return s+":hover"; }).join(",")+"{border-color:var(--gb-cartao-hover)!important;box-shadow:0 0 0 1px var(--gb-cartao-hover),var(--gb-cartao-sombra)!important;transform:translateY(-1px)}",
+    // placas de número (Nível, PV, PA, Rank, MOD, contadores): escuras, número claro
+    PLACAS.join(",")+"{background:var(--gb-placa)!important;border-color:var(--gb-placa-borda)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 12px -8px rgba(0,0,0,.7)!important}",
+    PLACAS.map(function(s){ return s+">span"; }).join(",")+"{color:var(--gb-placa-rot)!important}",
+    PLACAS.map(function(s){ return s+" b,"+s+" b *,"+s+" input"; }).join(",")+"{color:#fff!important;text-shadow:0 0 10px var(--gb-placa-brilho)}",
+    // o valor de PV e PA nas placas mantém a cor da barra
+    C+" div[title=\"Pontos de vida\"] b,"+C+" div[title=\"Pontos de vida\"] b *{color:var(--gb-pv)!important}"+C+" div[title=\"Pontos de armadura\"] b,"+C+" div[title=\"Pontos de armadura\"] b *{color:var(--gb-pa)!important}",
+    PLACAS.map(function(s){ return s.replace(".gb-palco ", N+" "); }).join(",")+"{filter:"+DESINV+"}",
+    // seletores da ficha (Raça, Classe, Origem…): campo de vidro com o filete de metal
+    C+" button[style*=\"var(--c100)\"][style*=\"border-left: 3px\"]{background:var(--gb-campo)!important;border-color:var(--gb-campo-borda)!important;border-left-color:var(--gb-metal-linha)!important;color:var(--gb-campo-txt)!important}",
+    C+" button[style*=\"var(--c100)\"][style*=\"border-left: 3px\"]:hover{box-shadow:0 0 0 3px rgba(var(--gb-acento),.22)}",
+    // losangos de ícone (atributos, status, cartões): cristal suave
+    C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c91),var(--c131)\"],"+C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c91),var(--c100)\"],"+C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c91),var(--c92)\"]{background:var(--gb-suave)!important;border-color:var(--gb-suave-borda)!important}",
+    APAG.join(",")+"{background:var(--gb-cartao)!important;border-color:var(--gb-cartao-borda)!important;opacity:.86!important;transition:opacity .2s ease,background .2s ease!important}",
+    APAG.map(function(s){ return s+":hover"; }).join(",")+"{opacity:1!important;background:var(--gb-bt2-hover)!important}",
+    ESCOLHIDO.join(",")+"{background:var(--gb-m-feixe)!important;border-color:rgba(255,255,255,.7)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:0 0 14px var(--gb-feixe-brilho)!important}",
+    ESCOLHIDO.map(function(s){ return s+" *"; }).join(",")+"{color:#fff!important}",
+    // dados da aba Mesa: peças de vidro com o cristal no hover
+    C+" button[style*=\"var(--c174),var(--c237)\"]{background:var(--gb-cartao)!important;border-color:var(--gb-cartao-borda)!important;transition:transform .22s cubic-bezier(.3,1.4,.5,1),box-shadow .25s ease!important}",
+    C+" button[style*=\"var(--c174),var(--c237)\"]:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 0 1px var(--gb-cartao-hover),0 10px 22px -10px rgba(var(--gb-acento),.7)!important}",
+    // losango grande do slot de equipamento: cristal suave
+    C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c198),var(--c199)\"]{background:var(--gb-suave)!important;border-color:var(--gb-suave-borda)!important;box-shadow:inset 0 0 14px rgba(255,255,255,.4),0 0 16px var(--gb-cristal-brilho)!important}",
+    // rank atual na linha de evolução: metal
+    C+" div[style*=\"rotate(45deg)\"][style*=\"var(--c27)\"]{background:var(--gb-metal)!important;box-shadow:0 0 18px var(--gb-cristal-brilho),0 0 0 1px #fff!important}"
+  ].join("\n");
+
+  // Mapa (tela cheia): barra e painel lateral no vidro escuro da aparência, abas com feixe, ferramenta ativa em metal
+  css += "\n"+[
+    "#tmm .tmm-top{background:var(--gb-rodape)!important;border-bottom:1px solid var(--gb-rodape-borda)!important;box-shadow:0 1px 0 rgba(var(--gb-acento),.4),0 10px 26px -14px rgba(0,0,0,.8);backdrop-filter:blur(10px)}",
+    "#tmm .tmm-top h2{letter-spacing:.2em;text-shadow:0 0 14px rgba(var(--gb-acento),.5)}",
+    "#tmm .tmm-side{background:var(--gb-rol)!important;border-left:1px solid var(--gb-rol-borda)!important}",
+    "#tmm .tmm-tab{transition:background .25s ease,color .2s ease}#tmm .tmm-tab.on{background:var(--gb-m-feixe)!important;color:#fff!important;border-color:transparent!important;text-shadow:0 1px 2px rgba(0,0,0,.7)}",
+    "#tmm .tmm-tools{background:var(--gb-rol)!important;border-color:var(--gb-rol-borda)!important}",
+    "#tmm .tmm-tl.on{background:var(--gb-metal)!important;color:var(--gb-metal-txt)!important;box-shadow:0 0 14px var(--gb-cristal-brilho)}",
+    "#tmm .tmm-tl:not(.on):hover{background:var(--gb-m-tab-hover)!important;color:#fff!important}",
+    "#tmm .tmm-bt{background:var(--gb-ouro)!important;color:var(--gb-ouro-txt)!important}"
+  ].join("\n");
+
   // Painel do Mestre (mesa online): o mesmo menu de losangos e feixe, com a paleta da aparência
   var M='#tmo-p.grande';
   var R='.tmo-roll';

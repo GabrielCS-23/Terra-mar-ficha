@@ -106,6 +106,16 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.3 — Redesign, fase 2: o conteúdo da ficha
+
+- **Todas as abas no visual novo:** cartões de vidro com borda da aparência que sobem de leve ao passar o mouse, subtítulos com losango de cristal e filete de metal, campos de vidro com halo no foco, botões comuns em vidro e os dourados em metal com brilho.
+- **Placas de número** (Nível, PV, PA, Rank, modificadores, tabela de níveis) escuras com o número claro; PV e PA mantêm a cor da barra.
+- **Alternâncias** (Normal/Vantagem, Recentes/Antigas, filtros das anotações, Ativas/Passivas): o escolhido ganha o feixe de luz e os outros ficam apagados.
+- **Losangos de ícone** (atributos, status, equipamento) em cristal; o rank atual da linha de evolução em metal; dados da aba Mesa como peças de vidro que sobem no mouse.
+- **Janelas da ficha** (anotação rápida, atalhos, forja, confirmações) em vidro com o fio de luz no topo.
+- **Mapa** com a barra e o painel no vidro escuro da aparência, a aba escolhida com o feixe e a ferramenta ativa em metal.
+- No Terra-Mar de dia o marfim deu lugar ao branco-gelo. Tudo vale nas quatro aparências.
+
 ### Novidades da 5.2 — Redesign, fase 1: as aparências
 
 - **Blood e Oblivion com o visual novo:** a mesma moldura do Terra-Mar (vidro, placas, menu com losangos e feixe, vitrine, placa do nome, barra de comandos), cada um com a sua paleta: cristal rubi, feixe carmesim e ouro velho no Blood; cristal ametista, feixe violeta e âmbar no Oblivion.
