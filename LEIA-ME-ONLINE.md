@@ -106,6 +106,12 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.6.2 — Arte do herói
+
+- **Corrigido:** depois de reabrir o app (por exemplo, após atualizar) e entrar por "Continuar", a arte do herói não aparecia. Ela continuava guardada, mas a foto da ficha ficava vazia. Agora aparece sempre.
+- **Corrigido:** artes em formatos menos comuns (AVIF, BMP, SVG…) apareciam ao escolher e sumiam ao reabrir. Agora qualquer imagem é convertida para PNG/JPEG na hora de escolher.
+- Na primeira abertura da 5.6.2, o app procura nas cópias de segurança automáticas alguma arte perdida pelo problema acima e a devolve sozinho (só para heróis que ainda existem e que estão sem arte).
+
 ### Novidades da 5.6.1 — Player de música
 
 - **Sem travada ao adicionar música:** adicionar, mover ou remover uma faixa que não está tocando não faz mais a música atual saltar para todos (antes, qualquer mudança na lista forçava um salto e o YouTube carregava de novo). A lista na tela só cria o que entrou e só tira o que saiu, sem piscar.

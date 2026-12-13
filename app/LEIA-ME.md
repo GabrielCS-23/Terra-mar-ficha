@@ -1,4 +1,4 @@
-# Ficha Terra-Mar — aplicativo de desktop · v5.6.1
+# Ficha Terra-Mar — aplicativo de desktop · v5.6.2
 
 App (Windows) da ficha de personagem e da mesa online de **Fabulas: Terra-Mar**.
 O guia completo (mesa, Painel do Mestre, celular, sons, atualização) está no `LEIA-ME-ONLINE.md`, na pasta de cima.

@@ -112,3 +112,17 @@ troca('''inv?"rgba(247,233,217,.72)":"rgba(8,22,38,.72)",''','''inv?"rgba(219,23
 # --- verificação 5.6: campo sem valor no estado (ficha antiga ou editada à mão) aparecia escrito "undefined" ---
 troca('''      if(String(el.value)!==String(m[k])) el.value = m[k];''','''      const v = (m[k]===undefined || m[k]===null) ? "" : m[k];
       if(String(el.value)!==String(v)) el.value = v;''')
+
+# --- 5.6.2: a arte do herói em formato incomum (AVIF, BMP, SVG...) aparecia ao escolher e sumia ao reabrir o app ---
+# (a validação ao carregar só aceitava PNG/JPEG/WebP/GIF; itens e habilidades já aceitavam qualquer imagem)
+troca('''        if(typeof v==="string" && /^data:image\\/(png|jpeg|jpg|webp|gif);base64,/.test(v)) acc[k]=v;''','''        if(typeof v==="string" && /^data:image\\/[a-z0-9.+-]+;base64,/i.test(v)) acc[k]=v;''')
+# ao escolher: formatos incomuns sempre viram PNG (com transparência) ou JPEG, que abrem em qualquer lugar
+troca('''          if(esc >= 1 && dataUrl.length < 1400000){ ok(dataUrl); return; }''','''          const comum = /^data:image\\/(png|jpe?g|webp|gif);/i.test(dataUrl);
+          if(esc >= 1 && dataUrl.length < 1400000 && comum){ ok(dataUrl); return; }''')
+troca('''          ok(saida.length < dataUrl.length ? saida : dataUrl);''','''          ok((!comum || saida.length < dataUrl.length) ? saida : dataUrl);''')
+# --- 5.6.2 (causa principal): ao reabrir o app e entrar por "Continuar" (ou clicando no herói já aberto na estante),
+# a arte continuava guardada em portraits[nome], mas a foto exibida (state.portrait) ficava vazia.
+troca('''  componentDidUpdate(prev){
+    this.syncFields();''','''  componentDidUpdate(prev){
+    this.syncFields();
+    try{ const _s = this.state; if(!_s.portrait && _s.portraits && _s.nome){ const _p = _s.portraits[_s.nome]; if(_p) this.setState({portrait:_p}); } }catch(e){}''')

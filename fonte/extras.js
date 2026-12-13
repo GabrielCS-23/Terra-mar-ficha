@@ -4,7 +4,7 @@
   "use strict";
   if(typeof document==="undefined") return;
 
-  var FICHA_V = 7, APP_V = "5.6.1";
+  var FICHA_V = 7, APP_V = "5.6.2";
   var STATUS_KEYS = ["vida","fadiga","sede","fome","sanidade","calor","frio","doencas"];
   root.__terramarVersao = {ficha:FICHA_V, app:APP_V};
 
@@ -292,6 +292,42 @@
         ult = Date.now(); ultimoHash = hash(j); BK.guardar(j, "automático", false).catch(function(){});
       }catch(e){}
     }, 30000);
+    // 5.6.2: artes de herói perdidas pelo filtro antigo (formato AVIF/BMP/SVG... descartado ao reabrir).
+    // Uma vez por versão: procura nas cópias automáticas e devolve só as artes nesses formatos que faltam hoje,
+    // convertidas para PNG/JPEG. Uma arte apagada de propósito em PNG/JPEG nunca volta por aqui.
+    setTimeout(function recuperaArtes(){
+      try{
+        if(!I._pronto || I._sessaoLida===false){ setTimeout(recuperaArtes, 1500); return; }
+        if(alheio()) return;
+        var marca = "tmo:artesRecuperadas"; if(root.localStorage.getItem(marca)==="5.6.2") return;
+        BK.listar().then(function(l){
+          var achou = {}, atuais = I.state.portraits || {};
+          var vivos = {}; (I.state.heroes||[]).forEach(function(h){ if(h && h.nome) vivos[h.nome] = 1; }); if(I.state.nome) vivos[I.state.nome] = 1;
+          (l||[]).forEach(function(x){
+            var o; try{ o = JSON.parse(x.json); }catch(e){ return; }
+            var ps = o && o.portraits; if(!ps || typeof ps!=="object") return;
+            Object.keys(ps).forEach(function(k){
+              var v = ps[k];
+              if(achou[k] || atuais[k] || !vivos[k] || typeof v!=="string") return;
+              if(/^data:image\/[a-z0-9.+-]+;base64,/i.test(v) && !/^data:image\/(png|jpe?g|webp|gif);/i.test(v)) achou[k] = v;
+            });
+          });
+          var nomes = Object.keys(achou);
+          try{ root.localStorage.setItem(marca, "5.6.2"); }catch(e){}
+          if(!nomes.length) return;
+          var feitos = 0, conv = {};
+          nomes.forEach(function(k){
+            I.comprimir(achou[k], 1800, function(url){
+              conv[k] = url;
+              if(++feitos < nomes.length) return;
+              I.setState(function(st){ var p = Object.assign({}, st.portraits); Object.keys(conv).forEach(function(n){ if(!p[n]) p[n] = conv[n]; });
+                return { portraits:p, portrait: p[st.nome] || st.portrait }; });
+              aviso(nomes.length===1 ? "Arte de "+nomes[0]+" recuperada de uma cópia de segurança." : nomes.length+" artes de heróis recuperadas de cópias de segurança.");
+            });
+          });
+        }).catch(function(){});
+      }catch(e){}
+    }, 2500);
     // botão na tela de Salvar/Carregar e atalho
     document.addEventListener("click", function(e){ var b = e.target && e.target.closest && e.target.closest("[data-tmx-backup]"); if(b) abrir(); });
     var pinta = function(){
