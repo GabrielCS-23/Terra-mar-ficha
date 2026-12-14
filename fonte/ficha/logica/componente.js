@@ -71,6 +71,8 @@ class Component extends DCLogic {
   componentDidUpdate(prev){
     this.syncFields();
     try{ const _s = this.state; if(!_s.portrait && _s.portraits && _s.nome){ const _p = _s.portraits[_s.nome]; if(_p) this.setState({portrait:_p}); } }catch(e){}
+    try{ if(!window.__terramarAlheio && this._pronto){ const _m = this.resumoEstante();
+      if(_m) this.setState(st=>({heroes: st.heroes.map((h,i)=> _m[i] ? {...h, ..._m[i]} : h)})); } }catch(e){}
     // Reconcilia a trilha contra o elemento real: se a faixa tocando não é a do
     // tema, troca e levanta. Sem alvo guardado, uma troca que falhe é apenas
     // tentada de novo na atualização seguinte.

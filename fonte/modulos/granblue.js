@@ -490,6 +490,9 @@
     // 5.6.3: o palco corta o que passa da borda, mas com "hidden" ainda podia ser rolado por código
     // (rolar a faixa de abas no celular empurrava a ficha inteira para o lado). "clip" não rola nunca.
     G+"{overflow:clip!important}",
+    // 5.6.5: cada linha de habilidade/item é uma camada própria (position:relative; z-index:1): um menu aberto
+    // (Recarga, Recupera, Alvos, Lv...) ficava por baixo da linha seguinte. A linha com menu aberto sobe.
+    G+" [style*='z-index: 1;']:has([style*='z-index: 40']){z-index:45!important}",
     G+'[data-tema="blood"]{--gb-anel-cor:#e0384f;--gb-anel-trilho:rgba(20,4,7,.6)}',
     G+'[data-tema="oblivion"]{--gb-anel-cor:#a184ff;--gb-anel-trilho:rgba(10,8,26,.6)}',
     G+" .gb-anel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;box-shadow:0 0 12px rgba(0,0,0,.25),0 0 14px color-mix(in srgb,var(--gb-anel-cor) 45%,transparent)}",

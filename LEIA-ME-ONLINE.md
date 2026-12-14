@@ -106,6 +106,11 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.6.5 — Estante e menus das habilidades
+
+- **Corrigido:** na Estante de Heróis, os cartões ficavam sempre em Nível 1 e Poder 0. Agora mostram o nível e o poder da ficha de cada herói e acompanham na hora o herói aberto. No modo Editar, o nível de um herói com ficha não se digita mais: ele vem do poder. Heróis criados só na estante, sem ficha, continuam com o campo.
+- **Corrigido:** os menus das habilidades (Recarga, Recupera, Alvos, Lv.) abriam por baixo da habilidade seguinte, que passava por cima deles. Agora a linha com o menu aberto fica na frente, nas 4 aparências.
+
 ### Novidades da 5.6.4 — Código-fonte organizado
 
 Mudança só por dentro: para quem joga, a ficha é a mesma.

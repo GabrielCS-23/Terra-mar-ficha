@@ -13,7 +13,7 @@
   dadosFicha(sx){
     const s = sx || this.state;
     return {
-      _sistema:"fabulas-terra-mar", _versao:7, _app:"5.6.4",
+      _sistema:"fabulas-terra-mar", _versao:7, _app:"5.6.5",
       heroiAtual:s.heroiAtual||null,
       nome:s.nome, raca:s.raca, classe:s.classe, origem:s.origem, divindade:s.divindade, engrama:s.engrama,
       semFalhaCrit:!!s.semFalhaCrit, semCrit:!!s.semCrit,
@@ -368,12 +368,33 @@
     return {nivel:n, base, alvo:prox, falta:Math.max(0, prox-poder),
       pct: n>=60 ? "100%" : Math.max(0, Math.min(100, Math.round((poder-base)/faixa*100)))+"%"};
   }
-  poderParts(){
-    const attrSum = Object.values(this.state.attrs).reduce((a,b)=>a+b,0);
-    const equip = this.state.equip.reduce((a,e)=> a + e.dano + e.pa + e.slots*3 + (STATUS_KEY[e.stAlvo]?(e.stBonus||0):0) + ((e.atAlvo && e.atAlvo!=="—")?(e.atBonus||0):0), 0);
-    const habs = this.state.habs.length*10;
-    const treino = Object.values(this.state.treino).reduce((a,b)=>a+b,0)*5;
+  // st: o estado da ficha aberta (padrão) ou uma ficha guardada na estante
+  poderParts(st){
+    const s = st || this.state, n = v => (+v || 0);
+    const attrSum = Object.values(s.attrs||{}).reduce((a,b)=>a+n(b),0);
+    const equip = (s.equip||[]).reduce((a,e)=> a + n(e.dano) + n(e.pa) + n(e.slots)*3 + (STATUS_KEY[e.stAlvo]?n(e.stBonus):0) + ((e.atAlvo && e.atAlvo!=="—")?n(e.atBonus):0), 0);
+    const habs = (s.habs||[]).length*10;
+    const treino = Object.values(s.treino||{}).reduce((a,b)=>a+n(b),0)*5;
     return {attrSum, equip, habs, treino, total: attrSum*3 + equip*2 + habs + treino};
+  }
+  // 5.6.5: nível e poder dos cartões da estante acompanham a ficha (antes ficavam no 1 / 0 da criação).
+  // O herói aberto usa a ficha viva; os outros, a ficha guardada (lida uma vez por versão guardada).
+  resumoEstante(){
+    const s = this.state; if(!s.heroes || !s.heroes.length) return null;
+    const mem = this._resumoMem || (this._resumoMem = new Map());
+    let muda = null;
+    s.heroes.forEach((h,i)=>{
+      let poder;
+      if(s.heroiAtual && h.id===s.heroiAtual) poder = this.poderParts().total;
+      else if(h.ficha){
+        if(!mem.has(h.ficha)){ let v = null; try{ v = this.poderParts(JSON.parse(h.ficha)).total; }catch(e){} if(mem.size>40) mem.clear(); mem.set(h.ficha, v); }
+        poder = mem.get(h.ficha);
+      }
+      if(poder===null || poder===undefined) return;
+      const nivel = this.nivelDe(poder).nivel;
+      if(h.nivel!==nivel || h.poder!==poder){ if(!muda) muda = {}; muda[i] = {nivel, poder}; }
+    });
+    return muda;
   }
   danoTotal(t){
     const b = this.state.dano[t.key].base + (this.bonusDanoEquip()[t.key]||0);

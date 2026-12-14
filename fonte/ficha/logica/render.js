@@ -1519,6 +1519,8 @@
         bd: h.nome===s.nome?"var(--c3)":"rgba(126,182,214,.55)",
         gl: h.nome===s.nome?"0 0 34px -6px rgba(216,180,106,.9)":"0 14px 34px -18px rgba(16,40,64,.6)",
         temArte: !!s.portraits[h.nome], semArte: !s.portraits[h.nome],
+        // herói com ficha: o nível sai do poder dela (não se edita aqui); herói só de estante: livre
+        nivelLivre: !(h.ficha || (s.heroiAtual && h.id===s.heroiAtual)), nivelFixo: !!(h.ficha || (s.heroiAtual && h.id===s.heroiAtual)),
         fldNome:"hero-nome-"+i, fldRaca:"hero-raca-"+i, fldClasse:"hero-classe-"+i, fldNivel:"hero-nivel-"+i, fldNacao:"hero-nacao-"+i,
         setNome:e=>this.editHero(i,"nome",String(e.target.value).slice(0,40)),
         setRaca:e=>this.editHero(i,"raca", RACAS[e.target.value]?e.target.value:h.raca),

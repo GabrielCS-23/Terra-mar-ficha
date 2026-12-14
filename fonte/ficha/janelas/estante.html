@@ -74,7 +74,12 @@
                 </sc-raw-select>
                 <span style="display:flex;align-items:center;gap:8px;justify-content:center">
                   <span style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c99);font-weight:700">Nível</span>
-                  <input type="number" data-fld="{{ h.fldNivel }}" sc-camel-on-change="{{ h.setNivel }}" aria-label="Nível do herói" style="width:52px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:3px 6px;font-family:'Cinzel',serif;font-size:14px;color:var(--c16);outline:none;text-align:center">
+                  <sc-if value="{{ h.nivelLivre }}">
+                    <input type="number" data-fld="{{ h.fldNivel }}" sc-camel-on-change="{{ h.setNivel }}" aria-label="Nível do herói" style="width:52px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:3px 6px;font-family:'Cinzel',serif;font-size:14px;color:var(--c16);outline:none;text-align:center">
+                  </sc-if>
+                  <sc-if value="{{ h.nivelFixo }}">
+                    <b title="O nível vem da ficha: sobe com o poder do herói" style="font-family:'Cinzel',serif;font-size:16px;color:var(--c47);min-width:52px;text-align:center">{{ h.nivel }}</b>
+                  </sc-if>
                   <button sc-camel-on-click="{{ h.remover }}" aria-label="Remover herói" title="{{ h.remTit }}" style="all:unset;cursor:pointer;width:{{ h.remLarg }};height:26px;display:flex;align-items:center;justify-content:center;background:{{ h.remBg }};border:1px solid var(--c171);color:{{ h.remInk }};font-size:{{ h.remFonte }};font-weight:700;letter-spacing:.05em;white-space:nowrap;transition:box-shadow .2s,width .22s,background .22s" style-hover="box-shadow:0 0 14px var(--c186)">{{ h.remRotulo }}</button>
                 </span>
               </span>
