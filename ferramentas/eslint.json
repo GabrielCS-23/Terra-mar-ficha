@@ -1,0 +1,123 @@
+{
+ "root": true,
+ "parserOptions": {
+  "ecmaVersion": 2022,
+  "sourceType": "script"
+ },
+ "env": {
+  "browser": true,
+  "es2022": true
+ },
+ "rules": {
+  "no-undef": "error",
+  "no-unused-vars": [
+   "warn",
+   {
+    "args": "none",
+    "caughtErrors": "none",
+    "varsIgnorePattern": "^_"
+   }
+  ],
+  "no-dupe-keys": "error",
+  "no-dupe-class-members": "error",
+  "no-duplicate-case": "error",
+  "no-unreachable": "error",
+  "no-self-assign": "error",
+  "no-self-compare": "error",
+  "use-isnan": "error",
+  "valid-typeof": "error",
+  "no-cond-assign": [
+   "error",
+   "except-parens"
+  ],
+  "no-redeclare": "error",
+  "no-func-assign": "error",
+  "no-const-assign": "error",
+  "no-dupe-else-if": "error",
+  "no-loss-of-precision": "error",
+  "no-unsafe-negation": "error",
+  "no-sparse-arrays": "error",
+  "no-compare-neg-zero": "error",
+  "no-import-assign": "error",
+  "no-constant-binary-expression": "error",
+  "no-unsafe-optional-chaining": "error",
+  "getter-return": "error",
+  "no-setter-return": "error",
+  "array-callback-return": [
+   "warn",
+   {
+    "checkForEach": false
+   }
+  ],
+  "no-fallthrough": "warn",
+  "no-useless-backreference": "error",
+  "no-misleading-character-class": "error",
+  "no-unmodified-loop-condition": "error",
+  "no-global-assign": "error",
+  "no-shadow-restricted-names": "error",
+  "no-empty-pattern": "error",
+  "no-case-declarations": "warn",
+  "no-inner-declarations": "warn",
+  "no-async-promise-executor": "error",
+  "no-promise-executor-return": "warn",
+  "no-template-curly-in-string": "warn",
+  "no-new-native-nonconstructor": "error",
+  "no-constructor-return": "error",
+  "require-atomic-updates": "off",
+  "no-await-in-loop": "off",
+  "no-unsafe-finally": "error",
+  "no-unused-private-class-members": "warn",
+  "no-useless-catch": "warn",
+  "no-with": "error",
+  "no-octal": "error",
+  "no-extra-boolean-cast": "off",
+  "no-regex-spaces": "warn",
+  "no-control-regex": "warn",
+  "no-empty-character-class": "error",
+  "no-invalid-regexp": "error",
+  "no-irregular-whitespace": "warn",
+  "no-obj-calls": "error",
+  "no-nonoctal-decimal-escape": "error",
+  "no-useless-return": "off",
+  "no-unexpected-multiline": "error",
+  "no-ex-assign": "error",
+  "no-class-assign": "error",
+  "no-label-var": "error",
+  "no-delete-var": "error",
+  "no-new-wrappers": "error",
+  "radix": "off",
+  "no-restricted-globals": [
+   "error",
+   "event",
+   "name",
+   "status",
+   "top",
+   "length",
+   "closed",
+   "parent"
+  ]
+ },
+ "overrides": [
+  {
+   "files": [
+    "src/app/*.js"
+   ],
+   "env": {
+    "node": true,
+    "browser": true
+   }
+  },
+  {
+   "files": [
+    "src/logica.js"
+   ],
+   "globals": {
+    "DCLogic": "readonly",
+    "React": "readonly"
+   },
+   "rules": {
+    "no-unused-vars": "off"
+   }
+  }
+ ]
+}

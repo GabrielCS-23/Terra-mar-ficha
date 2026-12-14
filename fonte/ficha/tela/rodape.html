@@ -1,0 +1,25 @@
+  <div class="gb-rodape" style="position:relative;z-index:6;display:flex;align-items:center;gap:22px;height:40px;padding:0 30px;background:linear-gradient(180deg,var(--c262),var(--c263));border-top:1px solid var(--c143);backdrop-filter:blur(6px)">
+    <span style="display:flex;align-items:center;gap:9px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--c47)">
+      <span style="display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></span>
+      Fabulas: Terra-Mar
+    </span>
+    <button sc-camel-on-click="{{ abrirPortal }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:5px 15px;background:linear-gradient(180deg,var(--c230),var(--c264));border:1px solid var(--c52);color:var(--c67);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 16px var(--c108)">
+      <svg sc-camel-view-box="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:12px;height:12px"><path d="M2 5.5 7 2l5 3.5V12H2z M5.5 12V8h3v4"></path></svg>
+      Estante de heróis
+    </button>
+    <button sc-camel-on-click="{{ voltarAoTitulo }}" aria-label="Voltar à tela de início" title="Volta ao menu de início" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:5px 15px;background:linear-gradient(180deg,var(--c230),var(--c264));border:1px solid var(--c52);color:var(--c67);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 16px var(--c108)">
+      <svg sc-camel-view-box="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><path d="M6 2.5L2 7l4 4.5"></path><path d="M2.5 7H12"></path></svg>
+      Voltar ao início
+    </button>
+    <div style="flex:1"></div>
+    <span style="display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.06em;color:var(--c114)"><b style="padding:1px 7px;background:var(--c44);border:1px solid var(--c49);font-family:'Cinzel',serif">1–9</b> troca de aba</span>
+    <span style="display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.06em;color:var(--c114)"><b style="padding:1px 7px;background:var(--c44);border:1px solid var(--c49);font-family:'Cinzel',serif">D</b> rolar d20 na barra superior</span>
+    <span style="display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.06em;color:var(--c114)"><b style="padding:1px 7px;background:var(--c44);border:1px solid var(--c49);font-family:'Cinzel',serif">CTRL+S</b> exporta a ficha</span>
+    <sc-if value="{{ jaSalvou }}">
+      <span title="A ficha é salva automaticamente no navegador" style="display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.04em;color:var(--c114)">
+        <span style="width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c265),var(--c266));box-shadow:0 0 8px var(--c267)"></span>
+        salvo {{ salvoEm }}
+      </span>
+    </sc-if>
+  </div>
+

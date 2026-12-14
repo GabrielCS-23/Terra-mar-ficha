@@ -1,0 +1,63 @@
+
+html,body{margin:0;padding:0;height:100%;background:#0a1420;overflow:hidden}
+a{color:#2e8fbe;text-decoration:none}
+a:hover{color:#b98f47}
+input,select,textarea,button{font-family:'Saira',sans-serif}
+@keyframes tmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes tmShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.9);opacity:.55}}
+@keyframes tmDust{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translate3d(40px,-360px,0) scale(1.1);opacity:0}}
+@keyframes tmSpin{to{transform:rotate(360deg)}}
+@keyframes tmSpinBack{to{transform:rotate(-360deg)}}
+/*TM42*/
+/* ===== v4.2 · movimento e acabamento ===== */
+@keyframes tmPopIn{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tmCardIn{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes tmRollIn{0%{opacity:0;transform:translateY(18px) scale(.92)}60%{transform:translateY(-3px) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes tmCornerGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.tm-card::before,.tm-card::after{content:"";position:absolute;width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 6px var(--c4);pointer-events:none}
+.tm-card::before{left:-4px;top:-4px}.tm-card::after{right:-4px;bottom:-4px}
+.tm-card:hover::before,.tm-card:hover::after{animation:tmCornerGlow 1.6s ease-in-out infinite}
+.tm-pop{transform-origin:top left}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--c3)!important;outline-offset:1px}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .tm-pop{animation:tmPopIn .2s cubic-bezier(.2,.9,.3,1.15) both}
+  .tm-card{animation:tmCardIn .55s cubic-bezier(.2,.8,.2,1) both}
+  .tm-card:nth-child(2){animation-delay:.05s}.tm-card:nth-child(3){animation-delay:.1s}.tm-card:nth-child(4){animation-delay:.15s}
+  .tm-card:nth-child(5){animation-delay:.2s}.tm-card:nth-child(6){animation-delay:.25s}.tm-card:nth-child(7){animation-delay:.3s}
+  .tm-card:nth-child(8){animation-delay:.35s}.tm-card:nth-child(n+9){animation-delay:.4s}
+  button{transition:transform .15s ease,box-shadow .22s ease,filter .2s ease,background .22s ease,border-color .22s ease,color .2s ease}
+  button:not([disabled]):active{scale:.965!important;filter:brightness(.96)}
+  input,textarea,select{transition:border-color .2s ease,box-shadow .25s ease,background .2s ease}
+  input:focus,textarea:focus{box-shadow:0 0 0 3px var(--c4)}
+  textarea{transition:height .2s ease,border-color .2s ease,box-shadow .25s ease}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@keyframes tmPanelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tmNavIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes tmSheen{0%{transform:translateX(-140%)}55%,100%{transform:translateX(240%)}}
+@keyframes tmVarredura{0%{transform:translateX(-160%) skewX(-14deg);opacity:0}
+  10%{opacity:.9}
+  46%{transform:translateX(260%) skewX(-14deg);opacity:0}
+  100%{transform:translateX(260%) skewX(-14deg);opacity:0}}
+@keyframes tmPulsoBorda{0%,100%{box-shadow:0 0 34px rgba(216,180,106,.5),0 18px 40px -16px rgba(8,20,36,.8)}
+  50%{box-shadow:0 0 54px rgba(255,232,178,.75),0 18px 40px -16px rgba(8,20,36,.8)}}
+@keyframes tmMedal{0%{transform:scale(.4) rotate(-90deg);opacity:0}60%{transform:scale(1.08) rotate(0deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
+@keyframes tmGlow{0%,100%{opacity:.35}50%{opacity:.85}}
+@keyframes tmToast{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tmTituloIn{from{opacity:0}40%{opacity:.85}to{opacity:1}}
+@keyframes tmTituloSobe{from{opacity:0;transform:translateY(30px) scale(1.03)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes tmFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes tmBloodPulse{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes tmBloodWash{0%{opacity:0;transform:scale(1.18)}22%{opacity:1;transform:scale(1)}58%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+@keyframes tmBloodVeil{0%{opacity:0}26%{opacity:1}64%{opacity:1}100%{opacity:0}}
+@keyframes tmOblivBreath{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.92;transform:scale(1.045)}}
+@keyframes tmOblivDrift{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.06)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes tmOblivHalo{0%,100%{opacity:.26}50%{opacity:.6}}
+@keyframes tmModalIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes tmBarShine{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{width:0;height:0;display:none}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0;display:none}

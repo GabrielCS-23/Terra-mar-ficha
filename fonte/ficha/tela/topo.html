@@ -1,0 +1,80 @@
+  <div class="gb-topo" style="position:relative;z-index:8;display:flex;align-items:stretch;height:66px;background:linear-gradient(180deg,var(--c40) 0%,var(--c41) 46%,var(--c42) 100%);border-bottom:1px solid var(--c43);box-shadow:0 2px 0 var(--c44) inset,0 10px 26px -14px var(--c45);backdrop-filter:blur(8px)">
+    <div style="display:flex;align-items:center;gap:14px;padding:0 26px 0 30px;min-width:330px;position:relative">
+      <img src="6daa5c5f-ba50-4209-9869-b228b39fa3c1" alt="Fabulas: Terra-Mar" style="width:42px;height:42px;object-fit:contain;flex:0 0 auto;filter:{{ fotoFilter }}">
+      <div>
+        <p style="margin:0;font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--c46);font-weight:600">Fabulas · Terra-Mar</p>
+        <h1 style="margin:1px 0 0;font-family:'Cinzel',serif;font-weight:600;font-size:22px;letter-spacing:.06em;color:var(--c47);line-height:1.1">Ficha do Herói</h1>
+        <div style="margin-top:3px;height:1px;width:190px;background:linear-gradient(90deg,var(--c3),var(--c48))"></div>
+      </div>
+      <div style="position:absolute;right:0;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,transparent,var(--c49),transparent)"></div>
+    </div>
+
+    <div style="flex:1;display:flex;align-items:center;gap:10px;padding:0 20px;overflow:hidden">
+      <div class="gb-placa gb-poder" style="display:flex;align-items:center;gap:10px;padding:7px 22px 7px 14px;background:linear-gradient(180deg,var(--c50),var(--c51));border:1px solid var(--c52);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);box-shadow:inset 0 1px 0 var(--c40)">
+        <svg sc-camel-view-box="0 0 16 16" style="width:15px;height:15px"><path d="M8 1l2.1 4.9L15 8l-4.9 2.1L8 15l-2.1-4.9L1 8l4.9-2.1z" fill="url(#pgGR)"></path></svg>
+        <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:600">Poder</span>
+        <b style="font-family:'Cinzel',serif;font-size:18px;color:var(--c53);letter-spacing:.04em">{{ poder }}</b>
+      </div>
+      <div class="gb-placa gb-pv" style="display:flex;align-items:center;gap:9px;padding:7px 20px 7px 13px;background:linear-gradient(180deg,var(--c54),var(--c55));border:1px solid var(--c56);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)">
+        <svg sc-camel-view-box="0 0 16 16" style="width:14px;height:14px;color:var(--c57)"><path d="M8 14S2 10 2 6a3.4 3.4 0 016-2.2A3.4 3.4 0 0114 6c0 4-6 8-6 8z" fill="currentColor"></path></svg>
+        <span style="font-size:10.5px;letter-spacing:.2em;color:var(--c58);font-weight:600">PV</span>
+        <b style="font-size:15px;color:var(--c59);font-weight:600;white-space:nowrap">{{ pvTxt }}</b>
+      </div>
+      <div class="gb-placa gb-pa" style="display:flex;align-items:center;gap:9px;padding:7px 20px 7px 13px;background:linear-gradient(180deg,var(--c60),var(--c61));border:1px solid var(--c62);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)">
+        <svg sc-camel-view-box="0 0 16 16" style="width:14px;height:14px;color:var(--c2)"><path d="M8 1l5.5 2v4c0 3.5-2.3 6.4-5.5 8-3.2-1.6-5.5-4.5-5.5-8V3z" fill="currentColor"></path></svg>
+        <span style="font-size:10.5px;letter-spacing:.2em;color:var(--c63);font-weight:600">PA</span>
+        <b style="font-size:15px;color:var(--c64);font-weight:600;white-space:nowrap">{{ paTxt }}</b>
+      </div>
+      <div style="display:flex;align-items:stretch;gap:7px;margin-left:4px">
+        <sc-for list="{{ moedas }}" as="mo" hint-placeholder-count="3">
+          <div class="gb-placa gb-moeda" title="{{ mo.dica }}" style="display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 12px 4px;background:linear-gradient(180deg,var(--c40),var(--c70));border:1px solid {{ mo.borda }};border-top:2px solid {{ mo.cor }}">
+            <span style="font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:{{ mo.cor }};font-weight:700">{{ mo.nome }}</span>
+            <span style="display:flex;align-items:center;gap:5px">
+              <span style="font-size:11px;color:{{ mo.cor }}">{{ mo.glifo }}</span>
+              <input type="number" min="0" max="9999" data-fld="{{ mo.fld }}" sc-camel-on-change="{{ mo.set }}" aria-label="Moedas de {{ mo.nome }}" style="width:52px;background:transparent;border:none;font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:var(--c16);outline:none;text-align:right;padding:0">
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:1"></div>
+      <button sc-camel-on-click="{{ alternarMusica }}" aria-label="{{ musicaDica }}" title="{{ musicaDica }}" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:34px;height:36px;background:{{ musicaFundo }};border:1px solid var(--c69);color:{{ musicaCor }};transition:background .25s,color .25s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">
+        <sc-if value="{{ musicaLigada }}">
+          <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M2.5 6.2h2.2L8 3.4v9.2L4.7 9.8H2.5z" fill="currentColor" stroke="none"></path><path d="M10.4 6.1a2.6 2.6 0 010 3.8M12.3 4.2a5.2 5.2 0 010 7.6"></path></svg>
+        </sc-if>
+        <sc-if value="{{ musicaMuda }}">
+          <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:15px;height:15px"><path d="M2.5 6.2h2.2L8 3.4v9.2L4.7 9.8H2.5z" fill="currentColor" stroke="none"></path><path d="M10.6 6.2l3.4 3.6M14 6.2l-3.4 3.6"></path></svg>
+        </sc-if>
+      </button>
+      <button class="gb-ouro gb-brilho" sc-camel-on-click="{{ rollD20 }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:8px 18px;background:linear-gradient(180deg,var(--c65),var(--c66));border:1px solid var(--c3);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);color:var(--c67);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:filter .2s,box-shadow .2s" style-hover="filter:brightness(1.07);box-shadow:0 0 18px var(--c68)">
+        <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="width:15px;height:15px"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"></path><path d="M8 1.5v6M2.5 4.5L8 7.5l5.5-3M8 14.5v-7" opacity=".55"></path></svg>
+        Rolar d20
+      </button>
+      <div style="display:flex;align-items:center;gap:0;border:1px solid var(--c69);background:linear-gradient(180deg,var(--c40),var(--c70))">
+        <button sc-camel-on-click="{{ fonteMenor }}" aria-label="Diminuir o tamanho do texto" title="Diminuir texto" style="all:unset;box-sizing:border-box;cursor:pointer;width:30px;height:36px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--c67);transition:background .18s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">A−</button>
+        <button sc-camel-on-click="{{ fonteReset }}" aria-label="Voltar o texto ao tamanho padrão" title="Tamanho padrão" style="all:unset;box-sizing:border-box;cursor:pointer;min-width:44px;height:36px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--c71);border-left:1px solid var(--c72);border-right:1px solid var(--c72);transition:background .18s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">{{ uiZoomTxt }}</button>
+        <button sc-camel-on-click="{{ fonteMaior }}" aria-label="Aumentar o tamanho do texto" title="Aumentar texto" style="all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:36px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:var(--c67);transition:background .18s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">A+</button>
+      </div>
+      <span style="display:flex;align-items:stretch;border:1px solid var(--c69);margin-right:2px">
+        <button sc-camel-on-click="{{ desfazerBtn }}" aria-label="Desfazer" title="Desfazer · Ctrl+Z" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:34px;height:36px;background:linear-gradient(180deg,var(--c40),var(--c70));color:{{ desfazerCor }};transition:color .2s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">
+          <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M3 7h6.5a3.5 3.5 0 110 7H6M3 7l3-3M3 7l3 3"></path></svg>
+        </button>
+        <button sc-camel-on-click="{{ refazerBtn }}" aria-label="Refazer" title="Refazer · Ctrl+Shift+Z" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:34px;height:36px;background:linear-gradient(180deg,var(--c40),var(--c70));border-left:1px solid var(--c69);color:{{ refazerCor }};transition:color .2s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">
+          <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M13 7H6.5a3.5 3.5 0 100 7H10M13 7l-3-3M13 7l-3 3"></path></svg>
+        </button>
+        <button sc-camel-on-click="{{ abrirNotaRapida }}" aria-label="Anotação rápida" title="Anotação rápida · Ctrl+K" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:34px;height:36px;background:linear-gradient(180deg,var(--c40),var(--c70));border-left:1px solid var(--c69);color:var(--c71)" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">
+          <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M10.6 2.4l3 3L6 13H3v-3z"></path></svg>
+        </button>
+        <button sc-camel-on-click="{{ abrirAjuda }}" aria-label="Atalhos do teclado" title="Atalhos · ?" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:30px;height:36px;background:linear-gradient(180deg,var(--c40),var(--c70));border-left:1px solid var(--c69);color:var(--c71);font-family:'Cinzel',serif;font-size:14px;font-weight:700" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">?</button>
+      </span>
+      <button sc-camel-on-click="{{ toggleOblivion }}" aria-label="Alternar aparência Oblivion" title="Aparência: {{ bloodRotulo }}" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:{{ oblivTrack }};border:1px solid var(--c69);color:{{ inkIvory }};transition:background .3s">
+        <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="width:16px;height:16px"><circle cx="8" cy="8" r="3.1" fill="currentColor" stroke="none"></circle><ellipse cx="8" cy="8" rx="6.6" ry="2.3"></ellipse></svg>
+      </button>
+      <button sc-camel-on-click="{{ toggleBlood }}" aria-label="Alternar aparência Blood" title="Aparência: {{ bloodRotulo }}" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:{{ bloodTrack }};border:1px solid var(--c3);color:{{ inkIvory }};transition:background .3s">
+        <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M8 1.6c2.4 3 4.2 5 4.2 7.1A4.2 4.2 0 018 13a4.2 4.2 0 01-4.2-4.3c0-2.1 1.8-4.1 4.2-7.1z"></path></svg>
+      </button>
+      <button sc-camel-on-click="{{ toggleNight }}" aria-label="Alternar céu diurno ou noturno" title="Alternar céu diurno / noturno" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:linear-gradient(180deg,var(--c40),var(--c70));border:1px solid var(--c69);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);color:var(--c71);transition:background .25s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">
+        <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:17px;height:17px"><circle cx="8" cy="8" r="3.2"></circle><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3 3l1.3 1.3M11.7 11.7L13 13M13 3l-1.3 1.3M4.3 11.7L3 13"></path></svg>
+      </button>
+    </div>
+  </div>
+

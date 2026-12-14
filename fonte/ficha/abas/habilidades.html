@@ -1,0 +1,169 @@
+          <sc-if value="{{ isHabilidades }}">
+            <div style="animation:tmPanelIn .4s ease both">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:22px 0 16px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">Grimório</span>
+                <div style="display:flex;gap:0">
+                  <button sc-camel-on-click="{{ abaAtivas }}" style="all:unset;cursor:pointer;padding:8px 20px;background:{{ estiloAtivas }};border:1px solid var(--c3);border-right:none;color:var(--c67);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:background .2s">Ativas · {{ contAtivas }}</button>
+                  <button sc-camel-on-click="{{ abaPassivas }}" style="all:unset;cursor:pointer;padding:8px 20px;background:{{ estiloPassivas }};border:1px solid var(--c3);color:var(--c67);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:background .2s">Passivas · {{ contPassivas }}</button>
+                </div>
+                <sc-if value="{{ temFavs }}">
+                  <button sc-camel-on-click="{{ alternarFavFiltro }}" aria-label="Filtrar favoritas" title="Mostrar só as habilidades marcadas com estrela" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 14px;background:{{ filtroFavBg }};border:1px solid var(--c69);color:var(--c67);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:background .2s">★ {{ filtroFavTxt }}</button>
+                </sc-if>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+                <span title="Avança o relógio e devolve as habilidades que já cumpriram a recarga" style="display:flex;align-items:stretch;gap:0;border:1px solid var(--c69)">
+                  <span style="display:flex;align-items:center;padding:0 11px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:700;background:linear-gradient(180deg,var(--c40),var(--c204))">Tempo</span>
+                  <button sc-camel-on-click="{{ passarTurno }}" aria-label="Passar um turno" style="all:unset;cursor:pointer;padding:9px 15px;background:linear-gradient(180deg,var(--c91),var(--c92));border-left:1px solid var(--c69);color:var(--c67);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:inset 0 0 18px var(--c137)">Turno</button>
+                  <button sc-camel-on-click="{{ passarDia }}" aria-label="Passar um dia" style="all:unset;cursor:pointer;padding:9px 15px;background:linear-gradient(180deg,var(--c91),var(--c92));border-left:1px solid var(--c69);color:var(--c67);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:inset 0 0 18px var(--c137)">Dia</button>
+                  <button sc-camel-on-click="{{ passarSemana }}" aria-label="Passar uma semana" style="all:unset;cursor:pointer;padding:9px 15px;background:linear-gradient(180deg,var(--c91),var(--c92));border-left:1px solid var(--c69);color:var(--c67);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:inset 0 0 18px var(--c137)">Semana</button>
+                  <sc-if value="{{ temRecarga }}">
+                    <span title="Habilidades em recarga" style="display:flex;align-items:center;padding:0 11px;border-left:1px solid var(--c69);background:linear-gradient(180deg,var(--c167),var(--c168));color:var(--c170);font-family:'Cinzel',serif;font-size:13px;font-weight:700">{{ emRecarga }}</span>
+                  </sc-if>
+                </span>
+                <button sc-camel-on-click="{{ addHab }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);color:var(--c67);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 18px var(--c137)">
+                  <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="width:11px;height:11px"><path d="M6 1.5v9M1.5 6h9"></path></svg>
+                  {{ addLabel }}
+                </button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <sc-if value="{{ semHabs }}">
+                  <div style="display:flex;align-items:center;gap:12px;padding:18px 20px;background:repeating-linear-gradient(135deg,var(--c172) 0 10px,var(--c173) 10px 20px);border:1px dashed var(--c49)">
+                    <span style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));flex:0 0 auto"></span>
+                    <span style="font-size:13px;color:var(--c94);letter-spacing:.02em">{{ vazioHabTxt }}</span>
+                  </div>
+                </sc-if>
+                <sc-for list="{{ habRows }}" as="h" hint-placeholder-count="3">
+                  <sc-if value="{{ h.visivel }}" hint-placeholder-val="{{ true }}">
+                  <div style="position:relative;z-index:{{ h.camada }};display:flex;gap:16px;padding:16px 18px;background:linear-gradient(105deg,var(--c174),var(--c141));border:1px solid var(--c129);border-left:3px solid var(--c3);opacity:{{ h.cdOp }};transition:box-shadow .22s,transform .22s,opacity .3s" style-hover="box-shadow:0 0 28px -8px var(--c147);transform:translateX(3px)">
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:7px;flex:0 0 auto">
+                      <div style="position:relative;width:56px;height:56px">
+                        <div style="position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--c91),var(--c175));border:1px solid var(--c3);box-shadow:inset 0 0 14px var(--c176)"></div>
+                        <sc-if value="{{ h.temFoto }}">
+                          <div style="position:absolute;inset:-2px;overflow:hidden;border:2px solid var(--c3);box-shadow:0 0 14px var(--c4)">
+                            <div style="position:absolute;inset:0;overflow:hidden">{{ h.fotoEl }}</div>
+                          </div>
+                          <button sc-camel-on-click="{{ h.limparFoto }}" aria-label="Remover foto da habilidade" title="Remover foto" style="all:unset;cursor:pointer;position:absolute;right:-6px;top:-6px;width:19px;height:19px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c177),var(--c178));border:1px solid var(--c179);color:var(--c170);font-size:11px;font-weight:700;z-index:2">×</button>
+                        </sc-if>
+                        <sc-if value="{{ h.semFoto }}" hint-placeholder-val="{{ true }}">
+                          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+                            <svg sc-camel-view-box="0 0 26 26" style="width:24px;height:24px"><path d="M13 2.5 L15.6 10 23 13 15.6 16 13 23.5 10.4 16 3 13 10.4 10z" fill="url(#pgGR)"></path></svg>
+                          </div>
+                        </sc-if>
+                      </div>
+                      <button sc-camel-on-click="{{ h.escolherFoto }}" aria-label="Escolher foto da habilidade" style="all:unset;cursor:pointer;padding:3px 9px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c69);color:var(--c67);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c108)">Foto</button>
+                      <sc-if value="{{ h.temFoto }}"><button sc-camel-on-click="{{ h.ajustar }}" aria-label="Ajustar imagem" title="Ajustar enquadramento, zoom e rotação" style="all:unset;box-sizing:border-box;cursor:pointer;padding:3px 8px;background:linear-gradient(180deg,var(--c174),var(--c180));border:1px solid var(--c166);color:var(--c64);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c147)">Ajustar</button></sc-if>
+                      <button sc-camel-on-click="{{ h.alternarTipo }}" aria-label="Alternar entre ativa e passiva" title="Alternar ativa/passiva" style="all:unset;cursor:pointer;padding:3px 9px;background:var(--c181);border:1px solid var(--c143);color:var(--c67);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:background .2s" style-hover="background:var(--c182)">{{ h.rotuloTipo }}</button>
+                    </div>
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                        <input type="text" data-fld="{{ h.fldNome }}" sc-camel-on-change="{{ h.setNome }}" aria-label="Nome da habilidade" placeholder="Nome da habilidade" style="flex:1;min-width:180px;background:transparent;border:none;border-bottom:1px solid var(--c183);font-family:'Marcellus',serif;font-size:19px;color:var(--c47);padding:0 0 3px;outline:none">
+                        <span class="gb-lvrot" style="font-family:'Cinzel',serif;font-size:13px;color:var(--c71)">Lv.</span>
+                        <div data-dropdown="{{ h.dropLv.id }}" style="position:relative;z-index:{{ h.dropLv.camada }}">
+                          <button sc-camel-on-click="{{ h.dropLv.alternar }}" aria-label="Nível da habilidade (1 a 5)" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;min-width:74px;background:linear-gradient(180deg,var(--cw),var(--c191));border:1px solid {{ h.dropLv.borda }};border-left:3px solid var(--c3);padding:4px 8px;box-shadow:{{ h.dropLv.brilho }};transition:box-shadow .2s,border-color .2s">
+                            <span style="flex:1;min-width:0;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.06em;font-weight:700;color:var(--c16);text-align:left;white-space:nowrap">{{ h.lvRotulo }}</span>
+                            <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ h.dropLv.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                          </button>
+                          <sc-if value="{{ h.dropLv.aberto }}">
+                          <div class="tm-pop" style="position:absolute;left:0;z-index:40;top:{{ h.dropLv.dTop }};bottom:{{ h.dropLv.dBottom }};margin:{{ h.dropLv.dMargin }};min-width:230px;background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105);padding:8px 10px">
+                            <sc-for list="{{ h.dropLv.grupos }}" as="g" hint-placeholder-count="4">
+                              <div style="margin:4px 0 8px"><div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--c46);margin-bottom:5px">{{ g.nome }}</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{ g.itens }}" as="c" hint-placeholder-count="6"><button sc-camel-on-click="{{ c.escolher }}" aria-label="{{ c.rotulo }}" style="all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;background:{{ c.fundo }};color:{{ c.cor }};border:1px solid var(--c3);font-family:'Cinzel',serif;font-size:12px;font-weight:700;transition:transform .14s,box-shadow .2s,background .2s" style-hover="transform:translateY(-1px);box-shadow:0 0 12px var(--c108)">{{ c.txt }}</button></sc-for></div></div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                        </div>
+                        <button sc-camel-on-click="{{ h.alternarFav }}" aria-label="{{ h.favTit }}" title="{{ h.favTit }}" style="all:unset;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:{{ h.favFundo }};border:1px solid var(--c69);color:{{ h.favCor }};font-size:13px;line-height:1;transition:background .2s,color .2s">{{ h.favGlifo }}</button>
+                        <button sc-camel-on-click="{{ h.duplicar }}" aria-label="Duplicar habilidade" title="Duplicar habilidade" style="all:unset;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--cw),var(--c133));border:1px solid var(--c146);color:var(--c63);transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c147)"><svg sc-camel-view-box="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" style="width:12px;height:12px"><path d="M4.5 4.5h7v7h-7z"></path><path d="M9.5 4.5V2.5h-7v7h2"></path></svg></button>
+                        <button sc-camel-on-click="{{ h.remover }}" aria-label="Remover habilidade" title="Remover habilidade" style="all:unset;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c184),var(--c185));border:1px solid var(--c171);color:var(--c170);font-size:15px;font-weight:700;transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c186)">×</button>
+                      </div>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <input type="text" data-fld="{{ h.fldRange }}" sc-camel-on-change="{{ h.setRange }}" aria-label="Alcance" placeholder="ALCANCE" style="width:132px;padding:3px 9px;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--c64);background:var(--c187);border:1px solid var(--c161);outline:none;text-transform:uppercase">
+                        <input type="text" data-fld="{{ h.fldDano }}" sc-camel-on-change="{{ h.setDano }}" aria-label="Dano" placeholder="DANO" style="width:104px;padding:3px 9px;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--c170);background:var(--c188);border:1px solid var(--c189);outline:none;text-transform:uppercase">
+                        <div data-dropdown="{{ h.dropRec.id }}" style="position:relative;z-index:{{ h.dropRec.camada }}">
+                          <button sc-camel-on-click="{{ h.dropRec.alternar }}" aria-label="Recarga da habilidade" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;min-width:150px;background:linear-gradient(180deg,var(--cw),var(--c191));border:1px solid {{ h.dropRec.borda }};border-left:3px solid var(--c3);padding:4px 8px;box-shadow:{{ h.dropRec.brilho }};transition:box-shadow .2s,border-color .2s">
+                            <span style="flex:1;min-width:0;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.06em;font-weight:700;color:var(--c67);text-align:left;white-space:nowrap">Recarga · {{ h.recRotulo }}</span>
+                            <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ h.dropRec.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                          </button>
+                          <sc-if value="{{ h.dropRec.aberto }}">
+                          <div class="tm-pop" style="position:absolute;left:0;z-index:40;top:{{ h.dropRec.dTop }};bottom:{{ h.dropRec.dBottom }};margin:{{ h.dropRec.dMargin }};min-width:470px;background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105);padding:8px 10px">
+                            <sc-for list="{{ h.dropRec.grupos }}" as="g" hint-placeholder-count="4">
+                              <div style="margin:4px 0 8px"><div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--c46);margin-bottom:5px">{{ g.nome }}</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{ g.itens }}" as="c" hint-placeholder-count="6"><button sc-camel-on-click="{{ c.escolher }}" aria-label="{{ c.rotulo }}" style="all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;background:{{ c.fundo }};color:{{ c.cor }};border:1px solid var(--c3);font-family:'Cinzel',serif;font-size:12px;font-weight:700;transition:transform .14s,box-shadow .2s,background .2s" style-hover="transform:translateY(-1px);box-shadow:0 0 12px var(--c108)">{{ c.txt }}</button></sc-for></div></div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                        </div>
+<sc-if value="{{ h.mostraDreno }}"><div data-dropdown="{{ h.dropDreno.id }}" style="position:relative;z-index:{{ h.dropDreno.camada }}">
+                          <button sc-camel-on-click="{{ h.dropDreno.alternar }}" aria-label="Dano que também recupera PV ou PA" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;min-width:150px;background:linear-gradient(180deg,var(--cw),var(--c191));border:1px solid {{ h.dropDreno.borda }};border-left:3px solid var(--c3);padding:4px 8px;box-shadow:{{ h.dropDreno.brilho }};transition:box-shadow .2s,border-color .2s">
+                            <span style="flex:1;min-width:0;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.06em;font-weight:700;color:var(--c67);text-align:left;white-space:nowrap">Recupera · {{ h.drenoRotulo }}</span>
+                            <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ h.dropDreno.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                          </button>
+                          <sc-if value="{{ h.dropDreno.aberto }}">
+                          <div class="tm-pop" style="position:absolute;left:0;z-index:40;top:{{ h.dropDreno.dTop }};bottom:{{ h.dropDreno.dBottom }};margin:{{ h.dropDreno.dMargin }};min-width:470px;background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105);padding:8px 10px">
+                            <sc-for list="{{ h.dropDreno.grupos }}" as="g" hint-placeholder-count="4">
+                              <div style="margin:4px 0 8px"><div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--c46);margin-bottom:5px">{{ g.nome }}</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{ g.itens }}" as="c" hint-placeholder-count="6"><button sc-camel-on-click="{{ c.escolher }}" aria-label="{{ c.rotulo }}" style="all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;background:{{ c.fundo }};color:{{ c.cor }};border:1px solid var(--c3);font-family:'Cinzel',serif;font-size:12px;font-weight:700;transition:transform .14s,box-shadow .2s,background .2s" style-hover="transform:translateY(-1px);box-shadow:0 0 12px var(--c108)">{{ c.txt }}</button></sc-for></div></div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                        </div></sc-if>
+<sc-if value="{{ h.mostraAlvo }}"><div data-dropdown="{{ h.dropAlvo.id }}" style="position:relative;z-index:{{ h.dropAlvo.camada }}">
+                          <button sc-camel-on-click="{{ h.dropAlvo.alternar }}" aria-label="Quantos aliados recebem (1 a 5)" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;min-width:150px;background:linear-gradient(180deg,var(--cw),var(--c191));border:1px solid {{ h.dropAlvo.borda }};border-left:3px solid var(--c3);padding:4px 8px;box-shadow:{{ h.dropAlvo.brilho }};transition:box-shadow .2s,border-color .2s">
+                            <span style="flex:1;min-width:0;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.06em;font-weight:700;color:var(--c67);text-align:left;white-space:nowrap">Alvos · {{ h.alvoRotulo }}</span>
+                            <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ h.dropAlvo.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                          </button>
+                          <sc-if value="{{ h.dropAlvo.aberto }}">
+                          <div class="tm-pop" style="position:absolute;left:0;z-index:40;top:{{ h.dropAlvo.dTop }};bottom:{{ h.dropAlvo.dBottom }};margin:{{ h.dropAlvo.dMargin }};min-width:470px;background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105);padding:8px 10px">
+                            <sc-for list="{{ h.dropAlvo.grupos }}" as="g" hint-placeholder-count="4">
+                              <div style="margin:4px 0 8px"><div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--c46);margin-bottom:5px">{{ g.nome }}</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{ g.itens }}" as="c" hint-placeholder-count="6"><button sc-camel-on-click="{{ c.escolher }}" aria-label="{{ c.rotulo }}" style="all:unset;box-sizing:border-box;cursor:pointer;min-width:30px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;background:{{ c.fundo }};color:{{ c.cor }};border:1px solid var(--c3);font-family:'Cinzel',serif;font-size:12px;font-weight:700;transition:transform .14s,box-shadow .2s,background .2s" style-hover="transform:translateY(-1px);box-shadow:0 0 12px var(--c108)">{{ c.txt }}</button></sc-for></div></div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                        </div></sc-if>
+                      </div>
+                      <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                        <div data-dropdown="{{ h.dropTipo.id }}" style="position:relative;width:196px;z-index:{{ h.dropTipo.camada }}">
+                          <button sc-camel-on-click="{{ h.dropTipo.alternar }}" aria-label="Tipo de dano da habilidade" title="{{ h.dropTipo.desc }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;background:linear-gradient(180deg,var(--cw),var(--c191));border:1px solid {{ h.dropTipo.borda }};border-left:3px solid var(--c3);padding:4px 8px;box-shadow:{{ h.dropTipo.brilho }};transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 14px var(--c192)">
+                            <span style="font-size:11px;color:{{ h.dropTipo.cor }}">{{ h.dropTipo.glifo }}</span>
+                            <span style="flex:1;min-width:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:{{ h.dropTipo.cor }};text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.dropTipo.valor }}</span>
+                            <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ h.dropTipo.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                          </button>
+                          <sc-if value="{{ h.dropTipo.aberto }}">
+                            <div style="position:absolute;left:0;right:0;z-index:40;top:{{ h.dropTipo.dTop }};bottom:{{ h.dropTipo.dBottom }};margin:{{ h.dropTipo.dMargin }};background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105)">
+                              <sc-for list="{{ h.dropTipo.opcoes }}" as="o" hint-placeholder-count="5">
+                                <button sc-camel-on-click="{{ o.escolher }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:7px 10px;border-bottom:1px solid var(--c106);background:{{ o.fundo }};transition:background .16s" style-hover="background:var(--c107)">
+                                  <span style="display:flex;align-items:center;gap:7px">
+                                    <span style="font-size:11px;color:{{ o.cor }}">{{ o.glifo }}</span>
+                                    <span style="flex:1;min-width:0;font-size:11px;letter-spacing:.08em;font-weight:700;color:{{ o.cor }};text-align:left">{{ o.nome }}</span>
+                                    <span style="font-size:9px;font-weight:700;color:var(--c46);white-space:nowrap">{{ o.tag }}</span>
+                                  </span>
+                                  <span style="display:block;margin-top:3px;font-size:10.5px;line-height:1.42;color:var(--c99);text-align:left;text-wrap:pretty">{{ o.desc }}</span>
+                                </button>
+                              </sc-for>
+                            </div>
+                          </sc-if>
+                        </div>
+                        <span title="Somado à rolagem quando você conjura — é o total da aba Combate, já com equipamento e multiplicador" style="padding:3px 9px;font-size:10.5px;letter-spacing:.06em;font-weight:700;color:var(--c67);background:var(--c193);border:1px solid var(--c143);white-space:nowrap">{{ h.bonusTxt }}</span>
+                      </span>
+                      <textarea data-fld="{{ h.fldDesc }}" sc-camel-on-change="{{ h.setDesc }}" aria-label="Descrição da habilidade" placeholder="Descreva o dano e o efeito desta habilidade." style="width:100%;box-sizing:border-box;min-height:58px;resize:vertical;background:linear-gradient(180deg,var(--c44),var(--c194));border:1px solid var(--c117);border-left:3px solid var(--c3);padding:8px 10px;font-size:13px;line-height:1.6;color:var(--c195);outline:none"></textarea>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;flex:0 0 auto">
+                      <sc-if value="{{ h.bloqueada }}">
+                        <span class="gb-anel" role="img" aria-label="{{ h.anelRot }}" title="{{ h.anelRot }}" style="background:conic-gradient(var(--gb-anel-cor) {{ h.anelDeg }},var(--gb-anel-trilho) 0)"><b>{{ h.anelNum }}</b><small>{{ h.anelUn }}</small></span>
+                      </sc-if>
+                      <button sc-camel-on-click="{{ h.usar }}" style="all:unset;cursor:pointer;padding:11px 20px;background:{{ h.usarBg }};border:1px solid var(--c3);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);color:{{ h.usarInk }};font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:box-shadow .2s,background .3s" style-hover="box-shadow:0 0 22px var(--c108)">{{ h.usarRotulo }}</button>
+                      <sc-if value="{{ h.bloqueada }}">
+                        <button sc-camel-on-click="{{ h.recarregar }}" title="Devolver esta habilidade agora" aria-label="Recarregar {{ h.nome }} agora" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 10px;background:linear-gradient(180deg,var(--c167),var(--c168));border:1px solid var(--c169);color:var(--c170);font-size:10px;font-weight:700;letter-spacing:.1em;white-space:nowrap">
+                          <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:10px;height:10px"><path d="M10 6a4 4 0 11-1.5-3.1M10 1.4v2.2H7.8"></path></svg>
+                          {{ h.cdTxt }}
+                        </button>
+                      </sc-if>
+                    </div>
+                  </div>
+                  </sc-if>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+

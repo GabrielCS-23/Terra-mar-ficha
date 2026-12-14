@@ -1,0 +1,126 @@
+          <sc-if value="{{ isAnotacoes }}">
+            <div style="animation:tmPanelIn .4s ease both">
+              <div style="display:flex;align-items:center;gap:12px;margin:22px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">Diário da campanha</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+                <button sc-camel-on-click="{{ addNota }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);color:var(--c67);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 18px var(--c137)"><svg sc-camel-view-box="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="width:11px;height:11px"><path d="M6 1.5v9M1.5 6h9"></path></svg>Nova anotação</button>
+                <button sc-camel-on-click="{{ abrirExport }}" aria-label="Exportar anotações" title="Gera um texto formatado com todas as anotações, pronto para colar no Discord" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(180deg,var(--cw),var(--c133));border:1px solid var(--c209);color:var(--c63);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 18px var(--c147)"><svg sc-camel-view-box="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:11px;height:11px"><path d="M7 1.8v7.4M4.2 6.4L7 9.2l2.8-2.8M2 11.5h10"></path></svg>Exportar</button>
+              </div>
+              <sc-if value="{{ semNotas }}">
+                <div style="display:flex;align-items:center;gap:12px;padding:18px 20px;background:repeating-linear-gradient(135deg,var(--c172) 0 10px,var(--c173) 10px 20px);border:1px dashed var(--c49)">
+                  <span style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));flex:0 0 auto"></span>
+                  <span style="font-size:13px;color:var(--c94)">Nenhuma anotação ainda — registre pistas, nomes e promessas da sessão.</span>
+                </div>
+              </sc-if>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;background:linear-gradient(120deg,var(--c138),var(--c162));border:1px solid var(--c49)">
+                <label style="display:flex;align-items:center;gap:8px;flex:1;min-width:210px">
+                  <svg sc-camel-view-box="0 0 14 14" fill="none" stroke="#8a6a33" stroke-width="1.5" style="width:12px;height:12px;flex:0 0 auto"><circle cx="6.2" cy="6.2" r="4"></circle><path d="M9.2 9.2l3 3" stroke-linecap="round"></path></svg>
+                  <input type="text" data-fld="buscaNota" sc-camel-on-change="{{ setBusca }}" aria-label="Buscar nas anotações" placeholder="Buscar por título ou conteúdo…" style="flex:1;min-width:0;box-sizing:border-box;background:transparent;border:none;border-bottom:1px solid var(--c183);font-size:13px;color:var(--c16);padding:2px 0 4px;outline:none">
+                </label>
+                <span style="display:flex;align-items:center;gap:6px">
+                  <span style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c46);font-weight:700">Ordem</span>
+                  <sc-for list="{{ ordens }}" as="od" hint-placeholder-count="4">
+                    <button sc-camel-on-click="{{ od.usar }}" aria-label="Ordenar por {{ od.nome }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:5px 11px;background:{{ od.fundo }};border:1px solid var(--c49);color:var(--c67);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">{{ od.nome }}</button>
+                  </sc-for>
+                </span>
+                <span title="Total de anotações e palavras escritas" style="font-family:'Cinzel',serif;font-size:12px;color:var(--c67);white-space:nowrap">{{ resumoNotas }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+                <sc-for list="{{ filtros }}" as="fl" hint-placeholder-count="7">
+                  <button sc-camel-on-click="{{ fl.usar }}" aria-label="Filtrar por {{ fl.nome }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;padding:6px 14px;background:{{ fl.fundo }};border:1px solid {{ fl.cor }};transition:box-shadow .2s,background .2s" style-hover="box-shadow:0 0 16px -3px var(--c108)">
+                    <span style="font-family:'Cinzel',serif;font-size:13px;color:{{ fl.cor }}">{{ fl.glifo }}</span>
+                    <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{ fl.cor }}">{{ fl.nome }}</span>
+                    <span style="min-width:18px;text-align:center;padding:0 5px;font-family:'Cinzel',serif;font-size:11px;color:var(--c67);background:var(--c107);border:1px solid var(--c72)">{{ fl.n }}</span>
+                  </button>
+                </sc-for>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(316px,1fr));gap:16px">
+                <sc-for list="{{ notas }}" as="n" hint-placeholder-count="2">
+                  <sc-if value="{{ n.visivel }}" hint-placeholder-val="{{ true }}">
+                  <div style="position:relative;display:flex;flex-direction:column;background:linear-gradient(165deg,var(--c210),var(--c211));border:1px solid var(--c117);border-top:2px solid {{ n.catCor }};box-shadow:0 14px 32px -18px var(--c212);transition:box-shadow .22s,transform .22s" style-hover="box-shadow:0 0 30px -8px var(--c213);transform:translateY(-2px)">
+                    <div style="position:absolute;right:-4px;top:-4px;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));z-index:2"></div>
+                    <sc-if value="{{ n.temFoto }}">
+                      <div style="position:relative;height:150px;flex:0 0 auto;overflow:hidden;border-bottom:1px solid var(--c102)">
+                        {{ n.fotoEl }}
+                        <div style="position:absolute;inset:0;background:linear-gradient(180deg,var(--c214) 46%,var(--c215) 100%);pointer-events:none"></div>
+                        <div style="position:absolute;right:8px;top:8px;display:flex;gap:6px">
+                          <button sc-camel-on-click="{{ n.ajustar }}" aria-label="Ajustar imagem da anotação" title="Ajustar" style="all:unset;box-sizing:border-box;cursor:pointer;padding:3px 9px;background:linear-gradient(180deg,var(--c198),var(--c216));border:1px solid var(--c3);color:var(--c67);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Ajustar</button>
+                          <button sc-camel-on-click="{{ n.limparFoto }}" aria-label="Remover foto da anotação" title="Remover foto" style="all:unset;box-sizing:border-box;cursor:pointer;width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c177),var(--c178));border:1px solid var(--c179);color:var(--c170);font-size:12px;font-weight:700">×</button>
+                        </div>
+                      </div>
+                    </sc-if>
+                    <div style="display:flex;flex-direction:column;gap:9px;padding:14px 16px 15px">
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span style="position:relative;width:30px;height:30px;flex:0 0 auto">
+                          <span style="position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--c91),var(--c92));border:1px solid {{ n.catCor }}"></span>
+                          <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:14px;color:{{ n.catCor }}">{{ n.glifo }}</span>
+                        </span>
+                        <input type="text" data-fld="{{ n.fldTitulo }}" sc-camel-on-change="{{ n.setTitulo }}" aria-label="Título da anotação" placeholder="Título" style="flex:1;min-width:0;box-sizing:border-box;background:transparent;border:none;border-bottom:1px solid var(--c115);font-family:'Marcellus',serif;font-size:18px;color:var(--c47);padding:0 0 3px;outline:none">
+                      </div>
+                      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+                        <div data-dropdown="{{ n.dropCat.id }}" style="position:relative;flex:1;min-width:112px;z-index:{{ n.dropCat.camada }}">
+                          <button sc-camel-on-click="{{ n.dropCat.alternar }}" aria-label="Categoria da anotação" title="{{ n.dropCat.desc }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;width:100%;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid {{ n.dropCat.borda }};border-left:3px solid var(--c3);padding:4px 9px;box-shadow:{{ n.dropCat.brilho }};transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 14px var(--c192)">
+                            <span style="font-family:'Cinzel',serif;font-size:12px;color:{{ n.dropCat.cor }}">{{ n.dropCat.glifo }}</span>
+                            <span style="flex:1;min-width:0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{ n.dropCat.cor }};text-align:left">{{ n.dropCat.valor }}</span>
+                            <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ n.dropCat.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                          </button>
+                          <sc-if value="{{ n.dropCat.aberto }}">
+                            <div style="position:absolute;left:0;right:0;z-index:40;top:{{ n.dropCat.dTop }};bottom:{{ n.dropCat.dBottom }};margin:{{ n.dropCat.dMargin }};background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105)">
+                              <sc-for list="{{ n.dropCat.opcoes }}" as="o" hint-placeholder-count="6">
+                                <button sc-camel-on-click="{{ o.escolher }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:7px 10px;border-bottom:1px solid var(--c106);background:{{ o.fundo }};transition:background .16s" style-hover="background:var(--c107)">
+                                  <span style="display:flex;align-items:center;gap:7px">
+                                    <span style="font-family:'Cinzel',serif;font-size:12px;color:{{ o.cor }}">{{ o.glifo }}</span>
+                                    <span style="flex:1;min-width:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:{{ o.cor }};text-align:left">{{ o.nome }}</span>
+                                    <span style="font-size:9px;font-weight:700;color:var(--c46);white-space:nowrap">{{ o.tag }}</span>
+                                  </span>
+                                  <span style="display:block;margin-top:3px;font-size:10.5px;line-height:1.42;color:var(--c99);text-align:left;text-wrap:pretty">{{ o.desc }}</span>
+                                </button>
+                              </sc-for>
+                            </div>
+                          </sc-if>
+                        </div>
+                        <sc-if value="{{ n.semFoto }}" hint-placeholder-val="{{ true }}">
+                          <button sc-camel-on-click="{{ n.escolherFoto }}" aria-label="Adicionar foto à anotação" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 11px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c69);color:var(--c67);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">
+                            <svg sc-camel-view-box="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" style="width:11px;height:11px"><path d="M1.5 3.5h11v8h-11z"></path><path d="M1.5 9.5L5 6.5l2.5 2 2-1.5 3 2.5" stroke-linecap="round"></path></svg>
+                            Foto
+                          </button>
+                        </sc-if>
+                        <button sc-camel-on-click="{{ n.fixar }}" aria-label="Fixar anotação no topo" title="{{ n.fixarTit }}" style="all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:{{ n.fixarFundo }};border:1px solid var(--c69);color:var(--c67);font-family:'Cinzel',serif;font-size:13px">❖</button>
+                        <button sc-camel-on-click="{{ n.duplicar }}" aria-label="Duplicar anotação" title="Duplicar" style="all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--cw),var(--c133));border:1px solid var(--c146);color:var(--c63)"><svg sc-camel-view-box="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" style="width:11px;height:11px"><path d="M4.5 4.5h7v7h-7z"></path><path d="M9.5 4.5V2.5h-7v7h2"></path></svg></button>
+                        <button sc-camel-on-click="{{ n.remover }}" aria-label="Remover anotação" title="Remover" style="all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c184),var(--c185));border:1px solid var(--c171);color:var(--c170);font-size:14px;font-weight:700">×</button>
+                      </div>
+                      <textarea data-fld="{{ n.fldCorpo }}" sc-camel-on-change="{{ n.setCorpo }}" aria-label="Conteúdo da anotação" placeholder="Escreva aqui…" style="width:100%;box-sizing:border-box;min-height:104px;resize:vertical;background:linear-gradient(180deg,var(--c217),var(--c218));border:1px solid var(--c144);border-left:3px solid {{ n.catCor }};padding:10px 12px;font-size:13.5px;line-height:1.7;color:var(--c114);outline:none"></textarea>
+                      <div style="display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.06em;color:var(--c219)">
+                        <span>{{ n.data }}</span>
+                        <span style="flex:1;height:1px;background:linear-gradient(90deg,var(--c220),transparent)"></span>
+                        <span>{{ n.palavras }}</span>
+                      </div>
+                    </div>
+                  </div>
+                  </sc-if>
+                </sc-for>
+              </div>
+
+              <sc-if value="{{ exportAberto }}">
+                <div sc-camel-on-click="{{ fecharExport }}" style="position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:34px;background:var(--c221);backdrop-filter:blur(5px);animation:tmFadeIn .26s ease both">
+                  <div sc-camel-on-click="{{ pararClique }}" style="display:flex;flex-direction:column;gap:14px;width:min(760px,100%);max-height:100%;padding:22px 24px;animation:tmModalIn .34s cubic-bezier(.2,1.05,.4,1) both;background:linear-gradient(165deg,var(--c222),var(--c223));border:1px solid var(--c3);box-shadow:0 30px 70px -22px var(--c224)">
+                    <div style="display:flex;align-items:center;gap:12px">
+                      <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3))"></div>
+                      <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600">Diário exportado</span>
+                      <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+                      <button sc-camel-on-click="{{ fecharExport }}" aria-label="Fechar" style="all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c184),var(--c185));border:1px solid var(--c171);color:var(--c170);font-size:14px;font-weight:700">×</button>
+                    </div>
+                    <pre style="flex:1;min-height:0;overflow:auto;margin:0;padding:14px 16px;background:linear-gradient(180deg,var(--c225),var(--c226));border:1px solid var(--c117);border-left:3px solid var(--c3);font-family:'Saira',sans-serif;font-size:12.5px;line-height:1.7;color:var(--c114);white-space:pre-wrap;overflow-wrap:anywhere">{{ exportTxt }}</pre>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                      <button sc-camel-on-click="{{ copiarExport }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:9px 20px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);color:var(--c67);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 18px var(--c137)">Copiar tudo</button>
+                      <button sc-camel-on-click="{{ baixarExport }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:9px 20px;background:linear-gradient(180deg,var(--cw),var(--c133));border:1px solid var(--c209);color:var(--c63);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Baixar .txt</button>
+                      <span style="flex:1"></span>
+                      <span style="font-size:11.5px;color:var(--c94)">Formatado em Markdown — cole direto no Discord.</span>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+

@@ -1,0 +1,136 @@
+          <sc-if value="{{ isCombate }}">
+            <div style="animation:tmPanelIn .4s ease both">
+              <div style="display:flex;align-items:center;gap:12px;margin:22px 0 16px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600">Vitalidade</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+                <div style="padding:16px 18px;background:linear-gradient(160deg,var(--c148),var(--c149));border:1px solid var(--c56);border-left:3px solid var(--c57)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <span style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c59)">
+                      <svg sc-camel-view-box="0 0 16 16" style="width:15px;height:15px;color:var(--c57)"><path d="M8 14S2 10 2 6a3.4 3.4 0 016-2.2A3.4 3.4 0 0114 6c0 4-6 8-6 8z" fill="currentColor"></path></svg>
+                      PV — Vida
+                    </span>
+                    <span style="display:flex;align-items:center;gap:6px"><input type="number" data-fld="pv" sc-camel-on-change="{{ setPv }}" aria-label="Pontos de vida atuais" style="width:62px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:4px 6px;font-family:'Cinzel',serif;font-size:17px;font-weight:600;color:var(--c16);outline:none;text-align:center"><span style="font-family:'Cinzel',serif;font-size:18px;color:var(--c59)">/</span><input type="number" data-fld="pvMax" sc-camel-on-change="{{ setPvMax }}" aria-label="Pontos de vida máximos" style="width:62px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:4px 6px;font-family:'Cinzel',serif;font-size:17px;font-weight:600;color:var(--c16);outline:none;text-align:center"></span>
+                  </div>
+                  <div style="margin-top:12px;position:relative;height:20px;background:var(--c121);border:1px solid var(--c150);overflow:hidden">
+                    <div style="height:100%;background:linear-gradient(180deg,var(--c151),var(--c57) 60%,var(--c152));transition:width .5s ease;width:{{ pvPct }}"></div>
+                    <div style="position:absolute;inset:0;background:linear-gradient(180deg,var(--c88),transparent 50%)"></div>
+                  </div>
+                  <div style="margin-top:12px;display:flex;gap:8px">
+                    <button sc-camel-on-click="{{ pvDown }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;background:linear-gradient(180deg,var(--cw),var(--c153));border:1px solid var(--c154);color:var(--c59);font-weight:600;font-size:13px;transition:background .18s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">− 1</button>
+                    <button sc-camel-on-click="{{ pvUp }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;background:linear-gradient(180deg,var(--cw),var(--c153));border:1px solid var(--c154);color:var(--c59);font-weight:600;font-size:13px;transition:background .18s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">+ 1</button>
+                  </div>
+                </div>
+                <div style="padding:16px 18px;background:linear-gradient(160deg,var(--c155),var(--c156));border:1px solid var(--c62);border-left:3px solid var(--c2)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <span style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c64)">
+                      <svg sc-camel-view-box="0 0 16 16" style="width:15px;height:15px;color:var(--c2)"><path d="M8 1l5.5 2v4c0 3.5-2.3 6.4-5.5 8-3.2-1.6-5.5-4.5-5.5-8V3z" fill="currentColor"></path></svg>
+                      PA — Armadura
+                      <sc-if value="{{ temPaEq }}">
+                        <span title="Soma vinda dos equipamentos" style="padding:1px 8px;font-size:9.5px;letter-spacing:.06em;font-weight:700;color:var(--c67);background:var(--c107);border:1px solid var(--c49);text-transform:none;white-space:nowrap">{{ paEqTxt }}</span>
+                      </sc-if>
+                    </span>
+                    <span style="display:flex;align-items:center;gap:6px"><input type="number" data-fld="pa" sc-camel-on-change="{{ setPa }}" aria-label="Pontos de armadura atuais" style="width:62px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:4px 6px;font-family:'Cinzel',serif;font-size:17px;font-weight:600;color:var(--c16);outline:none;text-align:center"><span style="font-family:'Cinzel',serif;font-size:18px;color:var(--c64)">/</span><input type="number" data-fld="paTotal" sc-camel-on-change="{{ setPaMax }}" aria-label="Total de pontos de armadura, com o bônus dos equipamentos" title="Total já com o bônus dos equipamentos" style="width:62px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:4px 6px;font-family:'Cinzel',serif;font-size:17px;font-weight:600;color:var(--c16);outline:none;text-align:center"></span>
+                  </div>
+                  <div style="margin-top:12px;position:relative;height:20px;background:var(--c121);border:1px solid var(--c157);overflow:hidden">
+                    <div style="height:100%;background:linear-gradient(180deg,var(--c158),var(--c2) 60%,var(--c159));transition:width .5s ease;width:{{ paPct }}"></div>
+                    <div style="position:absolute;inset:0;background:linear-gradient(180deg,var(--c88),transparent 50%)"></div>
+                  </div>
+                  <div style="margin-top:12px;display:flex;gap:8px">
+                    <button sc-camel-on-click="{{ paDown }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;background:linear-gradient(180deg,var(--cw),var(--c160));border:1px solid var(--c161);color:var(--c64);font-weight:600;font-size:13px;transition:background .18s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">− 1</button>
+                    <button sc-camel-on-click="{{ paUp }}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;background:linear-gradient(180deg,var(--cw),var(--c160));border:1px solid var(--c161);color:var(--c64);font-weight:600;font-size:13px;transition:background .18s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">+ 1</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0;padding:14px 20px;background:linear-gradient(120deg,var(--c138),var(--c162));border:1px solid var(--c113)">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+                  <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:600">Maior dano</span>
+                  <b style="font-family:'Cinzel',serif;font-size:26px;color:var(--c53)">{{ maiorDano }}</b>
+                </div>
+                <div style="width:1px;background:linear-gradient(180deg,transparent,var(--c49),transparent)"></div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+                  <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:600">Desvio racial</span>
+                  <b style="font-family:'Cinzel',serif;font-size:26px;color:var(--c53)">{{ desvio }}</b>
+                </div>
+                <div style="width:1px;background:linear-gradient(180deg,transparent,var(--c49),transparent)"></div>
+                <div style="flex:1.3;display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:600">Cargas de parry</span>
+                  <div style="display:flex;align-items:center;gap:9px">
+                    <input type="number" data-fld="parryMax" sc-camel-on-change="{{ setParryMax }}" aria-label="Total de cargas de parry" style="width:46px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:3px 5px;font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:var(--c16);outline:none;text-align:center">
+                    <div style="display:flex;gap:7px">
+                    <sc-for list="{{ parryPips }}" as="p" hint-placeholder-count="3">
+                      <button sc-camel-on-click="{{ p.click }}" aria-label="Alternar carga de parry" style="all:unset;cursor:pointer;width:20px;height:20px;transform:rotate(45deg);border:1px solid var(--c3);transition:background .2s,box-shadow .2s;background:{{ p.bg }};box-shadow:{{ p.gl }}"></button>
+                    </sc-for>
+                    </div>
+                  </div>
+                </div>
+                <div style="width:1px;background:linear-gradient(180deg,transparent,var(--c49),transparent)"></div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:600">Bônus de tipo</span>
+                  <span style="padding:2px 10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{ bonusCor }};background:{{ bonusFundo }};border:1px solid {{ bonusBorda }};white-space:nowrap">{{ bonusEstado }}</span>
+                  <button sc-camel-on-click="{{ toggleBonus }}" aria-label="Ativar ou desativar bônus de tipo de dano" style="all:unset;cursor:pointer;position:relative;width:56px;height:24px;border:1px solid var(--c3);background:{{ bonusTrack }};transition:background .25s">
+                    <span style="position:absolute;top:2px;width:18px;height:18px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c91),var(--c163));border:1px solid var(--c71);transition:left .25s ease;left:{{ bonusKnob }}"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:12px;margin:26px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600">Tipos de dano</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px">
+                <sc-for list="{{ danoRows }}" as="d" hint-placeholder-count="4">
+                  <div style="padding:14px 16px;background:linear-gradient(150deg,var(--c40),var(--c141));border:1px solid var(--c129);border-top:2px solid var(--c3)">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                      <span style="font-family:'Marcellus',serif;font-size:17px;color:var(--c47)">{{ d.label }}</span>
+                      <span style="display:flex;align-items:center;gap:7px">
+                        <sc-if value="{{ d.temEq }}">
+                          <span title="Soma vinda dos equipamentos marcados com este tipo de dano" style="padding:2px 8px;font-size:9.5px;letter-spacing:.06em;font-weight:700;color:var(--c67);background:var(--c107);border:1px solid var(--c49);white-space:nowrap">{{ d.eqTxt }}</span>
+                        </sc-if>
+                        <span style="padding:2px 9px;font-size:10px;letter-spacing:.14em;font-weight:700;white-space:nowrap;color:{{ d.multCor }};background:{{ d.multFundo }};border:1px solid {{ d.multBorda }}">{{ d.multLabel }}</span>
+                      </span>
+                    </div>
+                    <div style="margin-top:10px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px 12px">
+                      <div style="display:flex;flex-direction:column;gap:3px">
+                        <span style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c99);font-weight:600">Total</span>
+                        <b style="font-family:'Cinzel',serif;font-size:28px;line-height:1;color:var(--c53)">{{ d.total }}</b>
+                      </div>
+                      <label style="display:flex;flex-direction:column;gap:3px">
+                        <span style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c99);font-weight:600">Base</span>
+                        <input type="number" data-fld="{{ d.fldBase }}" sc-camel-on-change="{{ d.setBase }}" aria-label="Dano base {{ d.label }}" style="width:58px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:5px 7px;font-size:15px;font-weight:600;color:var(--c16);outline:none">
+                      </label>
+                      <label style="display:flex;flex-direction:column;gap:3px">
+                        <span style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c99);font-weight:600">Dado</span>
+                        <input type="text" data-fld="{{ d.fldDado }}" sc-camel-on-change="{{ d.setDado }}" aria-label="Dado de {{ d.label }}" style="width:68px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:5px 7px;font-size:15px;font-weight:600;color:var(--c16);outline:none">
+                      </label>
+                      <div style="flex:1"></div>
+                      <button sc-camel-on-click="{{ d.atacar }}" style="all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;padding:10px 20px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);color:var(--c67);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .2s,filter .2s" style-hover="box-shadow:0 0 22px var(--c108);filter:brightness(1.05)">Atacar</button>
+                    </div>
+                    <p style="margin:10px 0 0;font-size:13px;color:var(--c94);line-height:1.5">{{ d.hint }}</p>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;padding:16px 20px;background:linear-gradient(120deg,var(--c164),var(--c139));border:1px solid var(--c165)">
+                <label style="display:flex;flex-direction:column;gap:5px">
+                  <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c99);font-weight:600">Receber dano</span>
+                  <input type="number" data-fld="dmg" sc-camel-on-change="{{ set.dmg }}" style="width:110px;background:var(--cw);border:1px solid var(--c135);padding:9px 12px;font-size:15px;color:var(--c16);outline:none">
+                </label>
+                <label style="display:flex;flex-direction:column;gap:5px">
+                  <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c99);font-weight:600">Aplicar em</span>
+                  <sc-raw-select data-fld="dmgAlvo" sc-camel-on-change="{{ set.dmgAlvo }}" style="appearance:none;box-sizing:border-box;background:linear-gradient(180deg,var(--cw),var(--c100));background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238a6a33' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2 4.5L6 8.5 10 4.5'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 8px center;background-size:11px;padding-right:26px;border:1px solid var(--c166);border-left:3px solid var(--c3);padding:9px 12px;font-size:14px;color:var(--c16);outline:none;cursor:pointer;transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 14px var(--c4)">
+                    <option value="pa">PA — Armadura</option>
+                    <option value="pv">PV — Vida</option>
+                  </sc-raw-select>
+                </label>
+                <button sc-camel-on-click="{{ aplicarDano }}" style="all:unset;cursor:pointer;padding:11px 22px;background:linear-gradient(180deg,var(--c167),var(--c168));border:1px solid var(--c169);color:var(--c170);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 20px var(--c171)">Aplicar</button>
+                <button sc-camel-on-click="{{ fimCombate }}" style="all:unset;cursor:pointer;padding:11px 22px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);color:var(--c67);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 20px var(--c137)">Fim de combate</button>
+                <span style="flex:1 1 260px;min-width:220px;font-size:13px;color:var(--c94);line-height:1.5">O dano não transborda entre PA e PV. "Fim de combate" restaura o PA e recarrega o parry.</span>
+              </div>
+            </div>
+          </sc-if>
+

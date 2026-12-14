@@ -1,0 +1,57 @@
+  <sc-if value="{{ temEditor }}">
+    <div style="position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,{{ dkA }},{{ dkB }});backdrop-filter:blur(7px);animation:tmPanelIn .28s ease both">
+      <div style="position:relative;display:flex;flex-direction:column;gap:16px;padding:26px 30px 24px;background:linear-gradient(180deg,var(--c320),var(--c323));border:1px solid var(--c145);box-shadow:0 26px 60px -20px var(--c224)">
+        <div style="position:absolute;left:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;right:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;left:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;right:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+          <span style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">Ajustar imagem</span>
+          <span style="padding:2px 10px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c64);background:var(--c187);border:1px solid var(--c161);font-weight:700">{{ edAlvo }}</span>
+          <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+        </div>
+
+        <div sc-camel-on-pointer-down="{{ edArrastar }}" sc-camel-on-wheel="{{ edRoda }}" sc-camel-on-key-down="{{ edTeclas }}" sc-camel-tab-index="0" role="application" aria-label="Enquadrar imagem: arraste, use a roda para zoom e as setas para ajustar" title="Arraste em qualquer direção · roda do mouse dá zoom · setas ajustam fino" style="position:relative;width:{{ edQuadro }};height:260px;overflow:hidden;cursor:grab;outline:none;touch-action:none;background:repeating-linear-gradient(45deg,var(--c326) 0 8px,var(--c327) 8px 16px);border:2px solid var(--c3);box-shadow:inset 0 0 24px var(--c93)">
+          {{ edEl }}
+          <div style="position:absolute;inset:0;pointer-events:none;border:1px solid var(--c247)"></div>
+          <div style="position:absolute;left:33.3%;top:0;bottom:0;width:1px;background:var(--c328);pointer-events:none"></div>
+          <div style="position:absolute;left:66.6%;top:0;bottom:0;width:1px;background:var(--c328);pointer-events:none"></div>
+          <div style="position:absolute;top:33.3%;left:0;right:0;height:1px;background:var(--c328);pointer-events:none"></div>
+          <div style="position:absolute;top:66.6%;left:0;right:0;height:1px;background:var(--c328);pointer-events:none"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label style="display:flex;align-items:center;gap:11px">
+            <span style="width:74px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c46);font-weight:700">Zoom</span>
+            <input type="range" min="40" max="400" step="5" value="{{ edZoom }}" sc-camel-on-change="{{ edSetZoom }}" sc-camel-on-input="{{ edSetZoom }}" aria-label="Zoom da imagem" style="flex:1;accent-color:var(--c3)">
+            <b style="width:52px;text-align:right;font-family:'Cinzel',serif;font-size:14px;color:var(--c67)">{{ edZoom }}%</b>
+          </label>
+          <label style="display:flex;align-items:center;gap:11px">
+            <span style="width:74px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c46);font-weight:700">Rotação</span>
+            <input type="range" min="-180" max="180" step="1" value="{{ edRot }}" sc-camel-on-change="{{ edSetRot }}" sc-camel-on-input="{{ edSetRot }}" aria-label="Rotação da imagem" style="flex:1;accent-color:var(--c3)">
+            <b style="width:52px;text-align:right;font-family:'Cinzel',serif;font-size:14px;color:var(--c67)">{{ edRot }}°</b>
+          </label>
+          <div style="display:flex;align-items:center;gap:11px">
+            <span style="width:74px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c46);font-weight:700">Posição</span>
+            <span style="flex:1;font-size:11.5px;color:var(--c94);line-height:1.5">Arraste em qualquer direção · roda do mouse dá zoom · setas ajustam fino (Shift acelera)</span>
+            <b style="font-family:'Cinzel',serif;font-size:13px;color:var(--c67);white-space:nowrap">{{ edPos }}</b>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px">
+          <button sc-camel-on-click="{{ edGirar }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 16px;background:linear-gradient(180deg,var(--c174),var(--c180));border:1px solid var(--c166);color:var(--c64);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 16px var(--c147)">
+            <svg sc-camel-view-box="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:13px;height:13px"><path d="M11.5 7a4.5 4.5 0 11-4.5-4.5M11.5 2.5V5.5H8.5"></path></svg>
+            Girar 90°
+          </button>
+          <button sc-camel-on-click="{{ edCentralizar }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:9px 16px;background:linear-gradient(180deg,var(--c174),var(--c180));border:1px solid var(--c166);color:var(--c64);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 16px var(--c147)">Centralizar</button>
+          <div style="flex:1"></div>
+          <button sc-camel-on-click="{{ edCancelar }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:10px 20px;background:linear-gradient(180deg,var(--c329),var(--c185));border:1px solid var(--c179);color:var(--c170);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 16px var(--c186)">Cancelar</button>
+          <button sc-camel-on-click="{{ edAplicar }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:10px 26px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);color:var(--c67);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .2s,filter .2s" style-hover="box-shadow:0 0 22px var(--c314);filter:brightness(1.05)">Aplicar</button>
+        </div>
+        <span style="font-size:11px;color:var(--c94);letter-spacing:.02em">Arraste dentro do quadro para escolher o enquadramento; as linhas-guia mostram os terços.</span>
+      </div>
+    </div>
+  </sc-if>
+

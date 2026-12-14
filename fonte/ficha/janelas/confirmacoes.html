@@ -1,0 +1,69 @@
+  <sc-if value="{{ temConfirmOrigem }}">
+    <div style="position:absolute;inset:0;z-index:72;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,{{ dkA }},{{ dkB }});backdrop-filter:blur(7px);animation:tmPanelIn .26s ease both">
+      <div class="gb-janela" style="position:relative;width:540px;box-sizing:border-box;display:flex;flex-direction:column;gap:15px;padding:28px 32px 26px;background:linear-gradient(180deg,var(--c320),var(--c323));border:1px solid var(--c145);box-shadow:0 26px 60px -20px var(--c224)">
+        <div style="position:absolute;left:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;right:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;left:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;right:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+          <span style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:600">Trocar de origem</span>
+          <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+        </div>
+        <p style="margin:0;font-size:14.5px;line-height:1.7;color:var(--c114)">Trocar para <b style="font-family:'Marcellus',serif;font-size:17px;color:var(--c47)">{{ origemPendente }}</b> vai <b>recalcular atributos e status</b> somando o bônus racial ao bônus da nova origem. Habilidades, passivas e itens permanecem.</p>
+        <div style="padding:13px 16px;background:linear-gradient(120deg,var(--c111),var(--c118));border:1px solid var(--c113);border-left:3px solid var(--c3)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:700">Benefício</span>
+            <span style="padding:2px 11px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--c67);background:var(--c107);border:1px solid var(--c113)">{{ origemPendenteBonus }}</span>
+          </div>
+          <p style="margin:7px 0 0;font-size:13.5px;line-height:1.65;color:var(--c114)">{{ origemPendenteDesc }}</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="flex:1"></div>
+          <button sc-camel-on-click="{{ cancelarOrigem }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:11px 22px;background:linear-gradient(180deg,var(--c315),var(--c324));border:1px solid var(--c166);color:var(--c64);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 16px var(--c147)">Manter origem atual</button>
+          <button sc-camel-on-click="{{ confirmarOrigem }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:11px 26px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);color:var(--c67);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .2s,filter .2s" style-hover="box-shadow:0 0 22px var(--c314);filter:brightness(1.05)">Aplicar origem</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ temConfirmRaca }}">
+    <div style="position:absolute;inset:0;z-index:72;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,{{ dkA }},{{ dkB }});backdrop-filter:blur(7px);animation:tmPanelIn .26s ease both">
+      <div class="gb-janela" style="position:relative;width:560px;box-sizing:border-box;display:flex;flex-direction:column;gap:15px;padding:28px 32px 26px;background:linear-gradient(180deg,var(--c320),var(--c323));border:1px solid var(--c145);box-shadow:0 26px 60px -20px var(--c224)">
+        <div style="position:absolute;left:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;right:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;left:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;right:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+          <span style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:600">Trocar de raça</span>
+          <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+        </div>
+        <p style="margin:0;font-size:14.5px;line-height:1.7;color:var(--c114)">Trocar para <b style="font-family:'Marcellus',serif;font-size:17px;color:var(--c47)">{{ racaPendente }}</b> vai <b>renovar seus PV, PA, status, atributos e treino</b> pelos valores raciais, e substituir a passiva racial anterior. Habilidades, passivas e itens que você criou permanecem.</p>
+        <div style="display:flex;gap:10px">
+          <div style="flex:1;padding:11px 14px;background:linear-gradient(160deg,var(--c325),var(--c149));border:1px solid var(--c154)">
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c58);font-weight:700">PV</div>
+            <b style="font-family:'Cinzel',serif;font-size:21px;color:var(--c59)">{{ racaPendentePv }}</b>
+          </div>
+          <div style="flex:1;padding:11px 14px;background:linear-gradient(160deg,var(--c233),var(--c156));border:1px solid var(--c161)">
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c63);font-weight:700">PA</div>
+            <b style="font-family:'Cinzel',serif;font-size:21px;color:var(--c64)">{{ racaPendentePa }}</b>
+          </div>
+          <div style="flex:1;padding:11px 14px;background:linear-gradient(160deg,var(--c95),var(--c110));border:1px solid var(--c49)">
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c46);font-weight:700">Desvio</div>
+            <b style="font-family:'Cinzel',serif;font-size:21px;color:var(--c53)">{{ racaPendenteDesv }}</b>
+          </div>
+        </div>
+        <div style="padding:13px 16px;background:linear-gradient(120deg,var(--c111),var(--c118));border:1px solid var(--c113);border-left:3px solid var(--c3)">
+          <div style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:700;margin-bottom:5px">Nova racial</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.65;color:var(--c114)">{{ racaPendenteInfo }}</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="flex:1"></div>
+          <button sc-camel-on-click="{{ cancelarRaca }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:11px 22px;background:linear-gradient(180deg,var(--c315),var(--c324));border:1px solid var(--c166);color:var(--c64);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 16px var(--c147)">Manter raça atual</button>
+          <button sc-camel-on-click="{{ confirmarRaca }}" style="all:unset;box-sizing:border-box;cursor:pointer;padding:11px 26px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);color:var(--c67);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .2s,filter .2s" style-hover="box-shadow:0 0 22px var(--c314);filter:brightness(1.05)">Renovar ficha</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+

@@ -1,0 +1,87 @@
+  <sc-if value="{{ tituloAberto }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;z-index:90;overflow:hidden;background:var(--c275);transition:opacity 1s cubic-bezier(.3,.7,.3,1);opacity:{{ tituloOpacidade }};filter:{{ fotoFilter }};animation:{{ animTela }}">
+      <div style="position:absolute;inset:0;background-image:url(&quot;5c85df1f-8f52-42c5-938c-74a0633b9512&quot;);background-size:cover;background-position:center 42%;transition:transform 1.2s ease,filter 1s ease;filter:{{ tituloFiltro }};transform:scale({{ tituloEscala }})"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 34%,var(--c276),transparent 58%)"></div>
+      <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,var(--c277),var(--c278) 46%,transparent 72%);transition:opacity .95s ease;opacity:{{ tituloVeu }}"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,var(--c279) 0%,var(--c280) 26%,var(--c281) 62%,var(--c282) 100%)"></div>
+
+      <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+        <div style="position:absolute;left:12%;bottom:-12px;width:3px;height:3px;border-radius:50%;background:var(--cw);box-shadow:0 0 10px 3px var(--c24);animation:tmDust 17s linear infinite"></div>
+        <div style="position:absolute;left:26%;bottom:-12px;width:2px;height:2px;border-radius:50%;background:var(--c25);box-shadow:0 0 8px 2px var(--c283);animation:tmDust 21s linear infinite 3s"></div>
+        <div style="position:absolute;left:38%;bottom:-12px;width:4px;height:4px;border-radius:50%;background:var(--c27);box-shadow:0 0 12px 3px var(--c28);animation:tmDust 25s linear infinite 7s"></div>
+        <div style="position:absolute;left:54%;bottom:-12px;width:2px;height:2px;border-radius:50%;background:var(--c29);box-shadow:0 0 9px 2px var(--c30);animation:tmDust 19s linear infinite 1.5s"></div>
+        <div style="position:absolute;left:68%;bottom:-12px;width:3px;height:3px;border-radius:50%;background:var(--cw);box-shadow:0 0 10px 3px var(--c36);animation:tmDust 23s linear infinite 9s"></div>
+        <div style="position:absolute;left:82%;bottom:-12px;width:2px;height:2px;border-radius:50%;background:var(--c27);box-shadow:0 0 8px 2px var(--c26);animation:tmDust 20s linear infinite 5s"></div>
+        <div style="position:absolute;left:92%;bottom:-12px;width:3px;height:3px;border-radius:50%;background:var(--c29);box-shadow:0 0 11px 3px var(--c284);animation:tmDust 26s linear infinite 12s"></div>
+      </div>
+
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0 6% 2%;animation:{{ animConteudo }}">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;width:min(1180px,86%);animation:tmFloat 9s ease-in-out infinite">
+          <div style="position:absolute;width:76%;height:70%;background:radial-gradient(ellipse at center,var(--c285),transparent 66%);animation:tmGlow 6s ease-in-out infinite"></div>
+          <img src="45a9b0e7-2a8e-4959-80aa-d1323c505e24" alt="Terra-Mar — A Ascensão de Goromachia" style="position:relative;width:100%;height:auto;filter:drop-shadow(0 18px 42px var(--c286,rgba(8,18,32,.7))) drop-shadow(0 0 26px var(--c287,rgba(16,40,64,.28)))">
+        </div>
+
+        <div style="display:flex;align-items:center;gap:16px;margin-top:6px">
+          <div style="width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--c288))"></div>
+          <span style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:.42em;text-transform:uppercase;color:var(--c289);text-shadow:0 2px 14px var(--c290)">Ficha do Herói</span>
+          <div style="width:120px;height:1px;background:linear-gradient(90deg,var(--c288),transparent)"></div>
+        </div>
+
+        <div class="gb-tmenu" role="menu" aria-label="Menu principal">
+        <button class="gb-titem gb-tprim" role="menuitem" sc-camel-on-click="{{ iniciarAventura }}" aria-label="Iniciar aventura" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;margin-top:52px;display:flex;align-items:center;justify-content:center;gap:16px;min-width:430px;padding:20px 58px;background:linear-gradient(180deg,var(--c227),var(--c291));border:2px solid var(--c270);clip-path:polygon(26px 0,100% 0,calc(100% - 26px) 100%,0 100%);color:var(--c242);font-family:'Cinzel',serif;font-size:21px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;animation:tmPulsoBorda 4.6s ease-in-out infinite;transition:filter .28s,transform .28s" style-hover="filter:brightness(1.06);box-shadow:0 0 62px var(--c292),0 20px 44px -14px var(--c293);transform:translateY(-3px)" style-active="transform:translateY(0)">
+          <span style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+            <span style="position:absolute;top:-20%;bottom:-20%;width:96px;background:linear-gradient(90deg,transparent,var(--c40),transparent);animation:tmVarredura 5.2s linear infinite"></span>
+          </span>
+          <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:22px;height:22px;flex:0 0 auto"><path d="M3 12h15"></path><path d="M13 6l6 6-6 6"></path></svg>
+          Iniciar Aventura
+        </button>
+        <sc-if value="{{ temAuto }}">
+          <button class="gb-titem" role="menuitem" sc-camel-on-click="{{ continuarDoTitulo }}" aria-label="Continuar a sessão anterior" style="all:unset;cursor:pointer">
+            <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M4 12a8 8 0 108-8M4 12V6M4 12h6"></path></svg>
+            Continuar sessão
+          </button>
+        </sc-if>
+        <button class="gb-titem" role="menuitem" sc-camel-on-click="{{ abrirMesaTitulo }}" aria-label="Abrir a mesa online" style="all:unset;cursor:pointer">
+          <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="width:18px;height:18px"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.7 10.6l6.6-3.2M8.7 13.4l6.6 3.2"></path></svg>
+          Mesa online
+        </button>
+        <button class="gb-titem" role="menuitem" sc-camel-on-click="{{ abrirMapaTitulo }}" aria-label="Abrir o mapa de Terra-Mar" style="all:unset;cursor:pointer">
+          <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="width:18px;height:18px"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"></path></svg>
+          Mapa de Terra-Mar
+        </button>
+        </div>
+
+        <sc-if value="{{ audioBloqueado }}">
+          <span class="gb-convite" style="margin-top:18px;display:flex;align-items:center;gap:9px;padding:7px 16px;background:var(--c294);border:1px solid var(--c295);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--c289);backdrop-filter:blur(4px)">
+            <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:13px;height:13px"><path d="M9.5 2.5v11l-4-2.6H2.5v-5.8h3z"></path><path d="M12 5.4a3.6 3.6 0 010 5.2"></path></svg>
+            Clique na tela para ouvir a trilha
+          </span>
+        </sc-if>
+        <span style="margin-top:20px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--c296);text-shadow:0 1px 10px var(--c290)">Fabulas · Terra-Mar · Terceira era de 2000</span>
+      </div>
+
+      <button class="gb-tcmd" sc-camel-on-click="{{ alternarMusicaSempre }}" aria-label="Manter a música tocando na ficha" title="Escolhe se a trilha continua depois de iniciar" style="all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:26px;bottom:66px;display:flex;align-items:center;gap:9px;padding:9px 16px;background:var(--c297);border:1px solid var(--c298);color:var(--c289);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;backdrop-filter:blur(4px);transition:background .2s" style-hover="background:var(--c299)">
+        <sc-if value="{{ musicaSempre }}">
+          <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:14px;height:14px"><path d="M2.5 10.5V5.5l5-3v11z"></path><path d="M10 5.4a3.6 3.6 0 010 5.2M12.4 3.4a6.4 6.4 0 010 9.2"></path></svg>
+          Toca na ficha
+        </sc-if>
+        <sc-if value="{{ somenteNoMenu }}" hint-placeholder-val="{{ true }}">
+          <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:14px;height:14px"><path d="M2.5 10.5V5.5l5-3v11z"></path><path d="M10.5 6.2a2.6 2.6 0 010 3.6"></path></svg>
+          Só no menu
+        </sc-if>
+      </button>
+
+      <button class="gb-tcmd" sc-camel-on-click="{{ alternarMusica }}" aria-label="Ligar ou desligar a música" title="Música do menu" style="all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:26px;bottom:24px;display:flex;align-items:center;gap:9px;padding:9px 16px;background:var(--c297);border:1px solid var(--c298);color:var(--c289);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;backdrop-filter:blur(4px);transition:background .2s" style-hover="background:var(--c299)">
+        <sc-if value="{{ musicaLigada }}" hint-placeholder-val="{{ true }}">
+          <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:14px;height:14px"><path d="M9.5 2.5v11l-4-2.6H2.5v-5.8h3z"></path><path d="M12 5.4a3.6 3.6 0 010 5.2"></path></svg>
+          Música
+        </sc-if>
+        <sc-if value="{{ musicaMuda }}">
+          <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:14px;height:14px"><path d="M9.5 2.5v11l-4-2.6H2.5v-5.8h3z"></path><path d="M11.5 6l3 4M14.5 6l-3 4"></path></svg>
+          Sem som
+        </sc-if>
+      </button>
+
+    </div>
+  </sc-if>
+

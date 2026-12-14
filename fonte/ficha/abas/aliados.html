@@ -1,0 +1,97 @@
+          <sc-if value="{{ isAliados }}">
+            <div style="animation:tmPanelIn .4s ease both">
+              <div style="display:flex;align-items:center;gap:12px;margin:22px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">Companheiros</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+                <button sc-camel-on-click="{{ addAliado }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);color:var(--c67);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 18px var(--c137)"><svg sc-camel-view-box="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="width:11px;height:11px"><path d="M6 1.5v9M1.5 6h9"></path></svg>Novo aliado</button>
+              </div>
+              <sc-if value="{{ semAliados }}">
+                <div style="display:flex;align-items:center;gap:12px;padding:18px 20px;background:repeating-linear-gradient(135deg,var(--c172) 0 10px,var(--c173) 10px 20px);border:1px dashed var(--c49)">
+                  <span style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));flex:0 0 auto"></span>
+                  <span style="font-size:13px;color:var(--c94)">Nenhum aliado ainda — mascotes, montarias e invocações entram aqui.</span>
+                </div>
+              </sc-if>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(408px,1fr));gap:16px">
+                <sc-for list="{{ aliados }}" as="a" hint-placeholder-count="2">
+                  <div style="position:relative;display:flex;flex-direction:column;gap:12px;padding:0 0 16px;background:linear-gradient(160deg,var(--c227),var(--c228));border:1px solid var(--c129);box-shadow:0 14px 34px -18px var(--c212);transition:box-shadow .22s,transform .22s" style-hover="box-shadow:0 0 32px -8px {{ a.catAura }};transform:translateY(-2px)">
+                    <div style="position:absolute;left:-4px;top:-4px;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));z-index:3"></div>
+                    <div style="position:absolute;right:-4px;top:-4px;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));z-index:3"></div>
+                    <div style="position:relative;display:flex;align-items:center;gap:10px;padding:9px 16px;background:linear-gradient(100deg,{{ a.catFundo }},var(--c229));border-bottom:2px solid {{ a.catCor }}">
+                      <span style="font-family:'Cinzel',serif;font-size:14px;color:{{ a.catCor }}">❖</span>
+                      <span style="flex:1;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:{{ a.catCor }}">{{ a.categoria }}</span>
+                      <span style="width:6px;height:6px;transform:rotate(45deg);background:{{ a.catCor }};box-shadow:0 0 10px {{ a.catAura }}"></span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:12px;padding:2px 18px 0">
+                    <div style="display:flex;gap:14px">
+                      <div style="display:flex;flex-direction:column;align-items:center;gap:7px;flex:0 0 auto">
+                        <div style="position:relative;width:104px;height:104px">
+                          <div style="position:absolute;inset:-3px;background:radial-gradient(circle,{{ a.catAura }},transparent 70%);opacity:.75"></div>
+                          <sc-if value="{{ a.temFoto }}">
+                            <div style="position:absolute;inset:0;overflow:hidden;border:2px solid {{ a.catCor }};box-shadow:0 0 16px -2px {{ a.catAura }}">{{ a.fotoEl }}</div>
+                            <button sc-camel-on-click="{{ a.limparFoto }}" aria-label="Remover foto do aliado" title="Remover foto" style="all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:-7px;top:-7px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c177),var(--c178));border:1px solid var(--c179);color:var(--c170);font-size:12px;font-weight:700;z-index:2">×</button>
+                          </sc-if>
+                          <sc-if value="{{ a.semFoto }}" hint-placeholder-val="{{ true }}">
+                            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--c230),var(--c199));border:2px solid {{ a.catCor }}">
+                              <span style="font-family:'Cinzel',serif;font-size:30px;color:{{ a.catCor }}">{{ a.inicial }}</span>
+                            </div>
+                          </sc-if>
+                        </div>
+                        <button sc-camel-on-click="{{ a.escolherFoto }}" aria-label="Escolher foto do aliado" style="all:unset;box-sizing:border-box;cursor:pointer;padding:3px 10px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c69);color:var(--c67);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Foto</button>
+                        <sc-if value="{{ a.temFoto }}">
+                          <button sc-camel-on-click="{{ a.ajustar }}" aria-label="Ajustar imagem do aliado" style="all:unset;box-sizing:border-box;cursor:pointer;padding:3px 10px;background:linear-gradient(180deg,var(--c174),var(--c180));border:1px solid var(--c166);color:var(--c64);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Ajustar</button>
+                        </sc-if>
+                      </div>
+                      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+                        <div style="display:flex;align-items:center;gap:8px">
+                          <input type="text" data-fld="{{ a.fldNome }}" sc-camel-on-change="{{ a.setNome }}" aria-label="Nome do aliado" placeholder="Nome do aliado" style="flex:1;min-width:0;box-sizing:border-box;background:transparent;border:none;border-bottom:1px solid var(--c183);font-family:'Marcellus',serif;font-size:19px;color:var(--c47);padding:0 0 3px;outline:none">
+                          <button sc-camel-on-click="{{ a.duplicar }}" aria-label="Duplicar aliado" title="Duplicar" style="all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--cw),var(--c133));border:1px solid var(--c146);color:var(--c63)"><svg sc-camel-view-box="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" style="width:12px;height:12px"><path d="M4.5 4.5h7v7h-7z"></path><path d="M9.5 4.5V2.5h-7v7h2"></path></svg></button>
+                          <button sc-camel-on-click="{{ a.remover }}" aria-label="Remover aliado" title="Remover" style="all:unset;box-sizing:border-box;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c184),var(--c185));border:1px solid var(--c171);color:var(--c170);font-size:15px;font-weight:700">×</button>
+                        </div>
+                        <label style="display:flex;align-items:center;gap:9px">
+                          <span style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--c99);font-weight:700;white-space:nowrap">Categoria</span>
+                          <div data-dropdown="{{ a.drop.id }}" style="position:relative;flex:1;min-width:0;z-index:{{ a.drop.camada }}">
+                            <button sc-camel-on-click="{{ a.drop.alternar }}" aria-label="Categoria do aliado" title="{{ a.drop.desc }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;padding:5px 10px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid {{ a.drop.borda }};border-left:3px solid var(--c3);box-shadow:{{ a.drop.brilho }};transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 16px var(--c192)">
+                              <span style="font-family:'Cinzel',serif;font-size:13px;color:{{ a.drop.cor }}">{{ a.drop.glifo }}</span>
+                              <span style="flex:1;min-width:0;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{ a.drop.cor }};text-align:left">{{ a.drop.valor }}</span>
+                              <span style="padding:1px 8px;font-size:9.5px;letter-spacing:.06em;font-weight:700;color:var(--c46);background:var(--c101);border:1px solid var(--c102);white-space:nowrap">{{ a.drop.tag }}</span>
+                              <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:10px;height:10px;flex:0 0 auto;transition:transform .22s;transform:{{ a.drop.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                            </button>
+                            <sc-if value="{{ a.drop.aberto }}">
+                              <div style="position:absolute;left:0;right:0;z-index:40;top:{{ a.drop.dTop }};bottom:{{ a.drop.dBottom }};margin:{{ a.drop.dMargin }};background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105)">
+                                <sc-for list="{{ a.drop.opcoes }}" as="o" hint-placeholder-count="4">
+                                  <button sc-camel-on-click="{{ o.escolher }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:8px 11px;border-bottom:1px solid var(--c106);background:{{ o.fundo }};transition:background .16s" style-hover="background:var(--c107)">
+                                    <span style="display:flex;align-items:center;gap:8px">
+                                      <span style="font-family:'Cinzel',serif;font-size:13px;color:{{ o.cor }}">{{ o.glifo }}</span>
+                                      <span style="flex:1;min-width:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:{{ o.cor }};text-align:left">{{ o.nome }}</span>
+                                      <span style="font-size:9.5px;letter-spacing:.06em;font-weight:700;color:var(--c46);white-space:nowrap">{{ o.tag }}</span>
+                                    </span>
+                                    <span style="display:block;margin-top:3px;font-size:11px;line-height:1.45;color:var(--c99);text-align:left;text-wrap:pretty">{{ o.desc }}</span>
+                                  </button>
+                                </sc-for>
+                              </div>
+                            </sc-if>
+                          </div>
+                        </label>
+                        <textarea data-fld="{{ a.fldDesc }}" sc-camel-on-change="{{ a.setDesc }}" aria-label="Descrição do aliado" placeholder="Aparência, temperamento, de onde veio…" style="width:100%;box-sizing:border-box;min-height:58px;resize:vertical;background:linear-gradient(180deg,var(--c32),var(--c231));border:1px solid var(--c144);border-left:3px solid {{ a.catCor }};padding:8px 10px;font-size:13px;line-height:1.6;color:var(--c114);outline:none"></textarea>
+                      </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px">
+                      <div style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;background:linear-gradient(120deg,var(--c138),var(--c232));border:1px solid var(--c143)">
+                        <span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:700">Passiva</span>
+                        <input type="text" data-fld="{{ a.fldPn }}" sc-camel-on-change="{{ a.setPn }}" aria-label="Nome da passiva" placeholder="Nome da passiva" style="width:100%;box-sizing:border-box;background:transparent;border:none;border-bottom:1px solid var(--c115);font-size:13.5px;font-weight:600;color:var(--c47);padding:0 0 2px;outline:none">
+                        <textarea data-fld="{{ a.fldPd }}" sc-camel-on-change="{{ a.setPd }}" aria-label="Efeito da passiva" placeholder="Efeito permanente…" style="width:100%;box-sizing:border-box;min-height:46px;resize:vertical;background:transparent;border:none;font-size:12.5px;line-height:1.55;color:var(--c195);outline:none"></textarea>
+                      </div>
+                      <div style="display:flex;flex-direction:column;gap:5px;padding:10px 12px;background:linear-gradient(120deg,var(--c233),var(--c234));border:1px solid var(--c235)">
+                        <span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--c64);font-weight:700">Habilidade</span>
+                        <input type="text" data-fld="{{ a.fldHn }}" sc-camel-on-change="{{ a.setHn }}" aria-label="Nome da habilidade" placeholder="Nome da habilidade" style="width:100%;box-sizing:border-box;background:transparent;border:none;border-bottom:1px solid var(--c236);font-size:13.5px;font-weight:600;color:var(--c47);padding:0 0 2px;outline:none">
+                        <textarea data-fld="{{ a.fldHd }}" sc-camel-on-change="{{ a.setHd }}" aria-label="Efeito da habilidade" placeholder="Dano, alcance, custo…" style="width:100%;box-sizing:border-box;min-height:46px;resize:vertical;background:transparent;border:none;font-size:12.5px;line-height:1.55;color:var(--c195);outline:none"></textarea>
+                      </div>
+                    </div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+

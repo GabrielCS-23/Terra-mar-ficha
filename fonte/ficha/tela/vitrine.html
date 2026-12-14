@@ -1,0 +1,64 @@
+        </div>
+      </div>
+    </div>
+
+    <div class="gb-vitrine" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 26px 18px 6px;min-width:0">
+      <div style="position:absolute;left:50%;top:14%;width:min(300px,88%);aspect-ratio:1;max-height:300px;transform:translateX(-50%);pointer-events:none;overflow:hidden;filter:{{ fotoFilter }}">
+        <div style="position:absolute;inset:8px;border:1px solid var(--c254);border-radius:50%;animation:tmSpin 90s linear infinite"></div>
+        <div style="position:absolute;inset:34px;border:1px dashed var(--c255);border-radius:50%;animation:tmSpinBack 70s linear infinite"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(circle,var(--c256),transparent 62%);animation:tmGlow 7s ease-in-out infinite"></div>
+      </div>
+
+      <div class="gb-retrato" sc-camel-on-click="{{ pickPortrait }}" role="button" sc-camel-tab-index="{{ zero }}" aria-label="Escolher o retrato do herói" title="Clique para escolher o retrato do herói" style="position:relative;z-index:2;cursor:pointer;width:100%;max-width:470px;height:520px;display:flex;align-items:flex-end;justify-content:center">
+        <sc-if value="{{ hasPortrait }}">
+          {{ portraitEl }}
+        </sc-if>
+        <sc-if value="{{ noPortrait }}" hint-placeholder-val="{{ true }}">
+          <div class="gb-retvazio" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px solid var(--c172);background:repeating-linear-gradient(135deg,var(--c257) 0 10px,var(--c258) 10px 20px);backdrop-filter:blur(2px);animation:tmFloat 7.5s ease-in-out infinite;filter:{{ fotoFilter }}">
+            <svg sc-camel-view-box="0 0 26 26" style="width:44px;height:44px;opacity:.9"><circle cx="13" cy="9" r="4.6" fill="rgba(255,255,255,.7)"></circle><path d="M4.5 22c1.2-5 4.6-7.2 8.5-7.2s7.3 2.2 8.5 7.2z" fill="rgba(255,255,255,.7)"></path></svg>
+            <span class="gb-retdica" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.1em;color:{{ inkIvory }};text-align:center;line-height:1.7;text-shadow:0 1px 6px var(--c259)"><b>Arte do herói</b><br>clique para enviar uma imagem</span>
+          </div>
+        </sc-if>
+      </div>
+      <input type="file" accept="image/*" ref="{{ fileRef }}" sc-camel-on-change="{{ onPortrait }}" style="display:none">
+      <input type="file" accept="image/*" ref="{{ fotoRef }}" sc-camel-on-change="{{ onFoto }}" style="display:none">
+      <audio ref="{{ audioRef }}" loop="loop" preload="auto"></audio>
+
+      <div style="width:min(300px,80%);height:22px;margin:-4px auto 10px;background:radial-gradient(ellipse at center,var(--c260),transparent 72%);animation:tmShadow 7.5s ease-in-out infinite"></div>
+
+      <div class="gb-nome" style="position:relative;box-sizing:border-box;z-index:2;width:100%;max-width:372px;padding:14px 18px;background:linear-gradient(180deg,var(--c261),var(--c197));border:1px solid var(--c52);box-shadow:inset 0 1px 0 var(--c40),0 16px 40px -18px var(--c248);backdrop-filter:blur(6px)">
+        <div style="position:absolute;left:-4px;top:-4px;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="position:absolute;right:-4px;top:-4px;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10))"></div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="position:relative;width:52px;height:52px;flex:0 0 auto">
+            <div style="position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--c91),var(--c92));border:2px solid var(--c3);box-shadow:0 0 16px var(--c192)"></div>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1">
+              <span style="font-size:7.5px;letter-spacing:.16em;color:var(--c46);font-weight:700">NVL</span>
+              <b class="gb-nvl" style="font-family:'Cinzel',serif;font-size:18px;color:var(--c53)">{{ nivel }}</b>
+            </div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <input data-fld="nome" sc-camel-on-change="{{ set.nome }}" placeholder="Nome do aventureiro" style="width:100%;box-sizing:border-box;background:transparent;border:none;border-bottom:1px solid var(--c115);font-family:'Marcellus',serif;font-size:22px;color:var(--c47);padding:0 0 3px;outline:none">
+            <div style="margin-top:5px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c46);font-weight:600">{{ subname }}</div>
+          </div>
+        </div>
+        <div style="margin-top:13px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:9px">
+            <svg sc-camel-view-box="0 0 16 16" style="width:13px;height:13px;color:var(--c57);flex:0 0 auto"><path d="M8 14S2 10 2 6a3.4 3.4 0 016-2.2A3.4 3.4 0 0114 6c0 4-6 8-6 8z" fill="currentColor"></path></svg>
+            <div style="flex:1;position:relative;height:11px;background:var(--c121);border:1px solid var(--c150);overflow:hidden">
+              <div style="height:100%;background:linear-gradient(180deg,var(--c151),var(--c57) 60%,var(--c152));transition:width .5s ease;width:{{ pvPct }}"></div>
+            </div>
+            <span style="width:74px;text-align:right;font-size:12.5px;font-weight:600;color:var(--c59)">{{ pvTxt }}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:9px">
+            <svg sc-camel-view-box="0 0 16 16" style="width:13px;height:13px;color:var(--c2);flex:0 0 auto"><path d="M8 1l5.5 2v4c0 3.5-2.3 6.4-5.5 8-3.2-1.6-5.5-4.5-5.5-8V3z" fill="currentColor"></path></svg>
+            <div style="flex:1;position:relative;height:11px;background:var(--c121);border:1px solid var(--c157);overflow:hidden">
+              <div style="height:100%;background:linear-gradient(180deg,var(--c158),var(--c2) 60%,var(--c159));transition:width .5s ease;width:{{ paPct }}"></div>
+            </div>
+            <span style="width:74px;text-align:right;font-size:12.5px;font-weight:600;color:var(--c64)">{{ paTxt }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+

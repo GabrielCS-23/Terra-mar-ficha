@@ -1,0 +1,185 @@
+          <sc-if value="{{ isIdentidade }}" hint-placeholder-val="{{ true }}">
+            <div style="animation:tmPanelIn .4s ease both">
+              <div style="position:relative;display:flex;align-items:center;gap:22px;margin-top:20px;padding:20px 26px;background:linear-gradient(105deg,var(--c111),var(--c112));border:1px solid var(--c113);border-left:3px solid var(--c3);overflow:hidden">
+                <div style="position:absolute;right:-30px;top:50%;width:150px;height:150px;margin-top:-75px;transform:rotate(45deg);border:1px solid var(--c115);opacity:.5;pointer-events:none"></div>
+                <div style="position:relative;width:62px;height:62px;flex:0 0 auto">
+                  <div style="position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--c91),var(--c92));border:1px solid var(--c3);box-shadow:inset 0 0 14px var(--c93)"></div>
+                  <sc-if value="{{ hasPortrait }}">
+                    <div style="position:absolute;inset:4px;transform:rotate(45deg);overflow:hidden;border:1px solid var(--c3)">
+                      <div style="width:100%;height:100%;transform:rotate(-45deg) scale(1.42)">{{ avatarEl }}</div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ noPortrait }}" hint-placeholder-val="{{ true }}">
+                    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:26px;color:var(--c53)">{{ inicialHeroi }}</div>
+                  </sc-if>
+                </div>
+                <div style="flex:1;min-width:0;position:relative">
+                  <h3 style="margin:0;font-family:'Cinzel',serif;font-size:25px;font-weight:600;letter-spacing:.05em;color:var(--c47);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ nomeHeroi }}</h3>
+                  <p style="margin:5px 0 0;font-size:13px;color:var(--c94);letter-spacing:.04em;text-wrap:pretty">{{ resumoHeroi }}</p>
+                </div>
+                <div style="display:flex;align-items:stretch;gap:0;border:1px solid var(--c49);flex:0 0 auto;position:relative">
+                  <sc-for list="{{ vitais }}" as="v" hint-placeholder-count="4">
+                    <div title="{{ v.dica }}" style="display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 16px;background:linear-gradient(180deg,var(--c95),var(--c96));border-left:1px solid var(--c115)">
+                      <span style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:700;white-space:nowrap">{{ v.rotulo }}</span>
+                      <b style="font-family:'Cinzel',serif;font-size:19px;color:{{ v.cor }};line-height:1.15">{{ v.valor }}</b>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;margin:26px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">Essência</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px 18px">
+                <sc-for list="{{ campos }}" as="c" hint-placeholder-count="5">
+                  <div data-dropdown="{{ c.id }}" title="{{ c.ajuda }}" style="position:relative;display:flex;flex-direction:column;gap:6px">
+                    <span style="display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c99);font-weight:600;cursor:help">
+                      <span style="font-family:'Cinzel',serif;font-size:12px;color:var(--c3)">{{ c.glifo }}</span>
+                      {{ c.label }}
+                      <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--c69);font-size:9px;font-weight:700;color:var(--c46)">?</span>
+                    </span>
+                    <button sc-camel-on-click="{{ c.alternar }}" aria-label="Escolher {{ c.label }}" title="{{ c.ajuda }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;background:linear-gradient(180deg,var(--cw),var(--c100));border:1px solid {{ c.borda }};border-left:3px solid var(--c3);padding:9px 12px;box-shadow:{{ c.brilho }};transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 16px var(--c4)">
+                      <span style="flex:1;min-width:0;font-size:14.5px;color:var(--c16);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.valor }}</span>
+                      <span style="padding:1px 8px;font-size:10px;letter-spacing:.06em;font-weight:700;color:var(--c67);background:var(--c101);border:1px solid var(--c102);white-space:nowrap">{{ c.tagAtual }}</span>
+                      <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:11px;height:11px;flex:0 0 auto;transition:transform .22s;transform:{{ c.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                    </button>
+                    <span style="font-size:11.5px;line-height:1.5;color:var(--c99);text-wrap:pretty">{{ c.descAtual }}</span>
+                    <sc-if value="{{ c.aberto }}">
+                      <div style="position:absolute;left:0;right:0;top:100%;z-index:20;margin-top:4px;max-height:320px;overflow-y:auto;background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105)">
+                        <sc-for list="{{ c.opcoes }}" as="o" hint-placeholder-count="6">
+                          <button sc-camel-on-click="{{ o.escolher }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:9px 12px;border-bottom:1px solid var(--c106);background:{{ o.fundo }};transition:background .16s" style-hover="background:var(--c107)">
+                            <span style="display:flex;align-items:center;gap:8px">
+                              <span style="flex:1;min-width:0;font-size:13.5px;font-weight:600;color:{{ o.cor }};text-align:left">{{ o.nome }}</span>
+                              <span style="font-size:10px;letter-spacing:.04em;font-weight:700;color:var(--c46);white-space:nowrap">{{ o.tag }}</span>
+                            </span>
+                            <span style="display:block;margin-top:3px;font-size:11.5px;line-height:1.45;color:var(--c99);text-align:left;text-wrap:pretty">{{ o.desc }}</span>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ ehInanimado }}">
+                  <label style="display:flex;flex-direction:column;gap:5px">
+                    <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c99);font-weight:600">Corpo forjado</span>
+                    <button sc-camel-on-click="{{ abrirForja }}" aria-label="Abrir a Forja de Formas" title="Escolher ou sortear os moldes de PV, PA e desvio" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);border-left:3px solid var(--c3);padding:8px 12px;color:var(--c67);transition:box-shadow .2s" style-hover="box-shadow:0 0 18px var(--c108)">
+                      <span style="font-size:15px">⚙</span>
+                      <span style="flex:1;min-width:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:left">Forja de Formas</span>
+                      <sc-if value="{{ temSorteio }}">
+                        <span style="padding:1px 8px;font-size:9.5px;font-weight:700;color:var(--c67);background:var(--c109);border:1px solid var(--c49);white-space:nowrap">{{ sorteioTxt }}</span>
+                      </sc-if>
+                    </button>
+                  </label>
+                </sc-if>
+                <label style="display:flex;flex-direction:column;gap:5px">
+                  <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c99);font-weight:600">Desvio racial</span>
+                  <div style="display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--c95),var(--c110));border:1px solid var(--c49);border-left:3px solid var(--c3);padding:6px 12px">
+                    <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="#8a6a33" stroke-width="1.4" style="width:15px;height:15px;flex:0 0 auto"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"></path></svg>
+                    <input type="text" data-fld="desvioManual" sc-camel-on-change="{{ setDesvio }}" aria-label="Desvio racial" placeholder="{{ desvio }}" style="flex:1;min-width:0;background:transparent;border:none;font-family:'Cinzel',serif;font-size:16px;color:var(--c53);padding:3px 0;outline:none">
+                  </div>
+                </label>
+              </div>
+
+              <div style="margin-top:16px;display:flex;align-items:flex-start;gap:13px;padding:14px 18px;background:linear-gradient(120deg,var(--c111),var(--c112));border:1px solid var(--c113);border-left:3px solid var(--c3)">
+                <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="#8a6a33" stroke-width="1.4" style="width:17px;height:17px;flex:0 0 auto;margin-top:2px"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"></path><path d="M8 5.5v5M5.5 8h5" stroke-linecap="round"></path></svg>
+                <div style="min-width:0">
+                  <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:700">{{ racialTitulo }}</div>
+                  <p style="margin:5px 0 0;font-size:13.5px;line-height:1.65;color:var(--c114);text-wrap:pretty">{{ racialAtual }}</p>
+                  <div style="margin-top:11px;padding-top:10px;border-top:1px solid var(--c115);display:flex;flex-wrap:wrap;align-items:center;gap:9px">
+                    <span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:700">Origem · {{ origem }}</span>
+                    <span style="padding:2px 10px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--c67);background:var(--c107);border:1px solid var(--c49);white-space:nowrap">{{ origemBonus }}</span>
+                    <span style="flex:1;min-width:200px;font-size:13px;line-height:1.6;color:var(--c114);text-wrap:pretty">{{ origemDesc }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:12px;margin:28px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">Linha de evolução</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <div style="position:relative;display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;padding:18px;background:linear-gradient(180deg,var(--c44),var(--c116));border:1px solid var(--c117)">
+                <sc-for list="{{ linhaRanks }}" as="n" hint-placeholder-count="4">
+                  <div title="{{ n.dica }}" style="flex:1 1 110px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;padding:6px 4px;opacity:{{ n.op }}">
+                    <div style="position:relative;width:54px;height:54px">
+                      <div style="position:absolute;inset:0;transform:rotate(45deg);background:{{ n.bg }};border:2px solid {{ n.bd }};box-shadow:{{ n.gl }}"></div>
+                      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:17px;color:{{ n.fg }}">{{ n.rank }}</div>
+                    </div>
+                    <span style="font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--c16);text-align:center;text-wrap:pretty">{{ n.nome }}</span>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:12px;margin:28px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">Nível de poder</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:minmax(190px,210px) minmax(0,1fr);gap:20px;align-items:center;padding:20px 22px;background:linear-gradient(120deg,var(--c111),var(--c118));border:1px solid var(--c69);box-shadow:inset 0 0 40px var(--c119)">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600">Poder total</span>
+                  <b style="font-family:'Cinzel',serif;font-size:46px;line-height:1;color:var(--c53);text-shadow:0 0 22px var(--c120)">{{ poder }}</b>
+                  <span style="display:flex;align-items:center;gap:8px;width:100%">
+                    <span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--c46);font-weight:700;white-space:nowrap">Nv. {{ nivel }}</span>
+                    <span style="position:relative;flex:1;height:9px;background:var(--c121);border:1px solid var(--c102);overflow:hidden">
+                      <span style="position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--c122),var(--c8));transition:width .5s ease;width:{{ nivelPct }}"></span>
+                    </span>
+                  </span>
+                  <sc-if value="{{ nivelSubindo }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-size:10.5px;color:var(--c99);text-align:center;line-height:1.4">faltam <b style="color:var(--c53)">{{ nivelFalta }}</b> de poder para o nível {{ nivelProx }}</span>
+                  </sc-if>
+                  <sc-if value="{{ nivelNoTeto }}">
+                    <span style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c53);font-weight:700">Nível máximo alcançado</span>
+                  </sc-if>
+                  <button sc-camel-on-click="{{ rollPoder }}" aria-label="Rolar teste de Poder" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 16px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);color:var(--c67);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:box-shadow .2s" style-hover="box-shadow:0 0 20px var(--c108)">
+                    <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="width:14px;height:14px"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"></path></svg>
+                    Rolar 1d20 {{ poderMod }}
+                  </button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:9px">
+                  <sc-for list="{{ poderBreak }}" as="p" hint-placeholder-count="4">
+                    <div style="display:flex;align-items:center;gap:12px">
+                      <span style="width:112px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c94);font-weight:600">{{ p.label }}</span>
+                      <div style="flex:1;height:9px;background:var(--c123);border:1px solid var(--c117);overflow:hidden">
+                        <div style="height:100%;background:linear-gradient(90deg,var(--c9),var(--c8));transition:width .5s ease;width:{{ p.pct }}"></div>
+                      </div>
+                      <b style="width:56px;text-align:right;font-size:13px;color:var(--c16)">{{ p.val }}</b>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:12px;margin:28px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">Rolagens rápidas</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px">
+                <button sc-camel-on-click="{{ rollDesvio }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 10px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);color:var(--c67);transition:filter .2s,box-shadow .2s,transform .2s" style-hover="filter:brightness(1.06);box-shadow:0 0 22px var(--c124);transform:translateY(-2px)">
+                  <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="width:22px;height:22px"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"></path><path d="M8 1.5v6M2.5 4.5L8 7.5l5.5-3M8 14.5v-7" opacity=".5"></path></svg>
+                  <span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Desvio</span>
+                </button>
+                <button sc-camel-on-click="{{ rollD20 }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 10px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);color:var(--c67);transition:filter .2s,box-shadow .2s,transform .2s" style-hover="filter:brightness(1.06);box-shadow:0 0 22px var(--c124);transform:translateY(-2px)">
+                  <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="width:22px;height:22px"><circle cx="8" cy="8" r="6.5"></circle><path d="M8 4.5v3.5l2.5 1.5" stroke-linecap="round"></path></svg>
+                  <span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Teste d20</span>
+                </button>
+                <button sc-camel-on-click="{{ rollIniciativa }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 10px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);color:var(--c67);transition:filter .2s,box-shadow .2s,transform .2s" style-hover="filter:brightness(1.06);box-shadow:0 0 22px var(--c124);transform:translateY(-2px)">
+                  <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" style="width:22px;height:22px"><path d="M2 8h3l2-5 2 10 2-5h3"></path></svg>
+                  <span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Iniciativa</span>
+                </button>
+                <button sc-camel-on-click="{{ rollD100 }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 10px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);color:var(--c67);transition:filter .2s,box-shadow .2s,transform .2s" style-hover="filter:brightness(1.06);box-shadow:0 0 22px var(--c124);transform:translateY(-2px)">
+                  <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="width:22px;height:22px"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"></path><path d="M5.5 8.5h5" stroke-linecap="round"></path></svg>
+                  <span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Sorte d100</span>
+                </button>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:12px;margin:28px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">História</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <textarea data-fld="historia" sc-camel-on-change="{{ setHistoria }}" aria-label="História do personagem" placeholder="Que fardo ou vingança marcou este personagem?" style="width:100%;box-sizing:border-box;min-height:110px;resize:vertical;background:linear-gradient(180deg,var(--c125),var(--c126));border:1px solid var(--c127);border-left:3px solid var(--c3);padding:14px;font-size:14px;line-height:1.6;color:var(--c16);outline:none"></textarea>
+            </div>
+          </sc-if>
+

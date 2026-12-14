@@ -106,6 +106,16 @@ Para gerar no próprio PC (sem publicar): na pasta `app`, `npm install` e depois
 
 ## Histórico de versões
 
+### Novidades da 5.6.4 — Código-fonte organizado
+
+Mudança só por dentro: para quem joga, a ficha é a mesma.
+
+- Até a 5.6.3, a ficha era montada aplicando cerca de 230 substituições de texto, espalhadas em 20 arquivos de patch, sobre o modelo original. Agora o código-fonte é o próprio modelo, dividido em arquivos por tela, aba, janela e parte da lógica (`fonte/ficha/`). Na migração, a ficha gerada saiu idêntica byte a byte à da 5.6.3.
+- Os módulos foram para `fonte/modulos/`. Os dois que formam o modo online ganharam nomes claros: `mesa-cliente.js` e `mesa-interface.js`.
+- `fonte/LEIA-ME.md` explica onde fica cada coisa. `fonte/HISTORICO.md` guarda as notas das mudanças antigas.
+- `fonte/versao.py` troca a versão do app nos 5 lugares de uma vez.
+- `ferramentas/lint.py` confere o JavaScript com o ESLint. A varredura achou só código morto (3 funções e uns 15 valores nunca usados), que foi removido.
+
 ### Novidades da 5.6.3 — Investigação dos dados e do celular
 
 Um teste automático passou a criar, abrir, editar, renomear, trocar a arte, apagar e desfazer heróis em ordem aleatória, fechando e reabrindo o app no meio. Foram 80 rodadas, e cada resultado era conferido contra o que deveria existir. Isso achou e corrigiu:

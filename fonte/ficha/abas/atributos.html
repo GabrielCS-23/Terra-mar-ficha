@@ -1,0 +1,60 @@
+          <sc-if value="{{ isAtributos }}">
+            <div style="animation:tmPanelIn .4s ease both">
+              <div style="display:flex;align-items:center;gap:12px;margin:22px 0 16px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600">Os cinco pilares</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <sc-for list="{{ attrRows }}" as="a" hint-placeholder-count="5">
+                  <div style="display:grid;grid-template-columns:56px minmax(120px,1fr) minmax(112px,132px) minmax(104px,120px);gap:14px;align-items:center;padding:14px 18px;background:linear-gradient(100deg,var(--c40),var(--c128));border:1px solid var(--c129);border-left:3px solid var(--c3);transition:box-shadow .2s,transform .2s" style-hover="box-shadow:0 0 24px -6px var(--c130);transform:translateX(3px)">
+                    <div style="position:relative;width:52px;height:52px">
+                      <div style="position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--c91),var(--c131));border:1px solid var(--c76)"></div>
+                      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+                        <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="#2e8fbe" stroke-width="1.5" style="width:20px;height:20px"><path d="{{ a.d }}"></path></svg>
+                      </div>
+                    </div>
+                    <div style="min-width:0">
+                      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                        <span style="font-family:'Marcellus',serif;font-size:19px;color:var(--c47);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.nome }}</span>
+                        <sc-if value="{{ a.temEq }}">
+                          <span title="{{ a.eqTit }}" style="flex:0 0 auto;padding:1px 8px;font-size:10.5px;letter-spacing:.1em;font-weight:700;color:var(--c67);background:var(--c193);border:1px solid var(--c102);white-space:nowrap">{{ a.eqTxt }} EQ</span>
+                        </sc-if>
+                      </div>
+                      <div style="margin-top:7px;height:8px;background:var(--c123);border:1px solid var(--c117);overflow:hidden;position:relative">
+                        <div style="height:100%;background:linear-gradient(90deg,var(--c14),var(--c132));transition:width .45s ease;width:{{ a.pct }}"></div>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;justify-content:center">
+                      <button sc-camel-on-click="{{ a.dec }}" aria-label="Diminuir {{ a.nome }}" style="all:unset;cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--cw),var(--c133));border:1px solid var(--c76);color:var(--c63);font-size:17px;font-weight:600;transition:background .18s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">−</button>
+                      <input type="number" data-fld="{{ a.fld }}" sc-camel-on-change="{{ a.set }}" aria-label="Valor de {{ a.nome }}" style="width:74px;box-sizing:border-box;text-align:center;font-family:'Cinzel',serif;font-size:21px;color:var(--c47);background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:2px 4px;outline:none">
+                      <button sc-camel-on-click="{{ a.inc }}" aria-label="Aumentar {{ a.nome }}" style="all:unset;cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--cw),var(--c133));border:1px solid var(--c76);color:var(--c63);font-size:17px;font-weight:600;transition:background .18s" style-hover="background:linear-gradient(180deg,var(--c65),var(--c66))">+</button>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;justify-content:flex-end">
+                      <div style="display:flex;flex-direction:column;align-items:center;padding:4px 12px;background:linear-gradient(180deg,var(--c50),var(--c136));border:1px solid var(--c69)">
+                        <span style="font-size:10px;letter-spacing:.18em;color:var(--c46);font-weight:600">MOD</span>
+                        <b style="font-family:'Cinzel',serif;font-size:16px;color:var(--c53)">{{ a.mod }}</b>
+                      </div>
+                      <button sc-camel-on-click="{{ a.roll }}" aria-label="Rolar teste de {{ a.nome }}" title="Rolar teste" style="all:unset;cursor:pointer;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);color:var(--c67);transition:box-shadow .2s" style-hover="box-shadow:0 0 16px var(--c137)">
+                        <svg sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="width:16px;height:16px"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:linear-gradient(120deg,var(--c138),var(--c139));border:1px solid var(--c49)">
+                <span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--c46);font-weight:600">Pontos alocados</span>
+                <span style="font-family:'Cinzel',serif;font-size:20px;color:var(--c53)">{{ attrTotal }}</span>
+              </div>
+              <sc-if value="{{ temAttrEq }}">
+                <div style="margin-top:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;background:linear-gradient(120deg,var(--c138),var(--c139));border:1px solid var(--c49);border-left:3px solid var(--c3)">
+                  <span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--c46);font-weight:600;white-space:nowrap">Do equipamento</span>
+                  <span style="font-family:'Cinzel',serif;font-size:20px;color:var(--c53)">+{{ attrEqTotal }}</span>
+                  <span style="font-size:11.5px;color:var(--c94);white-space:nowrap">direto no modificador</span>
+                  <span style="flex:1;min-width:120px;font-size:12.5px;color:var(--c94);text-align:right;text-wrap:pretty">{{ attrEqTxt }}</span>
+                </div>
+              </sc-if>
+              <p style="margin:12px 0 0;font-size:13px;color:var(--c94);line-height:1.6">A cada 5 pontos, +1 no modificador. Vocês têm 20 pontos para distribuir no início da campanha.</p>
+            </div>
+          </sc-if>
+

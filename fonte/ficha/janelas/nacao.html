@@ -1,0 +1,65 @@
+  <sc-if value="{{ nacaoAberta }}">
+    <div sc-camel-on-click="{{ fecharNacao }}" style="position:absolute;inset:0;z-index:74;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,{{ dkA }},{{ dkB }});backdrop-filter:blur(8px);animation:tmPanelIn .26s ease both;cursor:pointer">
+      <div class="gb-janela" style="position:relative;width:900px;max-height:82vh;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--c316),var(--c317));border:1px solid var(--c145);box-shadow:0 30px 70px -22px var(--c312);cursor:default;overflow:hidden">
+        <div style="position:absolute;left:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));z-index:3"></div>
+        <div style="position:absolute;right:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));z-index:3"></div>
+        <div style="position:absolute;left:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));z-index:3"></div>
+        <div style="position:absolute;right:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));z-index:3"></div>
+
+        <div style="position:relative;height:206px;flex:0 0 auto;overflow:hidden">
+          <div style="position:absolute;inset:0;background-size:cover;background-position:center;background-image:{{ nac.bg }};filter:{{ fotoFilter }}"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,var(--c318) 0%,var(--c319) 58%,var(--c320) 100%)"></div>
+          <button sc-camel-on-click="{{ fecharNacao }}" aria-label="Fechar" style="all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:14px;top:14px;z-index:4;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c198),var(--c216));border:1px solid var(--c3);color:var(--c67);font-size:17px;font-weight:700;transition:box-shadow .2s" style-hover="box-shadow:0 0 18px var(--c314)">×</button>
+          <div style="position:absolute;left:34px;right:34px;bottom:16px;display:flex;align-items:flex-end;gap:16px">
+            <div style="position:relative;width:52px;height:52px;flex:0 0 auto">
+              <div style="position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--c91),var(--c92));border:2px solid var(--c3);box-shadow:0 0 20px var(--c124)"></div>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:20px;color:var(--c53)">❖</div>
+            </div>
+            <div style="flex:1;min-width:0">
+              <p style="margin:0;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--c11);font-weight:700;text-shadow:0 1px 8px var(--c321)">Nações dos cinco mares</p>
+              <h3 style="margin:2px 0 0;font-family:'Cinzel',serif;font-size:34px;font-weight:600;letter-spacing:.06em;color:var(--c47);line-height:1.1;text-wrap:pretty">{{ nac.nome }}</h3>
+              <p style="margin:3px 0 0;font-family:'Marcellus',serif;font-size:15px;color:var(--c46)">{{ nac.lema }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1;min-height:0;overflow-y:auto;padding:6px 34px 30px">
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 14px;margin-bottom:16px;background:linear-gradient(120deg,var(--c111),var(--c118));border:1px solid var(--c49);border-left:3px solid var(--c3)">
+            <span style="font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--c46);font-weight:700;white-space:nowrap">Governo</span>
+            <span style="font-size:14px;color:var(--c16);font-weight:600">{{ nac.governo }}</span>
+          </div>
+
+          <p style="margin:0 0 12px;font-size:14.5px;line-height:1.75;color:var(--c114);text-wrap:pretty">{{ nac.resumo }}</p>
+          <p style="margin:0 0 20px;font-size:13.5px;line-height:1.78;color:var(--c94);text-wrap:pretty">{{ nac.detalhe }}</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(324px,1fr));gap:16px">
+            <div style="display:flex;flex-direction:column;gap:9px;padding:15px 17px;background:linear-gradient(150deg,var(--c138),var(--c112));border:1px solid var(--c49)">
+              <div style="display:flex;align-items:center;gap:9px">
+                <span style="width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));flex:0 0 auto"></span>
+                <span style="font-family:'Cinzel',serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--c46);font-weight:600">Vantagens de registro</span>
+              </div>
+              <sc-for list="{{ nac.vantagens }}" as="v" hint-placeholder-count="3">
+                <div style="display:flex;align-items:flex-start;gap:9px">
+                  <svg sc-camel-view-box="0 0 14 14" fill="none" stroke="#8a6a1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex:0 0 auto;margin-top:3px"><path d="M2.5 7.5l3 3 6-7"></path></svg>
+                  <span style="font-size:13px;line-height:1.55;color:var(--c114);text-wrap:pretty">{{ v.txt }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;padding:15px 17px;background:linear-gradient(150deg,var(--c233),var(--c234));border:1px solid var(--c235)">
+              <div style="display:flex;align-items:center;gap:9px">
+                <span style="width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c132),var(--c14));flex:0 0 auto"></span>
+                <span style="font-family:'Cinzel',serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--c64);font-weight:600">Diplomacia</span>
+              </div>
+              <sc-for list="{{ nac.relacoes }}" as="r" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span style="flex:1;min-width:0;font-size:13px;color:var(--c114)">{{ r.alvo }}</span>
+                  <span style="padding:2px 11px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{ r.cor }};border:1px solid {{ r.cor }};white-space:nowrap">{{ r.st }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+

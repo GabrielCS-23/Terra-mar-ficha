@@ -210,7 +210,7 @@ ipcMain.handle("app:urlPlayer", () => iniciarPlayer());
 // o quadro do player recusa (erro 101/150/153). Nesses casos o app toca o vídeo na página do
 // próprio YouTube, numa janela escondida (dá para mostrá-la em "Mostrar vídeo"). O bloqueador
 // (adblock.js) corta os pedidos de anúncio e pula o que escapar, lá e no player da ficha.
-let ytWin = null, ytId = null, ytTimer = null, ytAlvo = null, ytFimEnviado = false, ytInicio = 0, ytSemVideo = 0, ytSaindo = false;
+let ytWin = null, ytId = null, ytTimer = null, ytAlvo = null, ytFimEnviado = false, ytSemVideo = 0, ytSaindo = false;
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 function ytEnviar(o) { try { if (ytAlvo && !ytAlvo.isDestroyed()) ytAlvo.send("yt:evento", o); } catch (e) {} }
 function ytFechar() {
@@ -255,7 +255,7 @@ function ytQualidade() {
   ytJs(`(function(){var mp=document.getElementById("movie_player");try{if(mp&&mp.setPlaybackQualityRange)mp.setPlaybackQualityRange(${JSON.stringify(q)},${JSON.stringify(q)});if(mp&&mp.setPlaybackQuality)mp.setPlaybackQuality(${JSON.stringify(q)});}catch(e){}})()`);
 }
 function ytNovaFaixa(id) {
-  ytId = id; ytFimEnviado = false; ytInicio = Date.now(); ytSemVideo = 0; ytVolAplicado = false; ytTitEnviado = "";
+  ytId = id; ytFimEnviado = false; ytSemVideo = 0; ytVolAplicado = false; ytTitEnviado = "";
 }
 function ytAbrir(id, vol) {
   clearTimeout(ytOcioso); ytOcioso = null;

@@ -1,0 +1,237 @@
+          <sc-if value="{{ isInventario }}">
+            <div style="animation:tmPanelIn .4s ease both">
+              <div style="display:flex;align-items:center;gap:12px;margin:22px 0 16px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600">Equipamento</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(244px,1fr));gap:14px">
+                <sc-for list="{{ equipSlots }}" as="e" hint-placeholder-count="8">
+                  <div class="tm-card" style="position:relative;z-index:{{ e.camadaCartao }};display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 14px 12px;background:linear-gradient(180deg,var(--c196),var(--c197));border:1px solid var(--c117);border-top:2px solid {{ e.rarCor }};transition:box-shadow .22s,transform .22s;opacity:{{ e.op }}" style-hover="box-shadow:0 0 26px -6px var(--c137);transform:translateY(-3px)">
+                    <div style="position:relative;width:76px;height:76px">
+                      <div style="position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--c198),var(--c199));border:1px solid var(--c3);box-shadow:inset 0 0 18px var(--c106)"></div>
+                      <sc-if value="{{ e.temFoto }}">
+                        <div style="position:absolute;inset:-2px;overflow:hidden;border:2px solid var(--c3);box-shadow:0 0 14px var(--c4),inset 0 0 10px var(--c200)">
+                          <div style="position:absolute;inset:0;overflow:hidden">{{ e.fotoEl }}</div>
+                        </div>
+                        <button sc-camel-on-click="{{ e.limparFoto }}" aria-label="Remover foto do equipamento" title="Remover foto" style="all:unset;cursor:pointer;position:absolute;right:-6px;top:-6px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c177),var(--c178));border:1px solid var(--c179);color:var(--c170);font-size:12px;font-weight:700;z-index:2">×</button>
+                      </sc-if>
+                      <sc-if value="{{ e.semFoto }}" hint-placeholder-val="{{ true }}">
+                        <div style="position:absolute;inset:9px;transform:rotate(45deg);border:1px solid var(--c115)"></div>
+                        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+                          <svg sc-camel-view-box="0 0 26 26" style="width:30px;height:30px"><path d="{{ e.d }}" fill="url(#pgGR)"></path></svg>
+                        </div>
+                      </sc-if>
+                    </div>
+                    <span style="display:flex;align-items:center;gap:6px;width:100%">
+                      <button sc-camel-on-click="{{ e.escolherFoto }}" aria-label="Escolher foto do equipamento" style="all:unset;cursor:pointer;padding:3px 8px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c69);color:var(--c67);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c108)">Foto</button>
+                      <sc-if value="{{ e.temFoto }}"><button sc-camel-on-click="{{ e.ajustar }}" aria-label="Ajustar imagem" title="Ajustar enquadramento, zoom e rotação" style="all:unset;box-sizing:border-box;cursor:pointer;padding:3px 8px;background:linear-gradient(180deg,var(--c174),var(--c180));border:1px solid var(--c166);color:var(--c64);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c147)">Ajustar</button></sc-if>
+                    </span>
+                    <span style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c46);font-weight:700">{{ e.titulo }}</span>
+                    <textarea data-fld="{{ e.fldNome }}" sc-camel-on-change="{{ e.setNome }}" sc-camel-on-input="{{ e.crescer }}" rows="1" aria-label="Nome do equipamento em {{ e.titulo }}" placeholder="vazio" style="width:100%;box-sizing:border-box;resize:none;overflow:hidden;background:transparent;border:none;border-bottom:1px solid var(--c115);font-size:12.5px;color:var(--c16);text-align:center;line-height:1.42;padding:0 0 3px;outline:none;overflow-wrap:anywhere"></textarea>
+                    <textarea data-fld="{{ e.fldDesc }}" sc-camel-on-change="{{ e.setDesc }}" sc-camel-on-input="{{ e.crescer }}" rows="3" aria-label="Descrição e efeitos do equipamento em {{ e.titulo }}" placeholder="Efeitos, encantos, observações…" style="width:100%;box-sizing:border-box;min-height:54px;resize:none;overflow:hidden;background:linear-gradient(180deg,var(--c201),var(--c194));border:1px solid var(--c117);border-left:3px solid var(--c3);padding:6px 8px;font-size:11.5px;line-height:1.55;color:var(--c195);outline:none;overflow-wrap:anywhere"></textarea>
+                    <div data-dropdown="{{ e.drop.id }}" style="position:relative;width:100%;z-index:{{ e.drop.camada }}">
+                      <button sc-camel-on-click="{{ e.drop.alternar }}" aria-label="Raridade do equipamento" title="{{ e.drop.desc }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;background:linear-gradient(180deg,var(--cw),var(--c100));border:1px solid {{ e.drop.borda }};border-left:3px solid var(--c3);padding:4px 8px;box-shadow:{{ e.drop.brilho }};transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 14px var(--c192)">
+                        <span style="font-family:'Cinzel',serif;font-size:11px;color:{{ e.drop.cor }}">{{ e.drop.glifo }}</span>
+                        <span style="flex:1;min-width:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{ e.drop.cor }};text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.drop.valor }}</span>
+                        <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ e.drop.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                      </button>
+                      <sc-if value="{{ e.drop.aberto }}">
+                        <div style="position:absolute;left:0;right:0;z-index:40;top:{{ e.drop.dTop }};bottom:{{ e.drop.dBottom }};margin:{{ e.drop.dMargin }};background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105)">
+                          <sc-for list="{{ e.drop.opcoes }}" as="o" hint-placeholder-count="5">
+                            <button sc-camel-on-click="{{ o.escolher }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:7px 10px;border-bottom:1px solid var(--c106);background:{{ o.fundo }};transition:background .16s" style-hover="background:var(--c107)">
+                              <span style="display:flex;align-items:center;gap:7px">
+                                <span style="font-family:'Cinzel',serif;font-size:11px;color:{{ o.cor }}">{{ o.glifo }}</span>
+                                <span style="flex:1;min-width:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:{{ o.cor }};text-align:left">{{ o.nome }}</span>
+                                <span style="font-size:9px;letter-spacing:.06em;font-weight:700;color:var(--c46);white-space:nowrap">{{ o.tag }}</span>
+                              </span>
+                              <span style="display:block;margin-top:3px;font-size:10.5px;line-height:1.42;color:var(--c99);text-align:left;text-wrap:pretty">{{ o.desc }}</span>
+                            </button>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </div>
+                    <span style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;width:100%">
+                      <label style="display:flex;flex-direction:column;gap:3px;min-width:0"><span title="Dano que a peça soma ao ataque" style="font-size:9.5px;letter-spacing:.12em;color:var(--c99);font-weight:700;cursor:help;text-align:center">DANO</span><input type="number" data-fld="{{ e.fldDano }}" sc-camel-on-change="{{ e.setDano }}" aria-label="Dano do equipamento" style="width:100%;box-sizing:border-box;min-width:0;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:5px 4px;font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:var(--c16);outline:none;text-align:center"></label>
+                      <label style="display:flex;flex-direction:column;gap:3px;min-width:0"><span title="Pontos de armadura que a peça concede — soma no total de PA" style="font-size:9.5px;letter-spacing:.12em;color:var(--c99);font-weight:700;cursor:help;text-align:center">PA</span><input type="number" data-fld="{{ e.fldPa }}" sc-camel-on-change="{{ e.setPa }}" aria-label="PA do equipamento" style="width:100%;box-sizing:border-box;min-width:0;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:5px 4px;font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:var(--c16);outline:none;text-align:center"></label>
+                      <label style="display:flex;flex-direction:column;gap:3px;min-width:0"><span title="Espaços extras de mochila que a peça concede" style="font-size:9.5px;letter-spacing:.12em;color:var(--c99);font-weight:700;cursor:help;text-align:center">SLOT</span><input type="number" data-fld="{{ e.fldSlots }}" sc-camel-on-change="{{ e.setSlots }}" aria-label="Slots que o equipamento concede" style="width:100%;box-sizing:border-box;min-width:0;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:5px 4px;font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:var(--c16);outline:none;text-align:center"></label>
+                    </span>
+                    <sc-if value="{{ e.alertaDano }}">
+                      <span title="Escolha um tipo de dano para que este valor entre na aba Combate" style="display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;padding:3px 8px;background:var(--c202);border:1px solid var(--c203);font-size:9.5px;line-height:1.35;letter-spacing:.04em;font-weight:700;color:var(--c170);text-wrap:pretty">
+                        <span aria-hidden="true">⚠</span> Defina o tipo para o dano contar no Combate
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{ e.ehArmadura }}">
+                      <div data-dropdown="{{ e.dropArm.id }}" style="position:relative;width:100%;z-index:{{ e.dropArm.camada }}">
+                        <button sc-camel-on-click="{{ e.dropArm.alternar }}" aria-label="Classe da armadura" title="{{ e.dropArm.desc }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid {{ e.dropArm.borda }};border-left:3px solid var(--c3);padding:4px 8px;box-shadow:{{ e.dropArm.brilho }};transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 14px var(--c192)">
+                          <span style="font-size:11px;color:{{ e.dropArm.cor }}">{{ e.dropArm.glifo }}</span>
+                          <span style="flex:1;min-width:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:{{ e.dropArm.cor }};text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.dropArm.valor }}</span>
+                          <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ e.dropArm.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                        </button>
+                        <sc-if value="{{ e.dropArm.aberto }}">
+                          <div style="position:absolute;left:0;right:0;z-index:40;top:{{ e.dropArm.dTop }};bottom:{{ e.dropArm.dBottom }};margin:{{ e.dropArm.dMargin }};background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105)">
+                            <sc-for list="{{ e.dropArm.opcoes }}" as="o" hint-placeholder-count="5">
+                              <button sc-camel-on-click="{{ o.escolher }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:7px 10px;border-bottom:1px solid var(--c106);background:{{ o.fundo }};transition:background .16s" style-hover="background:var(--c107)">
+                                <span style="display:flex;align-items:center;gap:7px">
+                                  <span style="font-size:11px;color:{{ o.cor }}">{{ o.glifo }}</span>
+                                  <span style="flex:1;min-width:0;font-size:11px;letter-spacing:.08em;font-weight:700;color:{{ o.cor }};text-align:left">{{ o.nome }}</span>
+                                  <span style="font-size:9px;font-weight:700;color:var(--c46);white-space:nowrap">{{ o.tag }}</span>
+                                </span>
+                                <span style="display:block;margin-top:3px;font-size:10.5px;line-height:1.42;color:var(--c99);text-align:left;text-wrap:pretty">{{ o.desc }}</span>
+                              </button>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-if>
+                    <div data-dropdown="{{ e.dropDano.id }}" style="position:relative;width:100%;z-index:{{ e.dropDano.camada }}">
+                      <button sc-camel-on-click="{{ e.dropDano.alternar }}" aria-label="Tipo de dano do equipamento" title="{{ e.dropDano.desc }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;background:linear-gradient(180deg,var(--cw),var(--c191));border:1px solid {{ e.dropDano.borda }};border-left:3px solid var(--c3);padding:4px 8px;box-shadow:{{ e.dropDano.brilho }};transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 14px var(--c192)">
+                        <span style="font-size:11px;color:{{ e.dropDano.cor }}">{{ e.dropDano.glifo }}</span>
+                        <span style="flex:1;min-width:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:{{ e.dropDano.cor }};text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.dropDano.valor }}</span>
+                        <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ e.dropDano.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                      </button>
+                      <sc-if value="{{ e.dropDano.aberto }}">
+                        <div style="position:absolute;left:0;right:0;z-index:40;top:{{ e.dropDano.dTop }};bottom:{{ e.dropDano.dBottom }};margin:{{ e.dropDano.dMargin }};background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105)">
+                          <sc-for list="{{ e.dropDano.opcoes }}" as="o" hint-placeholder-count="5">
+                            <button sc-camel-on-click="{{ o.escolher }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:7px 10px;border-bottom:1px solid var(--c106);background:{{ o.fundo }};transition:background .16s" style-hover="background:var(--c107)">
+                              <span style="display:flex;align-items:center;gap:7px">
+                                <span style="font-size:11px;color:{{ o.cor }}">{{ o.glifo }}</span>
+                                <span style="flex:1;min-width:0;font-size:11px;letter-spacing:.08em;font-weight:700;color:{{ o.cor }};text-align:left">{{ o.nome }}</span>
+                                <span style="font-size:9px;font-weight:700;color:var(--c46);white-space:nowrap">{{ o.tag }}</span>
+                              </span>
+                              <span style="display:block;margin-top:3px;font-size:10.5px;line-height:1.42;color:var(--c99);text-align:left;text-wrap:pretty">{{ o.desc }}</span>
+                            </button>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </div>
+                    <span style="display:flex;align-items:center;gap:5px;width:100%">
+                      <div data-dropdown="{{ e.dropSt.id }}" style="position:relative;flex:1;min-width:0;z-index:{{ e.dropSt.camada }}">
+                        <button sc-camel-on-click="{{ e.dropSt.alternar }}" aria-label="Status concedido pelo equipamento" title="{{ e.dropSt.desc }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:5px;width:100%;background:linear-gradient(180deg,var(--cw),var(--c65));border:1px solid {{ e.dropSt.borda }};border-left:3px solid var(--c3);padding:3px 7px;box-shadow:{{ e.dropSt.brilho }};transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 14px var(--c192)">
+                          <span style="font-size:10px;color:{{ e.dropSt.cor }}">{{ e.dropSt.glifo }}</span>
+                          <span style="flex:1;min-width:0;font-size:10.5px;letter-spacing:.06em;font-weight:700;color:{{ e.dropSt.cor }};text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.dropSt.valor }}</span>
+                          <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ e.dropSt.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                        </button>
+                        <sc-if value="{{ e.dropSt.aberto }}">
+                          <div style="position:absolute;left:0;right:0;z-index:40;top:{{ e.dropSt.dTop }};bottom:{{ e.dropSt.dBottom }};margin:{{ e.dropSt.dMargin }};max-height:250px;overflow-y:auto;background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105)">
+                            <sc-for list="{{ e.dropSt.opcoes }}" as="o" hint-placeholder-count="9">
+                              <button sc-camel-on-click="{{ o.escolher }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:7px 10px;border-bottom:1px solid var(--c106);background:{{ o.fundo }};transition:background .16s" style-hover="background:var(--c107)">
+                                <span style="display:flex;align-items:center;gap:7px">
+                                  <span style="font-size:11px;color:{{ o.cor }}">{{ o.glifo }}</span>
+                                  <span style="flex:1;min-width:0;font-size:11px;letter-spacing:.08em;font-weight:700;color:{{ o.cor }};text-align:left">{{ o.nome }}</span>
+                                  <span style="font-size:9px;font-weight:700;color:var(--c46);white-space:nowrap">{{ o.tag }}</span>
+                                </span>
+                                <span style="display:block;margin-top:3px;font-size:10.5px;line-height:1.42;color:var(--c99);text-align:left;text-wrap:pretty">{{ o.desc }}</span>
+                              </button>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                      <input type="number" data-fld="{{ e.fldStB }}" sc-camel-on-change="{{ e.setStB }}" aria-label="Bônus de status concedido" style="width:44px;background:linear-gradient(180deg,var(--cw),var(--c65));border:1px solid var(--c49);padding:3px 4px;font-size:11.5px;font-weight:600;color:var(--c67);outline:none;text-align:center">
+                    </span>
+                    <span style="display:flex;align-items:center;gap:5px;width:100%">
+                      <div data-dropdown="{{ e.dropAt.id }}" style="position:relative;flex:1;min-width:0;z-index:{{ e.dropAt.camada }}">
+                        <button sc-camel-on-click="{{ e.dropAt.alternar }}" aria-label="Atributo reforçado pelo equipamento" title="{{ e.dropAt.desc }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:5px;width:100%;background:linear-gradient(180deg,var(--cw),var(--c65));border:1px solid {{ e.dropAt.borda }};border-left:3px solid var(--c3);padding:3px 7px;box-shadow:{{ e.dropAt.brilho }};transition:border-color .2s,box-shadow .2s" style-hover="border-color:var(--c3);box-shadow:0 0 14px var(--c192)">
+                          <span style="font-size:10px;color:{{ e.dropAt.cor }}">{{ e.dropAt.glifo }}</span>
+                          <span style="flex:1;min-width:0;font-size:10.5px;letter-spacing:.06em;font-weight:700;color:{{ e.dropAt.cor }};text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.dropAt.valor }}</span>
+                          <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="#8a6a33" stroke-width="1.6" stroke-linecap="round" style="width:9px;height:9px;flex:0 0 auto;transition:transform .22s;transform:{{ e.dropAt.girar }}"><path d="M2 4.5L6 8.5 10 4.5"></path></svg>
+                        </button>
+                        <sc-if value="{{ e.dropAt.aberto }}">
+                          <div style="position:absolute;left:0;right:0;z-index:40;top:{{ e.dropAt.dTop }};bottom:{{ e.dropAt.dBottom }};margin:{{ e.dropAt.dMargin }};max-height:250px;overflow-y:auto;background:linear-gradient(180deg,var(--c103),var(--c104));border:1px solid var(--c3);box-shadow:0 22px 48px -14px var(--c105)">
+                            <sc-for list="{{ e.dropAt.opcoes }}" as="o" hint-placeholder-count="6">
+                              <button sc-camel-on-click="{{ o.escolher }}" style="all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:7px 10px;border-bottom:1px solid var(--c106);background:{{ o.fundo }};transition:background .16s" style-hover="background:var(--c107)">
+                                <span style="display:flex;align-items:center;gap:7px">
+                                  <span style="font-size:11px;color:{{ o.cor }}">{{ o.glifo }}</span>
+                                  <span style="flex:1;min-width:0;font-size:11px;letter-spacing:.08em;font-weight:700;color:{{ o.cor }};text-align:left">{{ o.nome }}</span>
+                                  <span style="font-size:9px;font-weight:700;color:var(--c46);white-space:nowrap">{{ o.tag }}</span>
+                                </span>
+                                <span style="display:block;margin-top:3px;font-size:10.5px;line-height:1.42;color:var(--c99);text-align:left;text-wrap:pretty">{{ o.desc }}</span>
+                              </button>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                      <input type="number" data-fld="{{ e.fldAtB }}" sc-camel-on-change="{{ e.setAtB }}" aria-label="Valor somado ao atributo" style="width:44px;background:linear-gradient(180deg,var(--cw),var(--c65));border:1px solid var(--c49);padding:3px 4px;font-size:11.5px;font-weight:600;color:var(--c67);outline:none;text-align:center">
+                    </span>
+                    <span style="margin-top:1px;padding:2px 9px;font-family:'Cinzel',serif;font-size:11px;color:var(--c67);background:var(--c193);border:1px solid var(--c102)">{{ e.pontos }}</span>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:12px;margin:26px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600">Carga</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:11px;padding:14px 20px;background:linear-gradient(120deg,var(--c138),var(--c139));border:1px solid {{ capBorda }}">
+                <div style="display:flex;align-items:center;gap:18px">
+                  <div style="display:flex;flex-direction:column;align-items:center"><span style="font-size:10.5px;letter-spacing:.18em;color:var(--c99);font-weight:600">USADOS</span><b style="font-family:'Cinzel',serif;font-size:20px;color:{{ capCor }}">{{ capUsados }}</b></div>
+                  <div style="flex:1;display:flex;gap:5px">
+                    <sc-for list="{{ capSegs }}" as="c" hint-placeholder-count="6">
+                      <div style="flex:1;height:18px;transition:background .3s;background:{{ c.bg }};border:1px solid {{ c.bd }}"></div>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:center"><span style="font-size:10.5px;letter-spacing:.18em;color:var(--c99);font-weight:600">TOTAL</span><b style="font-family:'Cinzel',serif;font-size:20px;color:var(--c53)">{{ capTotal }}</b></div>
+                  <div style="display:flex;flex-direction:column;align-items:center"><span style="font-size:10.5px;letter-spacing:.18em;color:var(--c99);font-weight:600">{{ capLabel }}</span><b style="font-family:'Cinzel',serif;font-size:20px;color:{{ capCor }}">{{ capLivres }}</b></div>
+                </div>
+                <p style="margin:0;font-size:11.5px;line-height:1.5;color:{{ capCor }}">{{ capNota }}</p>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:12px;margin:26px 0 14px">
+                <div style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));box-shadow:0 0 8px var(--c49)"></div>
+                <span style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--c46);font-weight:600">Itens</span>
+                <div style="flex:1;height:1px;background:linear-gradient(90deg,var(--c97),var(--c98))"></div>
+                <button sc-camel-on-click="{{ addItem }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);color:var(--c67);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:box-shadow .2s" style-hover="box-shadow:0 0 18px var(--c137)">
+                  <svg sc-camel-view-box="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="width:11px;height:11px"><path d="M6 1.5v9M1.5 6h9"></path></svg>
+                  Novo item
+                </button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <sc-if value="{{ semItens }}">
+                  <div style="display:flex;align-items:center;gap:12px;padding:18px 20px;background:repeating-linear-gradient(135deg,var(--c172) 0 10px,var(--c173) 10px 20px);border:1px dashed var(--c49)">
+                    <span style="width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c11),var(--c3));flex:0 0 auto"></span>
+                    <span style="font-size:13px;color:var(--c94);letter-spacing:.02em">A mochila está vazia — use “Novo item” para registrar o equipamento inicial.</span>
+                  </div>
+                </sc-if>
+                <sc-for list="{{ itemRows }}" as="i" hint-placeholder-count="5">
+                  <div style="display:grid;grid-template-columns:52px minmax(140px,1fr) minmax(64px,76px) minmax(64px,74px) minmax(56px,66px) minmax(48px,58px) 30px 30px;gap:10px;align-items:center;padding:11px 16px;background:linear-gradient(100deg,var(--c40),var(--c204));border:1px solid var(--c144);transition:box-shadow .2s" style-hover="box-shadow:0 0 22px -8px var(--c147)">
+                    <div style="position:relative;width:46px;height:46px">
+                      <sc-if value="{{ i.temFoto }}">
+                        <div style="position:absolute;inset:0;overflow:hidden;border:2px solid var(--c3);box-shadow:0 0 12px var(--c4)">
+                          <div style="position:absolute;inset:0;overflow:hidden">{{ i.fotoEl }}</div>
+                        </div>
+                        <button sc-camel-on-click="{{ i.limparFoto }}" aria-label="Remover foto do item" title="Remover foto" style="all:unset;cursor:pointer;position:absolute;right:-7px;top:-7px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c177),var(--c178));border:1px solid var(--c179);color:var(--c170);font-size:11px;font-weight:700;z-index:2">×</button>
+                      </sc-if>
+                      <sc-if value="{{ i.semFoto }}" hint-placeholder-val="{{ true }}">
+                        <div style="position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--c91),var(--c131));border:1px solid var(--c49)"></div>
+                        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:15px;color:var(--c71)">{{ i.ini }}</div>
+                        <button sc-camel-on-click="{{ i.escolherFoto }}" aria-label="Escolher foto do item" title="Adicionar foto" style="all:unset;cursor:pointer;position:absolute;right:-7px;bottom:-7px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c91),var(--c92));border:1px solid var(--c3);color:var(--c67);font-size:11px;font-weight:700;z-index:2">+</button>
+                      </sc-if>
+                    </div>
+                    <div style="min-width:0;display:flex;flex-direction:column;gap:3px">
+                      <input type="text" data-fld="{{ i.fldNome }}" sc-camel-on-change="{{ i.setNome }}" aria-label="Nome do item" placeholder="Nome do item" style="width:100%;box-sizing:border-box;background:transparent;border:none;border-bottom:1px solid var(--c115);font-size:14.5px;font-weight:600;color:var(--c47);padding:0 0 2px;outline:none">
+                      <input type="text" data-fld="{{ i.fldDesc }}" sc-camel-on-change="{{ i.setDesc }}" aria-label="Descrição do item" placeholder="Descrição" style="width:100%;background:transparent;border:none;font-size:13px;color:var(--c94);padding:0;outline:none">
+                    </div>
+                    <sc-raw-select data-fld="{{ i.fldPeso }}" sc-camel-on-change="{{ i.setPeso }}" aria-label="Tamanho do item" style="appearance:none;box-sizing:border-box;justify-self:center;width:100%;padding:4px 8px;font-size:11px;font-weight:700;letter-spacing:.1em;background:linear-gradient(180deg,var(--cw),var(--c134));background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238a6a33' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2 4.5L6 8.5 10 4.5'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 8px center;background-size:11px;padding-right:26px;border:1px solid {{ i.cor }};border-left:3px solid var(--c3);color:{{ i.cor }};outline:none;cursor:pointer;transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c192)">
+                      <sc-for list="{{ pesos }}" as="p" hint-placeholder-count="6"><option value="{{ p }}">{{ p }}</option></sc-for>
+                    </sc-raw-select>
+                    <label style="display:flex;align-items:center;gap:5px;justify-self:center">
+                      <span style="font-size:10.5px;letter-spacing:.1em;color:var(--c99);font-weight:600">CD</span>
+                      <input type="number" data-fld="{{ i.fldCd }}" sc-camel-on-change="{{ i.setCd }}" aria-label="CD do item" style="width:44px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:3px 5px;font-size:12.5px;color:var(--c16);outline:none;text-align:center">
+                    </label>
+                    <label style="display:flex;align-items:center;gap:5px;justify-self:center">
+                      <span style="font-size:10.5px;letter-spacing:.1em;color:var(--c99);font-weight:600">×</span>
+                      <input type="number" data-fld="{{ i.fldQtd }}" sc-camel-on-change="{{ i.setQtd }}" aria-label="Quantidade do item" style="width:44px;background:linear-gradient(180deg,var(--cw),var(--c134));border:1px solid var(--c135);border-left:3px solid var(--c3);padding:3px 5px;font-size:12.5px;color:var(--c16);outline:none;text-align:center">
+                    </label>
+                    <span style="justify-self:center;display:flex;flex-direction:column;align-items:center;gap:2px">
+                      <span style="font-size:12.5px;color:var(--c16);font-weight:600;white-space:nowrap">{{ i.slots }} slot</span>
+                      <sc-if value="{{ i.temFoto }}"><button sc-camel-on-click="{{ i.ajustar }}" aria-label="Ajustar imagem" title="Ajustar enquadramento, zoom e rotação" style="all:unset;box-sizing:border-box;cursor:pointer;padding:3px 8px;background:linear-gradient(180deg,var(--c174),var(--c180));border:1px solid var(--c166);color:var(--c64);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c147)">Ajustar</button></sc-if>
+                    </span>
+                    <button sc-camel-on-click="{{ i.duplicar }}" aria-label="Duplicar item" title="Duplicar item" style="all:unset;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--cw),var(--c133));border:1px solid var(--c146);color:var(--c63);transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c147)"><svg sc-camel-view-box="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" style="width:12px;height:12px"><path d="M4.5 4.5h7v7h-7z"></path><path d="M9.5 4.5V2.5h-7v7h2"></path></svg></button>
+                    <button sc-camel-on-click="{{ i.remover }}" aria-label="Remover item" title="Remover item" style="all:unset;cursor:pointer;justify-self:center;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--c184),var(--c185));border:1px solid var(--c171);color:var(--c170);font-size:15px;font-weight:700;transition:box-shadow .2s" style-hover="box-shadow:0 0 14px var(--c186)">×</button>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+

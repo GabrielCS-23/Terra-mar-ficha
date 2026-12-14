@@ -1,0 +1,79 @@
+  <div style="position:relative;z-index:5;flex:1;display:grid;grid-template-columns:258px minmax(0,1fr) 480px;gap:0;min-height:0">
+
+    <div class="gb-navcol" style="position:relative;padding:22px 0 22px 26px">
+      <div class="gb-feixe" style="position:absolute;box-sizing:border-box;left:26px;right:0;top:22px;height:46px;transform:translateY({{ navY }}px);transition:transform .34s cubic-bezier(.34,1.28,.5,1);background:linear-gradient(90deg,var(--c73) 0%,var(--c74) 62%,var(--c75) 100%);border:1px solid var(--c76);border-left:3px solid var(--c3);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);box-shadow:0 0 22px var(--c77),inset 0 1px 0 var(--c40)">
+        <div style="position:absolute;inset:0;overflow:hidden"><div style="position:absolute;top:0;bottom:0;width:40px;background:linear-gradient(90deg,transparent,var(--c32),transparent);animation:tmSheen 3.6s ease-in-out infinite"></div></div>
+      </div>
+      <div style="position:relative;display:flex;flex-direction:column;gap:8px">
+        <button class="gb-nav" data-on="{{ navOn.identidade }}" sc-camel-on-click="{{ pick.identidade }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .02s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto;filter:drop-shadow(0 1px 1px var(--c32))"><circle cx="13" cy="9" r="4.6" fill="url(#pgBL)"></circle><path d="M4.5 22c1.2-5 4.6-7.2 8.5-7.2s7.3 2.2 8.5 7.2z" fill="url(#pgBL)"></path><path d="M9.5 6.8q3.5-2.6 7 0" stroke="#fff" stroke-width="1" opacity=".65" fill="none"></path></svg>
+          Identidade
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.atributos }}" sc-camel-on-click="{{ pick.atributos }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .06s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><path d="M4 21 L4 12 8 12 8 21z M11 21 11 4.5 15 4.5 15 21z M18 21 18 9 22 9 22 21z" fill="url(#pgBL)"></path><path d="M4 12 L8 12 M11 4.5 15 4.5" stroke="#fff" stroke-width="1" opacity=".6"></path></svg>
+          Atributos
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.status }}" sc-camel-on-click="{{ pick.status }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .1s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><path d="M13 21.5S3.5 15.5 3.5 8.8A5.2 5.2 0 0113 5a5.2 5.2 0 019.5 3.8C22.5 15.5 13 21.5 13 21.5z" fill="url(#pgBL)"></path><path d="M7 8.5q2-2.8 5-1.4" stroke="#fff" stroke-width="1.1" opacity=".7" fill="none"></path></svg>
+          Status
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.combate }}" sc-camel-on-click="{{ pick.combate }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .14s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><path d="M4 4 L15.5 15.5 14 17 2.5 5.5z M22 4 L10.5 15.5 12 17 23.5 5.5z" fill="url(#pgBL)"></path><path d="M8 16.5 5 22 M18 16.5 21 22 M6.5 14 3 17.5 M19.5 14 23 17.5" stroke="url(#pgBL)" stroke-width="2" stroke-linecap="round"></path></svg>
+          Combate
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.habilidades }}" sc-camel-on-click="{{ pick.habilidades }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .18s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><path d="M13 2.5 L15.6 10 23 13 15.6 16 13 23.5 10.4 16 3 13 10.4 10z" fill="url(#pgBL)"></path><path d="M13 5.5 L14.6 10.5" stroke="#fff" stroke-width="1" opacity=".7"></path></svg>
+          Habilidades
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.inventario }}" sc-camel-on-click="{{ pick.inventario }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .22s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><path d="M4 9.5h18v11.5H4z" fill="url(#pgBL)"></path><path d="M8.5 9.5V7a3 3 0 013-3h3a3 3 0 013 3v2.5" stroke="url(#pgBL)" stroke-width="2.4" fill="none"></path><path d="M4 14.5h18" stroke="#0e3350" stroke-width="1.2" opacity=".5"></path><rect x="11" y="12.8" width="4" height="3.4" rx=".6" fill="#fff" opacity=".8"></rect></svg>
+          Inventário
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.historia }}" sc-camel-on-click="{{ pick.historia }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .26s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><path d="M5 3.5h11.5a2.5 2.5 0 012.5 2.5v14a2.5 2.5 0 01-2.5 2.5H5z" fill="url(#pgBL)"></path><path d="M8.5 3.5v19" stroke="#0e3350" stroke-width="1.3" opacity=".5"></path><path d="M11.5 8.5h4.5 M11.5 12h4.5" stroke="#fff" stroke-width="1.1" opacity=".8"></path></svg>
+          Origem &amp; Fé
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.anotacoes }}" sc-camel-on-click="{{ pick.anotacoes }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .28s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><path d="M4.5 3.5h13l4 4v15h-17z" fill="url(#pgBL)"></path><path d="M8.5 9h9M8.5 13h9M8.5 17h6" stroke="#fff" stroke-width="1.3" opacity=".85"></path></svg>
+          Anotações
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.aliados }}" sc-camel-on-click="{{ pick.aliados }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .3s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><circle cx="9" cy="8" r="3.6" fill="url(#pgBL)"></circle><path d="M2.5 21c.9-4 3.3-5.8 6.5-5.8s5.6 1.8 6.5 5.8z" fill="url(#pgBL)"></path><path d="M18.5 6.5c2.4 0 4 1.7 4 4 0 3-4 6.5-4 6.5s-4-3.5-4-6.5c0-2.3 1.6-4 4-4z" fill="url(#pgGR)"></path></svg>
+          Aliados
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.mesa }}" sc-camel-on-click="{{ pick.mesa }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .3s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><circle cx="6" cy="13" r="3.4" fill="url(#pgBL)"></circle><circle cx="20" cy="6" r="3.4" fill="url(#pgBL)"></circle><circle cx="20" cy="20" r="3.4" fill="url(#pgBL)"></circle><path d="M9 11.6 L17 7.2 M9 14.4 L17 18.8" stroke="url(#pgBL)" stroke-width="2"></path></svg>
+          Mesa
+        </button>
+        <button class="gb-nav" data-on="{{ navOn.sistema }}" sc-camel-on-click="{{ pick.sistema }}" style="all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 16px;font-weight:600;font-size:14.5px;letter-spacing:.05em;color:var(--c78);background:linear-gradient(90deg,var(--c79) 0%,var(--c80) 100%);border:1px solid var(--c81);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);animation:tmNavIn .5s ease .34s backwards;transition:padding-left .2s" style-hover="padding-left:22px">
+          <svg sc-camel-view-box="0 0 26 26" style="width:21px;height:21px;flex:0 0 auto"><path d="M13 8.2a4.8 4.8 0 100 9.6 4.8 4.8 0 000-9.6z M13 2.5v3.4 M13 20.1v3.4 M2.5 13h3.4 M20.1 13h3.4 M5.6 5.6l2.4 2.4 M18 18l2.4 2.4 M20.4 5.6L18 8 M8 18l-2.4 2.4" fill="none" stroke="url(#pgBL)" stroke-width="2.6" stroke-linecap="round"></path><circle cx="13" cy="13" r="1.7" fill="#fff" opacity=".85"></circle></svg>
+          Opções
+        </button>
+      </div>
+    </div>
+
+    <div style="min-width:0;min-height:0;padding:20px 8px 18px 12px;display:flex;flex-direction:column">
+      <div class="gb-painel" style="position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--c83) 0%,var(--c84) 55%,var(--c85) 100%);border:1px solid var(--c86);box-shadow:inset 0 1px 0 var(--c87),inset 0 0 60px var(--c88),0 22px 54px -22px var(--c89);backdrop-filter:blur(7px)">
+        <div style="position:absolute;inset:4px;border:1px solid var(--c90);pointer-events:none"></div>
+        <div style="position:absolute;left:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));box-shadow:0 0 10px var(--c69)"></div>
+        <div style="position:absolute;right:-5px;top:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));box-shadow:0 0 10px var(--c69)"></div>
+        <div style="position:absolute;left:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));box-shadow:0 0 10px var(--c69)"></div>
+        <div style="position:absolute;right:-5px;bottom:-5px;width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));box-shadow:0 0 10px var(--c69)"></div>
+
+        <div class="gb-cab" style="position:relative;display:flex;align-items:flex-end;gap:16px;padding:20px 30px 14px;border-bottom:1px solid var(--c72)">
+          <div style="position:relative;width:44px;height:44px;flex:0 0 auto">
+            <div style="position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--c91),var(--c92));border:1px solid var(--c3);box-shadow:inset 0 0 12px var(--c93)"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:19px;color:var(--c71)">{{ tabGlyph }}</div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <h2 class="gb-titulo" style="margin:0;font-family:'Cinzel',serif;font-size:27px;font-weight:600;letter-spacing:.1em;color:var(--c47);text-transform:uppercase">{{ tabTitle }}</h2>
+            <p style="margin:4px 0 0;font-size:13px;color:var(--c94);letter-spacing:.02em;max-width:78ch">{{ tabSub }}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:7px 14px;background:linear-gradient(180deg,var(--c95),var(--c96));border:1px solid var(--c49);white-space:nowrap">
+            <span style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--c46);font-weight:600">Nível</span>
+            <b style="font-family:'Cinzel',serif;font-size:16px;color:var(--c53)">{{ nivel }}</b>
+          </div>
+        </div>
+
+        <div class="gb-corpo" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 30px 30px;zoom:{{ uiZoom }}">
+

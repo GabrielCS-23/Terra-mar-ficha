@@ -1,0 +1,11 @@
+  <sc-if value="{{ hasToast }}">
+    <div style="position:absolute;z-index:80;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,var(--c316),var(--c317));border:1px solid var(--c86);animation:tmToast .3s ease both;{{ toastPos }};padding:{{ toastPad }};box-shadow:{{ toastSombra }}">
+      <span style="transform:rotate(45deg);background:linear-gradient(135deg,var(--c8),var(--c10));box-shadow:0 0 10px var(--c314);width:{{ toastMarca }};height:{{ toastMarca }}"></span>
+      <span style="color:var(--c16);letter-spacing:.02em;text-wrap:pretty;font-size:{{ toastFonte }}">{{ toast }}</span>
+    </div>
+  </sc-if>
+
+</div>
+</div>
+</x-dc>
+
